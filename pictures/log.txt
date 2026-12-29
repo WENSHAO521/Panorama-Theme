@@ -1,0 +1,18 @@
+cropt/article/view/363 | 11p 115KB | GPL Ghostscript 10.07.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"url":3}
+csgs/article/view/259 | 16p 738KB | GPL Ghostscript 10.06.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"url":23,"array":475}
+Silence/article/view/251 | 6p 82KB | GPL Ghostscript 10.06.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"other":1,"url":1}
+Silence/article/view/227 | 10p 400KB | GPL Ghostscript 10.06.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"other":1,"url":42,"array":41}
+hndh/article/view/361 | 24p 306KB | GPL Ghostscript 10.07.0 / TeX | dests 0 cite 0 ex  other  at null | links {}
+jscc/article/view/291 | 10p 135KB | GPL Ghostscript 10.06.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"url":58,"array":155}
+Resonance/article/view/333 | 10p 641KB | GPL Ghostscript 10.07.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"url":3}
+Silence/article/view/314 | 12p 194KB | GPL Ghostscript 10.07.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"url":55,"array":64}
+cropt/article/view/335 | 10p 144KB | GPL Ghostscript 10.07.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"url":19}
+Resonance/article/view/360 | 13p 204KB | pdfTeX-1.40.28 / LaTeX with hyperref | dests 75 cite 32 ex cite.ref1,cite.ref10,cite.ref11 other Doc-Start,figure.caption.1,page.31,page.32,page.33,page.34 at [{"num":210,"gen":0},{"name":"XYZ"},42.52,464.764,null] | links {"url":37}
+csgs/article/view/274 | 12p 448KB | GPL Ghostscript 10.07.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"url":43,"array":110}
+tts/article/view/298 | 5p 522KB | GPL Ghostscript 10.06.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"url":1,"array":12}
+grhas/article/view/346 | 4p 81KB | GPL Ghostscript 10.07.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"url":24}
+healthnexus/article/view/348 | 8p 690KB | GPL Ghostscript 10.07.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"url":2,"array":18}
+afs/article/view/366 | 25p 167KB | pdfTeX-1.40.28 / LaTeX with hyperref | dests 91 cite 0 ex  other Doc-Start,Item.1,Item.10,Item.11,Item.12,Item.13 at null | links {"page":1,"other":1,"url":25}
+pemr/article/view/357 | 18p 228KB | GPL Ghostscript 10.07.0 / TeX | dests 0 cite 0 ex  other  at null | links {}
+afs/article/view/324 | 24p 286KB | GPL Ghostscript 10.07.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"array":1,"url":77,"other":1}
+healthnexus/article/view/267 | 15p 728KB | GPL Ghostscript 10.07.0 / LaTeX with hyperref | dests 0 cite 0 ex  other  at null | links {"url":2,"array":105}
