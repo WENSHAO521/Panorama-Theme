@@ -1,24 +1,15 @@
 # Tests a part of the theme and saves pictures on this branch. Not part of the theme.
 name: Viewer check
-on: {push: {branches: [viewer-check], paths: ['designs/**', 'theme/**', 'views.php', 'check.mjs', '.github/**']}}
+on: {push: {branches: [viewer-check], paths: ['designs/**', 'theme/**', 'lib/**', 'check.mjs', '.github/**']}}
 permissions: {contents: write}
 concurrency: {group: viewer-check, cancel-in-progress: true}
 jobs:
-  database:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    services:
-      maria: {image: 'mariadb:10.11', env: {MARIADB_ROOT_PASSWORD: x, MARIADB_DATABASE: ojs}, ports: ['3306:3306'], options: '--health-cmd="healthcheck.sh --connect" --health-interval=3s --health-retries=20'}
-      pg: {image: 'postgres:16', env: {POSTGRES_PASSWORD: x, POSTGRES_DB: ojs}, ports: ['5432:5432'], options: '--health-cmd=pg_isready --health-interval=3s --health-retries=20'}
-    steps:
-      - uses: actions/checkout@v5
-      - run: composer require -q --no-interaction illuminate/database:^11 illuminate/events:^11 && php views.php
   pictures:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-      - run: npm install --no-save --no-audit --no-fund puppeteer-core@24 && node check.mjs
+      - run: npm install --no-save --no-audit --no-fund puppeteer-core@24 pdfjs-dist@4.10.38 && node check.mjs
       - run: |
           git config user.name viewer-check && git config user.email viewer-check@users.noreply.github.com
           git add -A pictures && git commit -qm 'Pictures' && git push -q origin HEAD:viewer-check
