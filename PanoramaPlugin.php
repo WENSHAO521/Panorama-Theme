@@ -22,6 +22,7 @@ use PKP\context\Context;
 use PKP\plugins\Hook;
 use PKP\plugins\PluginRegistry;
 use PKP\plugins\ThemePlugin;
+use PKP\security\Role;
 
 class PanoramaPlugin extends ThemePlugin
 {
@@ -41,6 +42,12 @@ class PanoramaPlugin extends ThemePlugin
 
     /** Style sheets and scripts longer than this become files the browser can keep */
     private const FILE_FROM = 2500;
+
+    /** OJS keeps no numbers for announcements, so the theme counts them under this name in plugin_settings */
+    private const VIEWS = 'panoramaannouncementviews';
+
+    /** Smaller numbers are counted but not shown */
+    private const VIEWS_FROM = 50;
 
     private const NOTICE_WORDS = ['retract', 'withdraw', 'correct', 'errat', 'corrigend', 'addendum', 'expression of concern', '更正', '勘誤', '勘误', '撤稿'];
 
@@ -154,6 +161,9 @@ class PanoramaPlugin extends ThemePlugin
         }
         if (!$isLite && in_array($template, ['frontend/pages/indexJournal.tpl', 'frontend/pages/issue.tpl', 'frontend/pages/issueArchive.tpl'])) {
             $this->addListData($templateMgr, $context, $template === 'frontend/pages/indexJournal.tpl');
+        }
+        if (!$isLite && $template === 'frontend/pages/announcements.tpl') {
+            $this->addViews($templateMgr, $context);
         }
         if (!$isLite && $template === 'frontend/pages/search.tpl') {
             $this->addSearchData($templateMgr);
@@ -429,6 +439,10 @@ class PanoramaPlugin extends ThemePlugin
                     $data['cover'] = $this->getCoverSize($issue);
                 }
             }
+            if ($isAnnouncement && ($id = (int) $templateMgr->getTemplateVars('announcement')?->getKey())) {
+                $this->countView($context, $id);
+                $data['views'] = (object) $this->getViews($context, $id);
+            }
             $this->writePageData($templateMgr, $data);
         } catch (\Throwable $e) {
             // Without the data the page looks for the notices itself.
@@ -464,6 +478,65 @@ class PanoramaPlugin extends ThemePlugin
             }
         } catch (\Throwable $e) {
             // Without the data the page looks for these parts itself.
+            error_log('panorama: ' . $e->getMessage());
+        }
+    }
+
+    /** The numbers of views for the list of announcements */
+    private function addViews($templateMgr, Context $context): void
+    {
+        try {
+            $this->writePageData($templateMgr, ['views' => (object) $this->getViews($context)]);
+        } catch (\Throwable $e) {
+            error_log('panorama: ' . $e->getMessage());
+        }
+    }
+
+    /** Views by announcement, without the numbers that are too small to show */
+    private function getViews(Context $context, ?int $id = null): array
+    {
+        return DB::table('plugin_settings')
+            ->where('plugin_name', self::VIEWS)
+            ->where('context_id', $context->getId())
+            ->when($id, fn ($q) => $q->where('setting_name', (string) $id))
+            ->pluck('setting_value', 'setting_name')
+            ->map(fn ($n) => (int) $n)
+            ->filter(fn ($n) => $n >= self::VIEWS_FROM)
+            ->all();
+    }
+
+    /**
+     * Count one view of an announcement: once a day for each visitor, and not for crawlers, pages a browser
+     * loads in advance, or the people who run the journal. A failure never keeps the page from showing.
+     */
+    private function countView(Context $context, int $id): void
+    {
+        try {
+            $request = Application::get()->getRequest();
+            $purpose = ($_SERVER['HTTP_SEC_PURPOSE'] ?? '') . ($_SERVER['HTTP_PURPOSE'] ?? '') . ($_SERVER['HTTP_X_MOZ'] ?? '');
+            if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET' || stripos($purpose, 'prefetch') !== false
+                || $request->getUserAgent() === '' || $request->isBot()) {
+                return;
+            }
+            $user = $request->getUser();
+            if ($user && ($user->hasRole([Role::ROLE_ID_MANAGER], $context->getId())
+                || $user->hasRole([Role::ROLE_ID_SITE_ADMIN], Application::SITE_CONTEXT_ID))) {
+                return;
+            }
+            $session = $request->getSession();
+            $seen = array_filter((array) $session->get(self::VIEWS, []), fn ($time) => $time > time() - 86400);
+            if (isset($seen[$id])) {
+                return;
+            }
+            $session->put(self::VIEWS, [$id => time()] + $seen);
+
+            $row = ['plugin_name' => self::VIEWS, 'context_id' => $context->getId(), 'setting_name' => (string) $id];
+            DB::table('plugin_settings')->insertOrIgnore($row + ['setting_value' => '0', 'setting_type' => 'int']);
+            // Added up by the database, so that two visitors at the same moment both count.
+            DB::table('plugin_settings')->where($row)->update(['setting_value' => DB::raw(
+                DB::connection()->getDriverName() === 'pgsql' ? '(setting_value::bigint + 1)::text' : 'setting_value + 1'
+            )]);
+        } catch (\Throwable $e) {
             error_log('panorama: ' . $e->getMessage());
         }
     }
