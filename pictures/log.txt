@@ -1,3 +1,40 @@
-/cropt/search/search?authors=Qilong+Wang 200 https://journals.panorama-sg.com/cropt/search/search?authors=Qilong+Wang 319,317 form <form class="navbar-form navbar-left" role="search" method="get" action="https://journals.panorama-sg.com/cropt/search/search"> query,query,authors
-/cropt/search?authors=Qilong+Wang 200 https://journals.panorama-sg.com/cropt/search?authors=Qilong+Wang 319,317 form <form class="navbar-form navbar-left" role="search" method="get" action="https://journals.panorama-sg.com/cropt/search/search"> query,query,authors
-/cropt/search/index?authors=Qilong+Wang 200 https://journals.panorama-sg.com/cropt/search/index?authors=Qilong+Wang 319,317 form <form class="navbar-form navbar-left" role="search" method="get" action="https://journals.panorama-sg.com/cropt/search/search"> query,query,authors
+afs-phone http 200 swapped 2
+afs http 200 swapped 2
+csgs http 200 swapped 2
+afs {"popular":6,"due":["Closes 31 March 2027","2 days left"],"open":0,"names":0,"works":0,"over":0} errors []
+csgs {"popular":0,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
+afs-phone {"popular":6,"due":["Closes 31 March 2027","2 days left"],"open":0,"names":0,"works":0,"over":0} errors []
+resonance http 200 swapped 2
+cropt http 200 swapped 2
+healthnexus http 200 swapped 2
+resonance {"popular":0,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
+cropt {"popular":0,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
+healthnexus {"popular":6,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
+grhas http 200 swapped 2
+resonance-phone http 200 swapped 2
+pemr http 200 swapped 2
+resonance-phone {"popular":0,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
+grhas {"popular":0,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
+afs-news http 200 swapped 2
+pemr {"popular":6,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
+afs-news-phone http 200 swapped 2
+afs-call http 200 swapped 2
+afs-news {"popular":0,"due":["Closes 31 March 2027","Closes 31 December 2026, 2 days left","Closed 15 April 2026","Closed 5 October 2025"],"open":0,"names":0,"works":0,"over":0} errors []
+afs-news-phone {"popular":0,"due":["Closes 31 March 2027","Closes 31 December 2026, 2 days left","Closed 15 April 2026","Closed 5 October 2025"],"open":0,"names":0,"works":0,"over":0} errors []
+afs-call {"popular":0,"due":["Closes 31 March 2027"],"open":0,"names":0,"works":0,"over":0} errors []
+afs-news ProtocolError: Page.captureScreenshot timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.
+afs-news-phone ProtocolError: Page.captureScreenshot timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.
+health-call-phone http 200 swapped 2
+grhas-call http 200 swapped 2
+resonance-author http 200 swapped 2
+health-call-phone {"popular":0,"due":["Closes 10 January 2027, 12 days left"],"open":0,"names":0,"works":0,"over":0} errors []
+grhas-call {"popular":0,"due":["Closed 25 September 2026"],"open":0,"names":0,"works":0,"over":0} errors []
+resonance-author {"popular":0,"due":[],"open":1,"names":2,"works":2,"over":0} errors []
+grhas-call ProtocolError: Page.captureScreenshot timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.
+cropt-author http 200 swapped 2
+health-author-phone http 200 swapped 2
+pemr-author http 200 swapped 2
+health-author-phone {"popular":0,"due":[],"open":1,"names":2,"works":5,"over":0} errors []
+cropt-author {"popular":0,"due":[],"open":2,"names":3,"works":2,"over":0} errors []
+pemr-author {"popular":0,"due":[],"open":2,"names":3,"works":3,"over":0} errors []
+health-author-phone ProtocolError: Page.captureScreenshot timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.
