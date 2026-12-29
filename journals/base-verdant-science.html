@@ -2059,7 +2059,7 @@ body.psg-issue-on :is(#jc-list-root,.pkp_structure_page,#jc-pbar,.afs-route>:not
 .psg-view :is(h1,h2,h3,p,dl,dt,dd){margin:0!important;padding:0!important;border:0!important;text-align:left!important;text-transform:none!important;background:none!important}
 .psg-cover{display:block!important;position:relative!important;overflow:hidden!important;width:100%!important;aspect-ratio:5/7!important;margin:0!important;padding:0!important;background:var(--psg-tint)!important;text-decoration:none!important}
 .psg-cover img{position:static!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:cover!important;object-position:center!important;transition:transform .35s ease!important}
-.psg-cover.is-spread img{object-position:right center!important}
+.psg-cover.is-spread img{object-position:center!important}
 a.psg-cover:hover img{transform:scale(1.025)!important}
 a.psg-cover:focus-visible{outline:3px solid var(--psg-accent)!important;outline-offset:3px!important}
 .psg-cover.is-drawn{container-type:inline-size!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;background:var(--psg-ground)!important;color:var(--psg-on)!important}
@@ -2167,6 +2167,29 @@ a.psg-cover:focus-visible{outline:3px solid var(--psg-accent)!important;outline-
 .psg-view .psg-facts{gap:14px 34px!important}
 }
 @media(prefers-reduced-motion:reduce){.psg-cover img{transition:none!important}}
+/* a cover with front and back is wide: it is shown whole, in a wider place */
+.psg-cover.is-spread{aspect-ratio:var(--psg-cover-ratio,3/2)!important}
+.psg-cover.is-spread img{object-fit:contain!important}
+a.psg-cover.is-spread:hover img{transform:none!important}
+.psg-issue-head-in:has(>.psg-cover.is-spread){grid-template-columns:minmax(0,480px) minmax(0,1fr)!important;gap:64px!important}
+.psg-article.is-a .psg-issue-head-in:has(>.psg-cover.is-spread){grid-template-columns:minmax(0,1fr) 420px!important}
+.psg-latest:has(>.psg-cover.is-spread){grid-template-columns:minmax(0,560px) minmax(0,1fr)!important;gap:64px!important}
+.psg-year-list:has(.psg-cover.is-spread) .psg-issue-row{grid-template-columns:220px minmax(0,1fr)!important}
+.psg-year-list:has(.psg-cover.is-spread) .psg-cover:not(.is-spread){width:132px!important}
+.psg-others-list:has(.psg-cover.is-spread) .psg-issue-row{grid-template-columns:160px minmax(0,1fr)!important}
+.psg-others-list:has(.psg-cover.is-spread) .psg-cover:not(.is-spread){width:108px!important}
+.psg-pub:has(>.psg-cover.is-spread){flex-direction:column!important;gap:14px!important}
+.psg-pub .psg-cover.is-spread{flex:none!important;width:100%!important;max-width:360px!important}
+@media(max-width:1240px){
+.psg-issue-head-in:has(>.psg-cover.is-spread),.psg-latest:has(>.psg-cover.is-spread){grid-template-columns:minmax(0,380px) minmax(0,1fr)!important;gap:44px!important}
+.psg-article.is-a .psg-issue-head-in:has(>.psg-cover.is-spread){grid-template-columns:minmax(0,1fr) 320px!important}
+}
+@media(max-width:760px){
+.psg-issue-head-in:has(>.psg-cover.is-spread),.psg-article.is-a .psg-issue-head-in:has(>.psg-cover.is-spread),.psg-latest:has(>.psg-cover.is-spread){grid-template-columns:minmax(0,1fr)!important;gap:32px!important}
+:is(.psg-issue-head,.psg-latest) .psg-cover.is-spread{width:min(100%,420px)!important}
+:is(.psg-year-list,.psg-others-list):has(.psg-cover.is-spread) .psg-issue-row{grid-template-columns:132px minmax(0,1fr)!important}
+:is(.psg-year-list,.psg-others-list):has(.psg-cover.is-spread) .psg-cover:not(.is-spread){width:92px!important}
+}
 }
 @layer psg-redesign{
 :is(#afs-unified-root,body) .psg-view .psg-head p{margin:14px 0 0!important}
@@ -2479,6 +2502,9 @@ body{border-top:6px solid var(--psg-brand)!important}
 .psg-issue-head .psg-head-art{opacity:.3!important}
 .psg-issue-head-in{grid-template-columns:minmax(0,1fr) 320px!important}
 .psg-issue-head-in>.psg-cover{order:2!important}
+.psg-issue-head-in:has(>.psg-cover.is-spread){grid-template-columns:minmax(0,1fr) 480px!important}
+@media(max-width:1240px){.psg-issue-head-in:has(>.psg-cover.is-spread){grid-template-columns:minmax(0,1fr) 380px!important}}
+@media(max-width:760px){.psg-issue-head-in:has(>.psg-cover.is-spread){grid-template-columns:minmax(0,1fr)!important}}
 .psg-year,.psg-contents{border-top:2px solid var(--pn-ink)!important}
 .psg-file{border-radius:0!important}
 @media(max-width:1180px){#afs-unified-root .afs-research{grid-template-columns:270px minmax(0,1fr)!important;gap:52px!important}#afs-unified-root.is-home .afs-hero-inner{grid-template-columns:minmax(0,1fr) 290px!important;column-gap:48px!important}#afs-unified-root.is-home .afs-cover-frame{width:290px!important;height:410px!important}}
@@ -2682,13 +2708,16 @@ body{border-top:6px solid var(--psg-brand)!important}
   function split(text){var m=/^((?:Vol\.?\s*\d+\s*)?(?:No\.?\s*\d+\s*)?\(?\d{4}\)?)\s*:?\s*(.*)$/i.exec(text||'');return m?{vol:m[1].trim(),title:m[2]}:{vol:'',title:text||''};}
   function yearOf(it){var m=/\b(20\d{2}|19\d{2})\b/.exec(it.vol)||/^(\d{4})/.exec(it.iso||'');return m?m[1]:'';}
   function cover(it,href){
-    var box=el(href?'a':'div','psg-cover');if(href)box.href=href;
-    function drawn(){box.classList.add('is-drawn');box.innerHTML='<span class="psg-cover-name"></span><span class="psg-cover-art">'+art(seedOf(it.id||'1'))+'</span><span class="psg-cover-vol"></span>';box.children[0].textContent=journal();box.children[2].textContent=it.vol;}
+    var box=el(href?'a':'div','psg-cover'),known1=(known()||[]).filter(function(i){return it.id&&issueId(i.href)===it.id;})[0],s=it.size||known1&&known1.size;if(href)box.href=href;
+    function drawn(){box.classList.remove('is-spread');box.classList.add('is-drawn');box.innerHTML='<span class="psg-cover-name"></span><span class="psg-cover-art">'+art(seedOf(it.id||'1'))+'</span><span class="psg-cover-vol"></span>';box.children[0].textContent=journal();box.children[2].textContent=it.vol;}
     var img=el('img');img.alt='';img.decoding='async';
     /* an issue without its own cover shows the journal cover */
+    /* The size comes with the page, so a wide cover has its place before it has loaded. */
+    function fit(w,h){box.classList.toggle('is-spread',w>h);box.style.setProperty('--psg-cover-ratio',w+'/'+h);}
+    if(it.image&&s)fit(s[0],s[1]);
     function journalCover(){window.psgCover.bind(img,drawn);}
     if(!it.image){img.addEventListener('load',shape);box.appendChild(img);journalCover();return box;}
-    function shape(){box.classList.toggle('is-spread',img.naturalWidth>img.naturalHeight);}
+    function shape(){fit(img.naturalWidth,img.naturalHeight);}
     img.addEventListener('load',shape);img.addEventListener('error',function f(){img.removeEventListener('error',f);journalCover();});img.src=it.image;if(img.complete&&img.naturalWidth)shape();
     box.appendChild(img);return box;
   }
@@ -3092,7 +3121,7 @@ body{border-top:6px solid var(--psg-brand)!important}
       else acts.appendChild(link(g.href,name,'psg-text-link'));
     });
     acts.appendChild(link('#psg-cite','Cite','psg-text-link'));copy.appendChild(acts);
-    var img=art.querySelector('.cover-image img'),pic={image:img?img.getAttribute('src'):'',id:issue?issueId(issue.getAttribute('href')):'1',vol:it.vol};
+    var img=art.querySelector('.cover-image img'),pic={image:img?img.getAttribute('src'):'',id:issue?issueId(issue.getAttribute('href')):'1',vol:it.vol,size:given.cover};
     inn.appendChild(copy);if(A&&issue){var c=cover(pic,issue.href);c.setAttribute('aria-label','Open '+(it.vol||'the issue'));inn.appendChild(c);}
     head.appendChild(inn);view.appendChild(head);
 

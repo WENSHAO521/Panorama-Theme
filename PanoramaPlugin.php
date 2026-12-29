@@ -425,6 +425,9 @@ class PanoramaPlugin extends ThemePlugin
             }
             if (!$isAnnouncement) {
                 $data += $this->getVersions($templateMgr);
+                if ($issue = $templateMgr->getTemplateVars('issue')) {
+                    $data['cover'] = $this->getCoverSize($issue);
+                }
             }
             $this->writePageData($templateMgr, $data);
         } catch (\Throwable $e) {
@@ -515,11 +518,24 @@ class PanoramaPlugin extends ThemePlugin
                 'series' => $this->toPlain((string) $issue->getIssueSeries()),
                 'title' => $this->toPlain((string) $issue->getLocalizedTitle()),
                 'image' => (string) $issue->getLocalizedCoverImageUrl(),
+                'size' => $this->getCoverSize($issue),
                 'date' => substr((string) $issue->getDatePublished(), 0, 10),
                 'n' => (int) ($counts[$issue->getId()] ?? 0),
             ];
         }
         return $items;
+    }
+
+    /** Width and height of the cover, so the page keeps the right place for it; null when there is none */
+    private function getCoverSize($issue): ?array
+    {
+        $cover = (string) $issue->getLocalizedCoverImage();
+        if ($cover === '') {
+            return null;
+        }
+        $file = (new PublicFileManager())->getContextFilesPath($issue->getJournalId()) . '/' . $cover;
+        $size = is_file($file) ? @getimagesize($file) : false;
+        return $size && $size[0] && $size[1] ? [$size[0], $size[1]] : null;
     }
 
     /** The published versions of the article on this page, newest first, if there is more than one */
