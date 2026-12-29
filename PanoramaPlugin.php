@@ -144,8 +144,11 @@ class PanoramaPlugin extends ThemePlugin
             ?->getSetting($context->getId(), 'content');
         $templateMgr->addHeader(
             preg_match(self::PASTED_CODE, $pasted) ? 'custom' : 'panoramaDesign',
-            $isLite ? '' : ($isViewer ? $code : $this->moveToFiles($code, $context))
+            $isLite ? '' : ($isViewer ? $this->getDesignFonts($journal, $context) . $code : $this->moveToFiles($code, $context))
         );
+        if (!$isLite && $isViewer) {
+            $this->addViewerData($templateMgr);
+        }
         if (!$isLite) {
             $templateMgr->registerFilter('output', fn ($html) => $this->finishPage((string) $html, $templateMgr, $context), 'panorama');
         }
@@ -297,6 +300,33 @@ class PanoramaPlugin extends ThemePlugin
         $folder = __DIR__ . '/journals/';
         $values = json_decode(file_get_contents($folder . 'viewer.json'), true)[$journal] ?? [];
         return $values ? strtr(file_get_contents($folder . 'viewer.html'), $values) : '';
+    }
+
+    /**
+     * The fonts of the journal's design, for the page around a file. It is the same file as on the other pages of
+     * the journal, so the browser has it already when a reader comes from the article.
+     */
+    private function getDesignFonts(string $journal, Context $context): string
+    {
+        return preg_match('#<script id="psg-fonts".*?</script>\n?#s', $this->getDesign($journal), $m)
+            ? $this->moveToFiles($m[0], $context) : '';
+    }
+
+    /** The authors stand in the bar from the first moment and do not appear after the rest of the page */
+    private function addViewerData($templateMgr): void
+    {
+        try {
+            $names = [];
+            foreach ($templateMgr->getTemplateVars('galleyPublication')?->getData('authors') ?? [] as $author) {
+                $names[] = $this->toPlain((string) $author->getFullName());
+            }
+            if ($names = array_filter($names)) {
+                $this->writePageData($templateMgr, ['authors' => implode(', ', $names)]);
+            }
+        } catch (\Throwable $e) {
+            // Without the data the page takes the names from the article page.
+            error_log('panorama: ' . $e->getMessage());
+        }
     }
 
     /**
