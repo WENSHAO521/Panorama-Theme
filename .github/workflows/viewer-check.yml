@@ -1,0 +1,20 @@
+# Opens the PDF reader of the theme in Chrome and saves pictures on this branch. Not part of the theme.
+name: Viewer check
+on: {push: {branches: [viewer-check], paths: ['site/**', 'check.mjs', '.github/**']}}
+permissions: {contents: write}
+concurrency: {group: viewer-check, cancel-in-progress: true}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git clone -q https://github.com/pkp/pdfJsViewer v6
+          git -C v6 checkout -q 5f50a70173c445d33654484e68b97cdcbc4884f0
+          git clone -q v6 v4 && git -C v4 checkout -q 29aa299929d67e2f1426b2c10382fd5dbe6e7360
+          npm install --no-save --no-audit --no-fund puppeteer-core@24
+          rm -rf pictures && node check.mjs
+      - run: |
+          git config user.name viewer-check && git config user.email viewer-check@users.noreply.github.com
+          git add -A pictures && git commit -qm 'Pictures of the reader' && git push -q origin HEAD:viewer-check
