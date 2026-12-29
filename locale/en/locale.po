@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "plugins.themes.panorama.name"
+msgstr "Panorama Theme"
+
+msgid "plugins.themes.panorama.description"
+msgstr "Five imprint styles, chosen by journal. For: AFS, CPRT, CROPT, CSGS, CSSR, FSSS, GGSR, GRHAS, HEALTHNEXUS, HNCBT, HNDH, IRELS, JDES, JESA, JLPCS, JPOII, JSCC, PEMR, PFR, RESONANCE, RGGD, SES, SILENCE, TTS. Needs the Bootstrap 3 theme to stay installed and enabled."
+
+msgid "plugins.themes.panorama.style.label"
+msgstr "Panorama style"
+
+msgid "plugins.themes.panorama.style.description"
+msgstr "Each journal uses the design of its brand automatically."
+
+msgid "plugins.themes.panorama.style.option"
+msgstr "Panorama Scholarly Group (default)"

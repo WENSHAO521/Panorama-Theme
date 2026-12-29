@@ -1,0 +1,608 @@
+<?php
+
+/**
+ * @file plugins/themes/panorama/PanoramaPlugin.php
+ *
+ * @class PanoramaPlugin
+ *
+ * @brief Child theme of Bootstrap 3. It adds the design of the current journal to the page head.
+ *
+ * The files in journals/ are generated: base-*.html is the full code of one journal, and each
+ * journal's .json names its base and lists what to copy from it ([first line, number of lines])
+ * and its own text.
+ */
+
+namespace APP\plugins\themes\panorama;
+
+use APP\core\Application;
+use APP\facades\Repo;
+use APP\file\PublicFileManager;
+use Illuminate\Support\Facades\DB;
+use PKP\context\Context;
+use PKP\plugins\Hook;
+use PKP\plugins\PluginRegistry;
+use PKP\plugins\ThemePlugin;
+
+class PanoramaPlugin extends ThemePlugin
+{
+    /** Found in every version of the design code pasted into the Custom Header plugin */
+    private const PASTED_CODE = '/id="psg-(?:redesign|details)/';
+
+    /** Links in the journals' own texts whose page has another address now */
+    private const MOVED_PAGES = [
+        'irels/ag' => 'author-guidelines',
+        'irels/contact' => 'about/contact',
+        'irels/ps' => 'about/privacy',
+        'tts/contact' => 'about/contact',
+        'tts/termsofuse' => 'copyright-licensing',
+        'pemr/information/authors' => 'author-guidelines',
+        'pemr/ass' => 'author-guidelines',
+    ];
+
+    /** Style sheets and scripts longer than this become files the browser can keep */
+    private const FILE_FROM = 2500;
+
+    private const NOTICE_WORDS = ['retract', 'withdraw', 'correct', 'errat', 'corrigend', 'addendum', 'expression of concern', '更正', '勘誤', '勘误', '撤稿'];
+
+    /**
+     * @copydoc ThemePlugin::init()
+     */
+    public function init()
+    {
+        $this->setParent('bootstrapthreethemeplugin');
+        $this->useDefaultBootstrap();
+        // Last, so that code still saved in the Custom Header plugin can be replaced.
+        Hook::add('TemplateManager::display', $this->addDesign(...), Hook::SEQUENCE_LAST);
+    }
+
+    /**
+     * Of the colour schemes of Bootstrap 3 only the standard one fits this design. It is shown under the theme's own name.
+     */
+    public function getOptionsConfig()
+    {
+        $options = parent::getOptionsConfig();
+        if (isset($options['bootstrapTheme'])) {
+            // A copy, because the Bootstrap 3 theme keeps its own list.
+            $field = clone $options['bootstrapTheme'];
+            $field->label = __('plugins.themes.panorama.style.label');
+            $field->description = __('plugins.themes.panorama.style.description');
+            $field->options = [['value' => 'bootstrap3', 'label' => __('plugins.themes.panorama.style.option')]];
+            $options['bootstrapTheme'] = $field;
+        }
+        return $options;
+    }
+
+    /**
+     * Show the only style as chosen, whatever was saved earlier.
+     */
+    public function getOptionValues(?int $contextId)
+    {
+        return array_merge(parent::getOptionValues($contextId), ['bootstrapTheme' => 'bootstrap3']);
+    }
+
+    /**
+     * Load the standard Bootstrap style, also in a journal where another colour scheme was saved earlier.
+     */
+    private function useDefaultBootstrap()
+    {
+        $saved = $this->parent ? $this->parent->getOption('bootstrapTheme') : null;
+        if (!$saved || $saved === 'bootstrap3' || !$this->parent->removeStyle('bootstrapTheme-' . $saved)) {
+            return;
+        }
+        $fonts = Application::get()->getRequest()->getBaseUrl() . '/' . $this->parent->getPluginPath() . '/bootstrap/fonts/';
+        $this->parent->addStyle('bootstrap', 'styles/bootstrap.less');
+        $this->parent->modifyStyle('bootstrap', ['addLessVariables' => '@icon-font-path:' . json_encode($fonts) . ';']);
+    }
+
+    public function getDisplayName()
+    {
+        return __('plugins.themes.panorama.name');
+    }
+
+    public function getDescription()
+    {
+        return __('plugins.themes.panorama.description');
+    }
+
+    /**
+     * Always available, so it can be chosen in each journal without being enabled there first.
+     *
+     * @param null|mixed $contextId
+     */
+    public function getEnabled($contextId = null)
+    {
+        return true;
+    }
+
+    public function getCanEnable()
+    {
+        return false;
+    }
+
+    public function getCanDisable()
+    {
+        return false;
+    }
+
+    public function addDesign(string $hookName, array $args): bool
+    {
+        [$templateMgr, $template] = $args;
+        $context = Application::get()->getRequest()->getContext();
+        $journal = $context ? strtolower($context->getPath()) : '';
+        // PDF and HTML files open in a page of their own, which needs a small bar and not the whole design.
+        $isViewer = (bool) preg_match('/(?:pdfjsviewer|htmlarticlegalley).*display\.tpl$/i', (string) $template);
+        $code = $isViewer ? $this->getViewerBar($journal) : $this->getDesign($journal);
+        if ($code === '') {
+            return Hook::CONTINUE;
+        }
+
+        // Pages the design reads in the background are only searched for text.
+        $isLite = isset($_SERVER['HTTP_X_PSG_LITE']) || ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'XMLHttpRequest';
+        // The same header name as the Custom Header plugin, so the design never appears twice.
+        // Anything else saved there is kept.
+        $pasted = (string) PluginRegistry::getPlugin('generic', 'customheaderplugin')
+            ?->getSetting($context->getId(), 'content');
+        $templateMgr->addHeader(
+            preg_match(self::PASTED_CODE, $pasted) ? 'custom' : 'panoramaDesign',
+            $isLite ? '' : ($isViewer ? $code : $this->moveToFiles($code, $context))
+        );
+        if (!$isLite) {
+            $templateMgr->registerFilter('output', fn ($html) => $this->finishPage((string) $html, $templateMgr, $context), 'panorama');
+        }
+        if (!$isLite && in_array($template, ['frontend/pages/indexJournal.tpl', 'frontend/pages/issue.tpl', 'frontend/pages/issueArchive.tpl'])) {
+            $this->addListData($templateMgr, $context, $template === 'frontend/pages/indexJournal.tpl');
+        }
+        if (!$isLite && $template === 'frontend/pages/search.tpl') {
+            $this->addSearchData($templateMgr);
+        }
+        if (!$isLite && in_array($template, ['frontend/pages/article.tpl', 'frontend/pages/announcement.tpl'])) {
+            $this->addPageData($templateMgr, $context, $template === 'frontend/pages/announcement.tpl');
+        }
+        return Hook::CONTINUE;
+    }
+
+    /**
+     * Add the link preview and the search description, and correct links to pages that have moved.
+     * The page is returned as it was if anything goes wrong.
+     */
+    private function finishPage(string $html, $templateMgr, Context $context): string
+    {
+        $end = stripos($html, '</head>');
+        if ($end === false) {
+            return $html;
+        }
+        try {
+            $head = $this->addShareTags(substr($html, 0, $end), $templateMgr, $context);
+            return $head . $this->correctLinks(substr($html, $end), $context);
+        } catch (\Throwable $e) {
+            error_log('panorama: ' . $e->getMessage());
+            return $html;
+        }
+    }
+
+    private function addShareTags(string $head, $templateMgr, Context $context): string
+    {
+        $request = Application::get()->getRequest();
+        $page = (string) $request->getRequestedPage();
+        $isHome = in_array($page, ['', 'index']);
+        $journal = strtolower($context->getPath());
+        $name = $this->toPlain((string) $context->getLocalizedName());
+        $about = json_decode(file_get_contents(__DIR__ . '/share/about.json'), true)[$journal] ?? '';
+
+        // Written by hand for the whole journal, so the same on every page: replaced by tags for this page.
+        $head = preg_replace('#<meta\b[^>]*\b(?:property|name)\s*=\s*["\'](?:og|twitter):[^>]*>\s*#i', '', $head) ?? $head;
+        $descriptionTag = '#<meta\b[^>]*\bname\s*=\s*["\']description["\'][^>]*>\s*#i';
+        $saved = preg_match($descriptionTag, $head, $m) && preg_match('#\bcontent\s*=\s*(["\'])(.*?)\1#is', $m[0], $c)
+            ? $this->toPlain($c[2]) : '';
+
+        $title = preg_match('#<title>(.*?)</title>#is', $head, $m) ? $this->toPlain($m[1]) : '';
+        $title = trim(preg_replace('/\s*\|\s*' . preg_quote($name, '/') . '$/u', '', $title));
+        $description = $saved ?: $about;
+        $type = 'website';
+        $url = $request->getRequestUrl();
+        $searchDescription = $isHome ? $description : '';
+
+        $article = $templateMgr->getTemplateVars('article');
+        $publication = $templateMgr->getTemplateVars('publication') ?? $article?->getCurrentPublication();
+        $announcement = $templateMgr->getTemplateVars('announcement');
+        if ($page === 'article' && $article && $publication) {
+            $type = 'article';
+            $title = $this->toPlain((string) $publication->getLocalizedFullTitle());
+            $abstract = $this->shorten($this->toPlain(str_replace('<', ' <', (string) $publication->getLocalizedData('abstract'))));
+            // The journal's own description would be wrong for an article.
+            $description = $searchDescription = $abstract;
+            $head = preg_replace($descriptionTag, '', $head) ?? $head;
+            $saved = '';
+            $url = $this->getPageUrl('article', $article->getBestId());
+        } elseif ($page === 'announcement' && $announcement) {
+            $type = 'article';
+            $title = $this->toPlain((string) $announcement->getLocalizedData('title'));
+            $text = $this->toPlain(str_replace('<', ' <', (string) $announcement->getLocalizedData('descriptionShort')));
+            $description = $this->shorten($text) ?: $description;
+        }
+
+        $tags = [];
+        if ($saved === '' && $searchDescription !== '') {
+            $tags['name']['description'] = $this->shorten($searchDescription);
+        }
+        $tags['property'] = array_filter([
+            'og:site_name' => $name,
+            'og:type' => $type,
+            'og:title' => $isHome || $title === '' ? $name : $title,
+            'og:description' => $this->shorten($description),
+            'og:url' => strtok($url, '?'),
+        ]);
+        if ($image = $this->getShareImage($journal, $context)) {
+            $tags['property'] += ['og:image' => $image, 'og:image:width' => '1200', 'og:image:height' => '630', 'og:image:alt' => $name];
+        }
+        $tags['name']['twitter:card'] = $image ? 'summary_large_image' : 'summary';
+        $lines = '';
+        foreach ($tags as $kind => $values) {
+            foreach ($values as $key => $value) {
+                $lines .= "<meta {$kind}=\"{$key}\" content=\"" . htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . "\">\n";
+            }
+        }
+        // After the title, because some services read only the beginning of a page.
+        $start = stripos($head, '</title>');
+        return $start === false ? $head . $lines : substr_replace($head, "</title>\n" . $lines, $start, 8);
+    }
+
+    private function getShareImage(string $journal, Context $context): string
+    {
+        $file = __DIR__ . "/share/{$journal}.jpg";
+        if (!is_file($file)) {
+            return '';
+        }
+        $path = (new PublicFileManager())->getContextFilesPath($context->getId()) . '/panorama';
+        $name = 'share-' . filesize($file) . '.jpg';
+        if (!is_file("{$path}/{$name}") && !$this->saveFile($path, $name, file_get_contents($file))) {
+            return '';
+        }
+        return Application::get()->getRequest()->getBaseUrl() . "/{$path}/{$name}";
+    }
+
+    /** Links that end at a missing page, on this site or by way of the old one, get the present address */
+    private function correctLinks(string $body, Context $context): string
+    {
+        $request = Application::get()->getRequest();
+        $sites = '(?:https?://grhas\.centraluniteduniversity\.de|' . preg_quote($request->getBaseUrl(), '#') . ')';
+        return preg_replace_callback(
+            '#(<a\b[^>]*\bhref=")' . $sites . '/(?:index\.php/)?([\w-]+/[\w/-]+?)/?(?=")#i',
+            function (array $m) use ($request, $context): string {
+                $page = self::MOVED_PAGES[strtolower($m[2])] ?? null;
+                $journal = strtok($m[2], '/');
+                if ($page === null || strcasecmp($journal, $context->getPath()) !== 0) {
+                    return $m[0];
+                }
+                [$name, $op] = explode('/', $page) + [1 => null];
+                return $m[1] . htmlspecialchars($request->getDispatcher()->url($request, Application::ROUTE_PAGE, null, $name, $op));
+            },
+            $body
+        ) ?? $body;
+    }
+
+    private function shorten(string $text, int $length = 300): string
+    {
+        if (mb_strlen($text) <= $length) {
+            return $text;
+        }
+        return rtrim(preg_replace('/\s+\S*$/u', '', mb_substr($text, 0, $length)), ' ,;:') . '…';
+    }
+
+    /**
+     * The page around a PDF or HTML file, in the colours of one journal. Empty for a journal that is not in this theme.
+     */
+    private function getViewerBar(string $journal): string
+    {
+        $folder = __DIR__ . '/journals/';
+        $values = json_decode(file_get_contents($folder . 'viewer.json'), true)[$journal] ?? [];
+        return $values ? strtr(file_get_contents($folder . 'viewer.html'), $values) : '';
+    }
+
+    /**
+     * Put together the code of one journal. Empty for a journal that is not in this theme.
+     */
+    private function getDesign(string $journal): string
+    {
+        $folder = __DIR__ . '/journals/';
+        if (!preg_match('/^[a-z0-9_-]+$/', $journal) || !is_file($folder . $journal . '.json')) {
+            return '';
+        }
+        $design = json_decode(file_get_contents($folder . $journal . '.json'), true);
+        $base = file($folder . $design['base']);
+        $code = '';
+        foreach ($design['parts'] as $part) {
+            $code .= is_array($part) ? implode('', array_slice($base, $part[0], $part[1])) : $part;
+        }
+        return $code;
+    }
+
+    /**
+     * Save the long styles and scripts in the journal's public folder and link to them, so the browser
+     * downloads them once and not with every page. The order stays the same. A block that cannot be
+     * saved stays in the page.
+     */
+    private function moveToFiles(string $code, Context $context): string
+    {
+        $path = (new PublicFileManager())->getContextFilesPath($context->getId()) . '/panorama';
+        $url = Application::get()->getRequest()->getBaseUrl() . '/' . $path;
+        $result = preg_replace_callback(
+            '#<(style|script)((?:\s[^>]*)?)>(.*?)</\1>#s',
+            function (array $m) use ($path, $url): string {
+                [$block, $tag, $attributes, $content] = $m;
+                if (strlen($content) < self::FILE_FROM || str_contains($attributes, 'type=')) {
+                    return $block;
+                }
+                $name = substr(hash('sha256', $content), 0, 16) . ($tag === 'style' ? '.css' : '.js');
+                if (!$this->saveFile($path, $name, $content)) {
+                    return $block;
+                }
+                return $tag === 'style'
+                    ? "<link rel=\"stylesheet\"{$attributes} href=\"{$url}/{$name}\">"
+                    : "<script{$attributes} src=\"{$url}/{$name}\"></script>";
+            },
+            $code
+        );
+        return $result ?? $code;
+    }
+
+    private function saveFile(string $path, string $name, string $content): bool
+    {
+        $file = "{$path}/{$name}";
+        if (is_file($file) && filesize($file) === strlen($content)) {
+            return true;
+        }
+        if (!is_dir($path) && !@mkdir($path, 0755, true) && !is_dir($path)) {
+            return false;
+        }
+        // Written under another name first, so no visitor receives half a file.
+        $draft = $file . '.' . bin2hex(random_bytes(4));
+        if (@file_put_contents($draft, $content) !== strlen($content) || !@rename($draft, $file)) {
+            return false;
+        }
+        @chmod($file, 0644);
+        return true;
+    }
+
+    /**
+     * Write the latest announcements and the correction and retraction notices into the page, so the
+     * design does not have to load other pages to find them.
+     */
+    private function addPageData($templateMgr, Context $context, bool $isAnnouncement): void
+    {
+        try {
+            $data = ['news' => [], 'notices' => []];
+            foreach ($context->getData('enableAnnouncements') ? $this->getAnnouncements($context) : [] as $i => $item) {
+                if ($i < 5) {
+                    $data['news'][] = ['href' => $item['href'], 'title' => $item['title'], 'date' => $item['date']];
+                }
+                if ($this->isNotice($item['title'])) {
+                    $data['notices'][] = ['href' => $item['href'], 'title' => $item['title'], 'doi' => $item['doi']];
+                }
+            }
+            $articles = $this->getArticles($context);
+            foreach ($articles as $item) {
+                if ($this->isNotice($item['title'])) {
+                    $data['notices'][] = $item + ['article' => true];
+                }
+            }
+            // Only a page that shows a notice needs the article titles.
+            $needsArticles = $isAnnouncement
+                ? $this->isNotice((string) $templateMgr->getTemplateVars('announcement')?->getLocalizedData('title'))
+                : in_array(true, array_column($data['notices'], 'article'), true);
+            if ($needsArticles) {
+                $data['articles'] = $articles;
+            }
+            if (!$isAnnouncement) {
+                $data += $this->getVersions($templateMgr);
+            }
+            $this->writePageData($templateMgr, $data);
+        } catch (\Throwable $e) {
+            // Without the data the page looks for the notices itself.
+            error_log('panorama: ' . $e->getMessage());
+        }
+    }
+
+    private function writePageData($templateMgr, array $data): void
+    {
+        $templateMgr->addHeader(
+            'panoramaPageData',
+            '<script type="application/json" id="psg-page-data">'
+                . json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)
+                . '</script>'
+        );
+    }
+
+    /**
+     * The announcements of the home page or the issues of the journal, so these parts are there from the
+     * first moment and do not appear after the rest of the page.
+     */
+    private function addListData($templateMgr, Context $context, bool $isHome): void
+    {
+        try {
+            if (!$isHome) {
+                $this->writePageData($templateMgr, ['issues' => $this->getIssues($context)]);
+            } elseif ($context->getData('enableAnnouncements')) {
+                $news = array_map(
+                    fn ($item) => ['href' => $item['href'], 'title' => $item['title'], 'date' => $item['date']],
+                    array_slice($this->getAnnouncements($context), 0, 5)
+                );
+                $this->writePageData($templateMgr, ['news' => $news]);
+            }
+        } catch (\Throwable $e) {
+            // Without the data the page looks for these parts itself.
+            error_log('panorama: ' . $e->getMessage());
+        }
+    }
+
+    /** Issue, date and section of the articles found; the result list of OJS does not show them */
+    private function addSearchData($templateMgr): void
+    {
+        try {
+            $found = [];
+            // Read from the list itself: going through the iterator would leave none for the page.
+            foreach ($templateMgr->getTemplateVars('results')?->theArray ?? [] as $result) {
+                $article = $result['publishedSubmission'] ?? null;
+                if (!$article) {
+                    continue;
+                }
+                $issue = $result['issue'] ?? null;
+                $found[$article->getBestId()] = [
+                    'issue' => $issue ? $this->toPlain((string) $issue->getIssueSeries()) : '',
+                    'href' => $issue ? $this->getPageUrl('issue', $issue->getBestIssueId()) : '',
+                    'date' => substr((string) $article->getCurrentPublication()?->getData('datePublished'), 0, 10),
+                    'section' => $this->toPlain((string) ($result['section'] ?? null)?->getLocalizedTitle()),
+                ];
+            }
+            if ($found) {
+                $this->writePageData($templateMgr, ['found' => $found]);
+            }
+        } catch (\Throwable $e) {
+            error_log('panorama: ' . $e->getMessage());
+        }
+    }
+
+    /** Published issues in the order of the archive page, with their number of published articles */
+    private function getIssues(Context $context): array
+    {
+        $counts = DB::table('submissions AS s')
+            ->join('publications AS p', 'p.publication_id', '=', 's.current_publication_id')
+            ->where('s.context_id', $context->getId())
+            ->where('p.status', 3) // published
+            ->whereNotNull('p.issue_id')
+            ->groupBy('p.issue_id')
+            ->selectRaw('p.issue_id AS issue, COUNT(*) AS number')
+            ->pluck('number', 'issue');
+        $issues = Repo::issue()->getCollector()
+            ->filterByContextIds([$context->getId()])
+            ->filterByPublished(true)
+            ->orderBy(\APP\issue\Collector::ORDERBY_SEQUENCE)
+            ->getMany();
+        $items = [];
+        foreach ($issues as $issue) {
+            $items[] = [
+                'href' => $this->getPageUrl('issue', $issue->getBestIssueId()),
+                'series' => $this->toPlain((string) $issue->getIssueSeries()),
+                'title' => $this->toPlain((string) $issue->getLocalizedTitle()),
+                'image' => (string) $issue->getLocalizedCoverImageUrl(),
+                'date' => substr((string) $issue->getDatePublished(), 0, 10),
+                'n' => (int) ($counts[$issue->getId()] ?? 0),
+            ];
+        }
+        return $items;
+    }
+
+    /** The published versions of the article on this page, newest first, if there is more than one */
+    private function getVersions($templateMgr): array
+    {
+        $article = $templateMgr->getTemplateVars('article');
+        $shown = $templateMgr->getTemplateVars('publication');
+        if (!$article || !$shown) {
+            return [];
+        }
+        $published = $article->getPublishedPublications();
+        $data = $shown->getData('status') == \PKP\submission\PKPSubmission::STATUS_PUBLISHED ? [] : ['preview' => true];
+        if (count($published) < 2) {
+            return $data;
+        }
+        $request = Application::get()->getRequest();
+        $data['versions'] = [];
+        foreach (array_reverse($published) as $publication) {
+            $isLatest = $publication->getId() == $article->getData('currentPublicationId');
+            $path = $isLatest ? [$article->getBestId()] : [$article->getBestId(), 'version', $publication->getId()];
+            $data['versions'][] = [
+                'number' => (int) $publication->getData('version'),
+                'date' => substr((string) $publication->getData('datePublished'), 0, 10),
+                'href' => $request->getDispatcher()->url($request, Application::ROUTE_PAGE, null, 'article', 'view', $path),
+                'latest' => $isLatest,
+                'shown' => $publication->getId() == $shown->getId(),
+            ];
+        }
+        return $data;
+    }
+
+    private function isNotice(string $title): bool
+    {
+        return (bool) preg_match('/' . implode('|', self::NOTICE_WORDS) . '/iu', $title);
+    }
+
+    /** Announcements that have not expired, newest first */
+    private function getAnnouncements(Context $context): array
+    {
+        $rows = DB::table('announcements')
+            ->where('assoc_type', Application::getContextAssocType())
+            ->where('assoc_id', $context->getId())
+            ->where(fn ($q) => $q->whereNull('date_expire')->orWhere('date_expire', '>=', date('Y-m-d')))
+            ->where('date_posted', '<=', date('Y-m-d H:i:s'))
+            ->orderByDesc('date_posted')
+            ->limit(200)
+            ->pluck('date_posted', 'announcement_id');
+        $texts = $this->getTexts('announcement_settings', 'announcement_id', $rows->keys()->all(), ['title', 'descriptionShort', 'description'], $context);
+        $items = [];
+        foreach ($rows as $id => $date) {
+            $text = $texts[$id] ?? [];
+            preg_match('#10\.\d{4,9}/[^\s"\'<>;,)\]]+#', ($text['descriptionShort'] ?? '') . ' ' . ($text['description'] ?? ''), $doi);
+            $items[] = [
+                'href' => $this->getPageUrl('announcement', $id),
+                'title' => $this->toPlain($text['title'] ?? ''),
+                'date' => substr($date, 0, 10),
+                'doi' => strtolower(rtrim($doi[0] ?? '', '.')),
+            ];
+        }
+        return $items;
+    }
+
+    private function getArticles(Context $context): array
+    {
+        $rows = DB::table('submissions AS s')
+            ->join('publications AS p', 'p.publication_id', '=', 's.current_publication_id')
+            ->leftJoin('dois AS d', 'd.doi_id', '=', 'p.doi_id')
+            ->where('s.context_id', $context->getId())
+            ->where('p.status', 3) // published
+            ->orderByDesc('s.submission_id')
+            ->limit(2000)
+            ->get(['s.submission_id', 'p.publication_id', 'p.url_path', 'd.doi']);
+        $texts = $this->getTexts('publication_settings', 'publication_id', $rows->pluck('publication_id')->all(), ['prefix', 'title', 'subtitle'], $context);
+        $items = [];
+        foreach ($rows as $row) {
+            $text = $texts[$row->publication_id] ?? [];
+            $title = trim(($text['prefix'] ?? '') . ' ' . ($text['title'] ?? ''));
+            $id = (string) ($row->url_path ?: $row->submission_id);
+            $items[] = [
+                'id' => $id,
+                'href' => $this->getPageUrl('article', $id),
+                'title' => $this->toPlain($title . (empty($text['subtitle']) ? '' : ': ' . $text['subtitle'])),
+                'doi' => strtolower((string) $row->doi),
+            ];
+        }
+        return $items;
+    }
+
+    /** The page language first, then the journal's main language, then any other */
+    private function getTexts(string $table, string $key, array $ids, array $names, Context $context): array
+    {
+        $order = [\PKP\facades\Locale::getLocale(), $context->getPrimaryLocale()];
+        $texts = $ranks = [];
+        foreach (DB::table($table)->whereIn($key, $ids)->whereIn('setting_name', $names)->get([$key, 'locale', 'setting_name', 'setting_value']) as $row) {
+            $rank = array_search($row->locale, $order);
+            $rank = $rank === false ? 2 : $rank;
+            $id = $row->{$key};
+            if (trim((string) $row->setting_value) !== '' && $rank < ($ranks[$id][$row->setting_name] ?? 3)) {
+                $ranks[$id][$row->setting_name] = $rank;
+                $texts[$id][$row->setting_name] = $row->setting_value;
+            }
+        }
+        return $texts;
+    }
+
+    private function getPageUrl(string $page, int|string $id): string
+    {
+        $request = Application::get()->getRequest();
+        return $request->getDispatcher()->url($request, Application::ROUTE_PAGE, null, $page, 'view', [$id]);
+    }
+
+    private function toPlain(string $text): string
+    {
+        return trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+    }
+}

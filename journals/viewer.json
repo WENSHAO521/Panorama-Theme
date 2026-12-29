@@ -1,0 +1,170 @@
+{
+ "afs": {
+  "@deep": "#010b24",
+  "@button": "#d9794f",
+  "@on": "#010b24",
+  "@brand": "#46647f",
+  "@name": "\"AI & Future Society\""
+ },
+ "cprt": {
+  "@deep": "#102738",
+  "@button": "#e2b56e",
+  "@on": "#102738",
+  "@brand": "#93764c",
+  "@name": "\"Comparative Philosophy and Religious Traditions\""
+ },
+ "cropt": {
+  "@deep": "#0e0f14",
+  "@button": "#97332a",
+  "@on": "#fff",
+  "@brand": "#a8803f",
+  "@name": "\"Contemporary Review of Political Thought\""
+ },
+ "csgs": {
+  "@deep": "#031c1d",
+  "@button": "#a4dccb",
+  "@on": "#052a2b",
+  "@brand": "#4b6a45",
+  "@name": "\"Climate Sustainability & Global Systems\""
+ },
+ "cssr": {
+  "@deep": "#071226",
+  "@button": "#235f8a",
+  "@on": "#fff",
+  "@brand": "#a8803f",
+  "@name": "\"Computational Social Sciences Review\""
+ },
+ "fsss": {
+  "@deep": "#122011",
+  "@button": "#dbd68a",
+  "@on": "#1b2412",
+  "@brand": "#4b6a45",
+  "@name": "\"Food Systems, Safety & Sustainability\""
+ },
+ "ggsr": {
+  "@deep": "#070c13",
+  "@button": "#7a532a",
+  "@on": "#fff",
+  "@brand": "#a8803f",
+  "@name": "\"Global Governance Systems Review\""
+ },
+ "grhas": {
+  "@deep": "#2C1A19",
+  "@button": "#e6c590",
+  "@on": "#2C1A19",
+  "@brand": "#93764c",
+  "@name": "\"Global Review of Humanities, Arts, and Society\""
+ },
+ "healthnexus": {
+  "@deep": "#07364b",
+  "@button": "#086279",
+  "@on": "#fff",
+  "@brand": "#a8574a",
+  "@name": "\"Health Nexus\""
+ },
+ "hncbt": {
+  "@deep": "#0b2a40",
+  "@button": "#97405c",
+  "@on": "#fff",
+  "@brand": "#a8574a",
+  "@name": "\"Health Nexus: Cancer Biology and Therapeutics\""
+ },
+ "hndh": {
+  "@deep": "#053545",
+  "@button": "#0b6575",
+  "@on": "#fff",
+  "@brand": "#a8574a",
+  "@name": "\"Health Nexus: Digital Health and Medical AI\""
+ },
+ "irels": {
+  "@deep": "#142a4b",
+  "@button": "#a04a37",
+  "@on": "#fff",
+  "@brand": "#a8803f",
+  "@name": "\"International Review of Education and Learning Sciences\""
+ },
+ "jdes": {
+  "@deep": "#1f1e1d",
+  "@button": "#e8b8a8",
+  "@on": "#1f1e1d",
+  "@brand": "#93764c",
+  "@name": "\"Journal of Dance and Embodied Structure\""
+ },
+ "jesa": {
+  "@deep": "#0a2247",
+  "@button": "#1b5c98",
+  "@on": "#fff",
+  "@brand": "#46647f",
+  "@name": "\"Journal of Engineering Systems and Applications\""
+ },
+ "jlpcs": {
+  "@deep": "#1d1b1a",
+  "@button": "#9e1b1c",
+  "@on": "#fff",
+  "@brand": "#a8803f",
+  "@name": "\"Journal of Law, Psychology, and Communication Studies\""
+ },
+ "jpoii": {
+  "@deep": "#061222",
+  "@button": "#7f5a22",
+  "@on": "#fff",
+  "@brand": "#a8803f",
+  "@name": "\"Journal of Public Oversight and Institutional Integrity\""
+ },
+ "jscc": {
+  "@deep": "#060e27",
+  "@button": "#a03a4a",
+  "@on": "#fff",
+  "@brand": "#a8803f",
+  "@name": "\"Journal of Social Cognition and Communication\""
+ },
+ "pemr": {
+  "@deep": "#081825",
+  "@button": "#96502c",
+  "@on": "#fff",
+  "@brand": "#a8803f",
+  "@name": "\"PoliEcoM Administration Review\""
+ },
+ "pfr": {
+  "@deep": "#040811",
+  "@button": "#e6b46c",
+  "@on": "#17120a",
+  "@brand": "#46647f",
+  "@name": "\"Panorama Frontier Review\""
+ },
+ "resonance": {
+  "@deep": "#211A17",
+  "@button": "#e9bf8d",
+  "@on": "#211A17",
+  "@brand": "#93764c",
+  "@name": "\"Resonance: Journal of Global Music Studies\""
+ },
+ "rggd": {
+  "@deep": "#0b241e",
+  "@button": "#cfe08f",
+  "@on": "#12291b",
+  "@brand": "#4b6a45",
+  "@name": "\"Rural Governance & Green Development\""
+ },
+ "ses": {
+  "@deep": "#04161c",
+  "@button": "#86e0c8",
+  "@on": "#06222b",
+  "@brand": "#4b6a45",
+  "@name": "\"Journal of Sport and Exercise Studies\""
+ },
+ "silence": {
+  "@deep": "#25272A",
+  "@button": "#e7b3ad",
+  "@on": "#25272A",
+  "@brand": "#93764c",
+  "@name": "\"Silence\""
+ },
+ "tts": {
+  "@deep": "#142A23",
+  "@button": "#d9cfa4",
+  "@on": "#142A23",
+  "@brand": "#93764c",
+  "@name": "\"Three Teachings Studies\""
+ }
+}

@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hant\n"
+
+msgid "plugins.themes.panorama.name"
+msgstr "Panorama 主題"
+
+msgid "plugins.themes.panorama.description"
+msgstr "五個品牌樣式，依期刊自動套用。適用期刊：AFS, CPRT, CROPT, CSGS, CSSR, FSSS, GGSR, GRHAS, HEALTHNEXUS, HNCBT, HNDH, IRELS, JDES, JESA, JLPCS, JPOII, JSCC, PEMR, PFR, RESONANCE, RGGD, SES, SILENCE, TTS。請保留並啟用 Bootstrap 3 主題。"
+
+msgid "plugins.themes.panorama.style.label"
+msgstr "Panorama 樣式"
+
+msgid "plugins.themes.panorama.style.description"
+msgstr "每本期刊會自動套用所屬品牌的設計。"
+
+msgid "plugins.themes.panorama.style.option"
+msgstr "Panorama Scholarly Group（預設）"
