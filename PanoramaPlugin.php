@@ -17,6 +17,7 @@ namespace APP\plugins\themes\panorama;
 use APP\core\Application;
 use APP\facades\Repo;
 use APP\file\PublicFileManager;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use PKP\context\Context;
 use PKP\plugins\Hook;
@@ -48,6 +49,11 @@ class PanoramaPlugin extends ThemePlugin
 
     /** Smaller numbers are counted but not shown */
     private const VIEWS_FROM = 50;
+
+    /** The articles read most: how many, over how many days, and how long the list is kept */
+    private const POPULAR = 6;
+    private const POPULAR_DAYS = 90;
+    private const POPULAR_KEEP = 6 * 3600;
 
     private const NOTICE_WORDS = ['retract', 'withdraw', 'correct', 'errat', 'corrigend', 'addendum', 'expression of concern', '更正', '勘誤', '勘误', '撤稿'];
 
@@ -255,9 +261,108 @@ class PanoramaPlugin extends ThemePlugin
                 $lines .= "<meta {$kind}=\"{$key}\" content=\"" . htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . "\">\n";
             }
         }
+        if ($isHome || ($type === 'article' && !$announcement && !$templateMgr->getTemplateVars('galley'))) {
+            try {
+                $lines .= $this->getStructuredData($isHome ? null : $article, $isHome ? null : $publication, $templateMgr, $context, $description, $image, strtok($url, '?'));
+            } catch (\Throwable $e) {
+                error_log('panorama: ' . $e->getMessage());
+            }
+        }
         // After the title, because some services read only the beginning of a page.
         $start = stripos($head, '</title>');
         return $start === false ? $head . $lines : substr_replace($head, "</title>\n" . $lines, $start, 8);
+    }
+
+    /** The journal, or one article with its authors, issue and journal, in the form that search engines read (schema.org) */
+    private function getStructuredData($article, $publication, $templateMgr, Context $context, string $description, string $image, string $url): string
+    {
+        $request = Application::get()->getRequest();
+        $home = $request->getDispatcher()->url($request, Application::ROUTE_PAGE, null, 'index');
+        $home = preg_replace('#/index/?$#', '', $home);
+        $issns = array_values(array_unique(array_filter(
+            [$context->getData('onlineIssn'), $context->getData('printIssn')],
+            fn ($issn) => preg_match('/^\d{4}-\d{3}[\dX]$/', (string) $issn)
+        )));
+        $publisher = ['@type' => 'Organization', 'name' => $context->getData('publisherInstitution') ?: 'Panorama Scholarly Group', 'url' => 'https://panorama-sg.com'];
+        $journal = array_filter([
+            '@type' => 'Periodical',
+            '@id' => $home . '#journal',
+            'name' => $this->toPlain((string) $context->getLocalizedName()),
+            'issn' => count($issns) > 1 ? $issns : ($issns[0] ?? null),
+            'url' => $home,
+            'publisher' => $publisher,
+        ]);
+        if (!$article) {
+            return $this->toJsonLd($journal + array_filter(['description' => $description, 'image' => $image]));
+        }
+
+        $people = [];
+        foreach ($publication->getData('authors') ?? [] as $author) {
+            $places = [];
+            foreach ($author->getAffiliations() as $affiliation) {
+                if ($name = $this->toPlain((string) $affiliation->getLocalizedName())) {
+                    $places[] = array_filter(['@type' => 'Organization', 'name' => $name, 'sameAs' => $affiliation->getRor()]);
+                }
+            }
+            $people[] = array_filter([
+                '@type' => 'Person',
+                'name' => $this->toPlain($author->getFullName()),
+                'affiliation' => $places,
+                'sameAs' => $author->getOrcid(),
+            ]);
+        }
+        $issue = $templateMgr->getTemplateVars('issue');
+        $part = $journal;
+        if ($issue && $issue->getShowVolume() && $issue->getVolume()) {
+            $part = ['@type' => 'PublicationVolume', 'volumeNumber' => (string) $issue->getVolume(), 'isPartOf' => $part];
+        }
+        if ($issue && $issue->getShowNumber() && $issue->getNumber()) {
+            $part = ['@type' => 'PublicationIssue', 'issueNumber' => (string) $issue->getNumber(), 'isPartOf' => $part];
+        }
+        $pages = $publication->getPageArray();
+        $doi = $publication->getDoi();
+        $words = [];
+        foreach ((array) $publication->getLocalizedData('keywords') as $word) {
+            $words[] = $this->toPlain((string) (is_array($word) ? $word['name'] ?? '' : $word));
+        }
+        $data = array_filter([
+            '@type' => 'ScholarlyArticle',
+            '@id' => $url . '#article',
+            'headline' => $title = $this->toPlain((string) $publication->getLocalizedFullTitle()),
+            'name' => $title,
+            'author' => $people,
+            'datePublished' => substr((string) $publication->getData('datePublished'), 0, 10),
+            'abstract' => $this->toPlain(str_replace('<', ' <', (string) $publication->getLocalizedData('abstract'))),
+            'keywords' => array_values(array_filter($words)),
+            'inLanguage' => str_replace('_', '-', (string) $publication->getData('locale')),
+            'isPartOf' => $part,
+            'pageStart' => $pages[0][0] ?? null,
+            'pageEnd' => $pages ? end($pages)[1] ?? null : null,
+            'identifier' => $doi ? ['@type' => 'PropertyValue', 'propertyID' => 'DOI', 'value' => $doi] : null,
+            'sameAs' => $doi ? 'https://doi.org/' . $doi : null,
+            'image' => $image,
+            'license' => $publication->getData('licenseUrl') ?: $context->getData('licenseUrl'),
+            'publisher' => $publisher,
+            'url' => $url,
+            'mainEntityOfPage' => $url,
+        ]) + ((int) $context->getData('publishingMode') === 0 ? ['isAccessibleForFree' => true] : []);
+        $steps = [[$journal['name'], $home]];
+        if ($issue) {
+            $steps[] = [$this->toPlain((string) $issue->getIssueIdentification(['showTitle' => false])), $this->getPageUrl('issue', $issue->getBestIssueId())];
+        }
+        $steps[] = [$title, $url];
+        $trail = [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => array_map(fn ($step, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $step[0], 'item' => $step[1]], $steps, array_keys($steps)),
+        ];
+        return $this->toJsonLd($data) . $this->toJsonLd($trail);
+    }
+
+    private function toJsonLd(array $data): string
+    {
+        return '<script type="application/ld+json">'
+            . json_encode(['@context' => 'https://schema.org'] + $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)
+            . "</script>\n";
     }
 
     private function getShareImage(string $journal, Context $context): string
@@ -414,13 +519,13 @@ class PanoramaPlugin extends ThemePlugin
             $data = ['news' => [], 'notices' => []];
             foreach ($context->getData('enableAnnouncements') ? $this->getAnnouncements($context) : [] as $i => $item) {
                 if ($i < 5) {
-                    $data['news'][] = ['href' => $item['href'], 'title' => $item['title'], 'date' => $item['date']];
+                    $data['news'][] = $this->getNewsItem($item);
                 }
                 if ($this->isNotice($item['title'])) {
                     $data['notices'][] = ['href' => $item['href'], 'title' => $item['title'], 'doi' => $item['doi']];
                 }
             }
-            $articles = $this->getArticles($context);
+            $articles = array_values($this->getArticles($context));
             foreach ($articles as $item) {
                 if ($this->isNotice($item['title'])) {
                     $data['notices'][] = $item + ['article' => true];
@@ -438,10 +543,16 @@ class PanoramaPlugin extends ThemePlugin
                 if ($issue = $templateMgr->getTemplateVars('issue')) {
                     $data['cover'] = $this->getCoverSize($issue);
                 }
+                try {
+                    $data['works'] = $this->getOtherWorks($templateMgr, $context);
+                } catch (\Throwable $e) {
+                    error_log('panorama: ' . $e->getMessage());
+                }
             }
             if ($isAnnouncement && ($id = (int) $templateMgr->getTemplateVars('announcement')?->getKey())) {
                 $this->countView($context, $id);
                 $data['views'] = (object) $this->getViews($context, $id);
+                $data['deadlines'] = (object) $this->getDeadlines($context);
             }
             $this->writePageData($templateMgr, $data);
         } catch (\Throwable $e) {
@@ -469,12 +580,17 @@ class PanoramaPlugin extends ThemePlugin
         try {
             if (!$isHome) {
                 $this->writePageData($templateMgr, ['issues' => $this->getIssues($context)]);
-            } elseif ($context->getData('enableAnnouncements')) {
-                $news = array_map(
-                    fn ($item) => ['href' => $item['href'], 'title' => $item['title'], 'date' => $item['date']],
-                    array_slice($this->getAnnouncements($context), 0, 5)
-                );
-                $this->writePageData($templateMgr, ['news' => $news]);
+            } else {
+                $data = [];
+                if ($context->getData('enableAnnouncements')) {
+                    $data['news'] = array_map($this->getNewsItem(...), array_slice($this->getAnnouncements($context), 0, 5));
+                }
+                try {
+                    $data['popular'] = $this->getPopular($context);
+                } catch (\Throwable $e) {
+                    error_log('panorama: ' . $e->getMessage());
+                }
+                $this->writePageData($templateMgr, $data);
             }
         } catch (\Throwable $e) {
             // Without the data the page looks for these parts itself.
@@ -486,7 +602,10 @@ class PanoramaPlugin extends ThemePlugin
     private function addViews($templateMgr, Context $context): void
     {
         try {
-            $this->writePageData($templateMgr, ['views' => (object) $this->getViews($context)]);
+            $this->writePageData($templateMgr, [
+                'views' => (object) $this->getViews($context),
+                'deadlines' => (object) $this->getDeadlines($context),
+            ]);
         } catch (\Throwable $e) {
             error_log('panorama: ' . $e->getMessage());
         }
@@ -666,9 +785,58 @@ class PanoramaPlugin extends ThemePlugin
                 'title' => $this->toPlain($text['title'] ?? ''),
                 'date' => substr($date, 0, 10),
                 'doi' => strtolower(rtrim($doi[0] ?? '', '.')),
+                'deadline' => $this->findDeadline($text),
+                'id' => (int) $id,
             ];
         }
         return $items;
+    }
+
+    private function getNewsItem(array $item): array
+    {
+        return array_filter(['href' => $item['href'], 'title' => $item['title'], 'date' => $item['date'], 'deadline' => $item['deadline']]);
+    }
+
+    /** The last day of every call that names one, by announcement */
+    private function getDeadlines(Context $context): array
+    {
+        return array_filter(array_column($this->getAnnouncements($context), 'deadline', 'id'));
+    }
+
+    /** The last day for submissions, as YYYY-MM-DD, when the announcement is a call and names it with its year */
+    private function findDeadline(array $text): string
+    {
+        $title = $this->toPlain($text['title'] ?? '');
+        if (!preg_match('/\bcalls?\b|\bcfp\b|deadline|submi|invit|徵稿|征稿|徵文|征文|投稿|截稿/iu', $title)) {
+            return '';
+        }
+        $months = 'Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?';
+        $date = "(?:(?<!\\d)\\d{1,2}(?:st|nd|rd|th)?\\s+(?:{$months})\\.?,?\\s+\\d{4}|(?:{$months})\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4}|\\d{4}\\s*[-\\/.年]\\s*\\d{1,2}\\s*[-\\/.月]\\s*\\d{1,2})";
+        $found = [];
+        // "Call for Mini Reviews | 20 November 2026–20 November 2027"
+        if (preg_match("/{$date}\\s*[–—-]\\s*({$date})\\s*$/iu", $title, $m)) {
+            $found[] = $m[1];
+        }
+        $label = '(?<!revision )(?<!review )(?<!registration )(?<!payment )deadline|submissions? (?:close|due|window|period)|截稿|截止(?:日期|時間|时间|日)';
+        foreach (['title', 'descriptionShort', 'description'] as $name) {
+            $plain = $this->toPlain(str_replace('<', ' <', $text[$name] ?? ''));
+            preg_match_all("/(?:{$label})[^.;。；]{0,40}?({$date})(?:\\s*\\(?(?:extended |延長|延长)?(?:to|until|至|到|[–—-])\\s*({$date}))?/iu", $plain, $m);
+            array_push($found, ...$m[1], ...$m[2]);
+        }
+        $days = array_map(function (string $day): string {
+            if (preg_match('/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})$/u', $day, $m)) {
+                [, $year, $month, $day] = $m;
+            } else {
+                preg_match('/\d{4}$/', $day, $y);
+                preg_match('/[a-z]{3}/i', preg_replace('/\d+(?:st|nd|rd|th)/i', '', $day), $name);
+                preg_match('/\d{1,2}(?!\d)/', $day, $d);
+                $month = 1 + (int) array_search(strtolower($name[0] ?? ''), ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']);
+                [$year, $day] = [$y[0] ?? 0, $d[0] ?? 0];
+            }
+            return checkdate((int) $month, (int) $day, (int) $year) ? sprintf('%04d-%02d-%02d', $year, $month, $day) : '';
+        }, array_filter($found));
+        // An abstract is due before the paper, and an extended deadline comes after the first.
+        return $days ? max($days) : '';
     }
 
     private function getArticles(Context $context): array
@@ -680,21 +848,113 @@ class PanoramaPlugin extends ThemePlugin
             ->where('p.status', 3) // published
             ->orderByDesc('s.submission_id')
             ->limit(2000)
-            ->get(['s.submission_id', 'p.publication_id', 'p.url_path', 'd.doi']);
+            ->get(['s.submission_id', 'p.publication_id', 'p.url_path', 'p.date_published', 'd.doi']);
         $texts = $this->getTexts('publication_settings', 'publication_id', $rows->pluck('publication_id')->all(), ['prefix', 'title', 'subtitle'], $context);
         $items = [];
         foreach ($rows as $row) {
             $text = $texts[$row->publication_id] ?? [];
             $title = trim(($text['prefix'] ?? '') . ' ' . ($text['title'] ?? ''));
             $id = (string) ($row->url_path ?: $row->submission_id);
-            $items[] = [
+            $items[$row->submission_id] = [
                 'id' => $id,
+                'publication' => (int) $row->publication_id,
+                'date' => substr((string) $row->date_published, 0, 10),
                 'href' => $this->getPageUrl('article', $id),
                 'title' => $this->toPlain($title . (empty($text['subtitle']) ? '' : ': ' . $text['subtitle'])),
                 'doi' => strtolower((string) $row->doi),
             ];
         }
         return $items;
+    }
+
+    /** The articles read most, by the views and downloads that OJS counts without crawlers */
+    private function getPopular(Context $context): array
+    {
+        $ids = Cache::remember("panoramaPopular.{$context->getId()}", self::POPULAR_KEEP, function () use ($context): array {
+            $count = fn (?string $from) => DB::table('metrics_submission')
+                ->where('context_id', $context->getId())
+                ->whereIn('assoc_type', [Application::ASSOC_TYPE_SUBMISSION, Application::ASSOC_TYPE_SUBMISSION_FILE])
+                ->when($from, fn ($q) => $q->where('date', '>=', $from))
+                ->groupBy('submission_id')
+                ->orderByRaw('SUM(metric) DESC, submission_id DESC')
+                ->limit(3 * self::POPULAR)
+                ->pluck('submission_id')
+                ->all();
+            return $count(date('Y-m-d', strtotime('-' . self::POPULAR_DAYS . ' days')));
+        });
+        $articles = $this->getArticles($context);
+        $items = [];
+        foreach ($ids as $id) {
+            if (isset($articles[$id]) && !$this->isNotice($articles[$id]['title']) && count($items) < self::POPULAR) {
+                $items[$id] = $articles[$id];
+            }
+        }
+        $authors = $this->getAuthors($context, array_column($items, 'publication', 'id'));
+        return array_values(array_map(fn ($item) => [
+            'href' => $item['href'],
+            'title' => $item['title'],
+            'authors' => array_column($authors[$item['publication']] ?? [], 'name'),
+        ], $items));
+    }
+
+    /** What each author of this article has also published in the journal, newest first */
+    private function getOtherWorks($templateMgr, Context $context): array
+    {
+        $publication = $templateMgr->getTemplateVars('publication') ?? $templateMgr->getTemplateVars('article')?->getCurrentPublication();
+        if (!$publication) {
+            return [];
+        }
+        $own = $this->getAuthors($context, [$publication->getId()])[$publication->getId()] ?? [];
+        $articles = array_filter(
+            $this->getArticles($context),
+            fn ($item, $id) => $id !== (int) $publication->getData('submissionId') && !$this->isNotice($item['title']),
+            ARRAY_FILTER_USE_BOTH
+        );
+        $others = $this->getAuthors($context, array_column($articles, 'publication'));
+        $works = [];
+        foreach ($own as $author) {
+            $items = [];
+            foreach ($articles as $item) {
+                foreach ($others[$item['publication']] ?? [] as $other) {
+                    if ($this->isSamePerson($author, $other)) {
+                        $items[] = ['href' => $item['href'], 'title' => $item['title'], 'date' => $item['date']];
+                        break;
+                    }
+                }
+            }
+            usort($items, fn ($a, $b) => strcmp($b['date'], $a['date']));
+            $works[] = ['name' => $author['name'], 'items' => array_slice($items, 0, 20)];
+        }
+        return $works;
+    }
+
+    /** One ORCID decides; without two of them to compare, the full name does */
+    private function isSamePerson(array $a, array $b): bool
+    {
+        if ($a['orcid'] !== '' && $b['orcid'] !== '') {
+            return $a['orcid'] === $b['orcid'];
+        }
+        $plain = fn (string $name) => mb_strtolower(preg_replace('/[^\p{L}\p{N}]+/u', '', $name));
+        return $plain($a['name']) !== '' && $plain($a['name']) === $plain($b['name']);
+    }
+
+    /** The authors of these publications in their order, by publication */
+    private function getAuthors(Context $context, array $publicationIds): array
+    {
+        $rows = DB::table('authors')->whereIn('publication_id', $publicationIds)->orderBy('seq')->orderBy('author_id')->pluck('publication_id', 'author_id');
+        $texts = $this->getTexts('author_settings', 'author_id', $rows->keys()->all(), ['givenName', 'familyName', 'preferredPublicName', 'orcid'], $context);
+        $authors = [];
+        foreach ($rows as $id => $publicationId) {
+            $text = $texts[$id] ?? [];
+            $name = $text['preferredPublicName'] ?? trim(($text['givenName'] ?? '') . ' ' . ($text['familyName'] ?? ''));
+            if ($name !== '') {
+                $authors[$publicationId][] = [
+                    'name' => $this->toPlain($name),
+                    'orcid' => preg_match('/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/i', $text['orcid'] ?? '', $m) ? strtoupper($m[0]) : '',
+                ];
+            }
+        }
+        return $authors;
     }
 
     /** The page language first, then the journal's main language, then any other */
