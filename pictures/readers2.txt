@@ -11,18 +11,18 @@ healthnexus/article/view/348 {"pages":8,"version":"4.10.38","refs":7,"shown":4,"
    p3 #5 "5" => National Institute for Health and Care Excellence. Hip fracture: management. London: NICE; 2023.
    p8 jump to page 8 "7"
 jscc/article/view/291 swap 2032 52597
-jscc/article/view/291 {"pages":10,"version":"4.10.38","refs":52,"shown":5,"jump":10} errors []
+jscc/article/view/291 {"pages":10,"version":"4.10.38","refs":52,"shown":10,"jump":5} errors []
    p2 #16 "Glikson & Woolley" => Glikson, E., & Woolley, A. W. (2020). Human trust in artificial intelligence: Review of empirical research. Academy of Management Annals, 14(2), 627-660. https://doi.org/
    p2 jump to page 9 "2004"
    p2 #38 "Reeves" => Reeves, B., & Nass, C. (1996). The media equation: How people treat computers, television, and new media like real people and places. CSLI Publications.
-   p3 jump to page 9 "1995"
-   p3 jump to page 9 "2007"
-   p3 jump to page 9 "2009"
+   p3 #12 "1995" => Durkheim, E. (1995). The elementary forms of religious life (K. E. Fields, Trans.). Free Press. (Original work published 1912)
+   p3 #4 "2007" => Bloom, P. (2007). Religion is natural. Developmental Science, 10(1), 147-151. https://doi.org/10.1111/j.1467-7687.2007.00577.x
+   p3 #25 "2009" => Kelemen, D., & Rosset, E. (2009). The human function compunction: Teleological explanation in adults. Cognition, 111(1), 138-143. https://doi.org/10.1016/j.cognition.2009
    p4 #41 "Sundar" => Sundar, S. S. (2020). Rise of machine agency: A framework for studying the psychology of human-AI interaction (HAII). Journal of Computer-Mediated Communication, 25(1), 7
-   p4 jump to page 10 "2020"
+   p4 #41 "2020" => Sundar, S. S. (2020). Rise of machine agency: A framework for studying the psychology of human-AI interaction (HAII). Journal of Computer-Mediated Communication, 25(1), 7
    p4 jump to page 7 "Figure 1"
    p5 #24 "Kay et al." => Kay, A. C., Gaucher, D., Napier, J. L., Callan, M. J., & Laurin, K. (2008). God and the government: Testing a compensatory control mechanism for the support of external s
-   p5 jump to page 9 "2007"
+   p5 #13 "2007" => Epley, N., Waytz, A., & Cacioppo, J. T. (2007). On seeing human: A three-factor theory of anthropomorphism. Psychological Review, 114(4), 864-886. https://doi.org/10.1037
    p5 jump to page 9 "2024"
    p6 jump to page 7 "Table 1"
    p6 #13 "Epley et al." => Epley, N., Waytz, A., & Cacioppo, J. T. (2007). On seeing human: A three-factor theory of anthropomorphism. Psychological Review, 114(4), 864-886. https://doi.org/10.1037
