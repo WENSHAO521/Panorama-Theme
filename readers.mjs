@@ -1,0 +1,21 @@
+import puppeteer from 'puppeteer-core';import fs from 'fs';
+const R=JSON.parse(fs.readFileSync('designs/readers.json','utf8')),S='https://journals.panorama-sg.com',PART=+process.argv[2]||0,log=[];fs.mkdirSync('pictures',{recursive:true});
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],protocolTimeout:30000}),wait=t=>new Promise(r=>setTimeout(r,t));
+const L=['Resonance/article/view/360','csgs/article/view/274','healthnexus/article/view/348','Silence/article/view/314','csgs/article/view/259','jscc/article/view/291','healthnexus/article/view/267','tts/article/view/298','Silence/article/view/227','afs/article/view/324','afs/article/view/366','Silence/article/view/251'].filter((x,i)=>i%3===PART);
+for(const a of L){const key=a.split('/')[0].toLowerCase(),p=await b.newPage(),errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+ try{const h=await (await fetch(S+'/'+a)).text(),u=(h.match(new RegExp('href="('+S+'/'+a+'/\\d+)"','i'))||[])[1];if(!u){log.push(a+' no reader link');continue}
+ await p.setViewport({width:1440,height:900});await p.setRequestInterception(true);
+ p.on('request',async q=>{if(q.isNavigationRequest()&&q.frame()===p.mainFrame()){const r=await fetch(q.url());let t=await r.text();const i=t.indexOf('<!-- PSG file viewer'),k=t.indexOf('</script>',t.indexOf('<script',t.indexOf('id="psg-viewer"',i)))+9;log.push(a+' swap '+i+' '+k);t=t.slice(0,i)+R[key]+t.slice(k);return q.respond({status:200,contentType:'text/html; charset=utf-8',body:t})}q.continue()});
+ await p.goto(u,{waitUntil:'load',timeout:45000});await p.waitForFunction(()=>{const f=document.querySelector('iframe'),w=f&&f.contentWindow;return w&&w.PDFViewerApplication&&w.PDFViewerApplication.pdfDocument&&w.document.querySelector('.textLayer')},{timeout:25000});await wait(1200);
+ const o=await p.evaluate(async shotAt=>{const f=document.querySelector('iframe'),w=f.contentWindow,A=w.PDFViewerApplication,zz=t=>new Promise(r=>setTimeout(r,t)),out=[];let shown=0,jump=0,t0=0;
+  for(let n=1;n<=A.pagesCount&&out.length<16;n++){A.page=n;let l=[];for(let i=0;i<25;i++){await zz(100);const v=w.document.querySelector('.page[data-page-number="'+n+'"]');l=[...v.querySelectorAll('.annotationLayer a[href*="#"]')].filter(x=>!/^https?:/.test(x.getAttribute('href')));if(v.querySelector('.annotationLayer')&&v.querySelector('.textLayer .endOfContent'))break}
+   for(const x of l.filter((x,i)=>i%Math.ceil(l.length/3)===0)){const r=x.getBoundingClientRect(),top=A.pdfViewer.container.scrollTop;if(r.bottom<0||r.top>w.innerHeight){x.scrollIntoView({block:'center'});await zz(150)}
+     const q=x.getBoundingClientRect(),t=performance.now();x.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true,button:0}));let note=null;for(let i=0;i<30&&!note;i++){await zz(50);note=document.querySelector('.psg-note')}
+     const ms=Math.round(performance.now()-t),z=v=>{const s=[...v.querySelectorAll('.textLayer span')].filter(e=>{const c=e.getBoundingClientRect();return c.left<q.right&&c.right>q.left&&c.top<q.bottom-2&&c.bottom>q.top+2}).map(e=>e.textContent).join(' ');return s.slice(0,60)};
+     if(note){shown++;const c=note.getBoundingClientRect(),clean=note.querySelector('.psg-note-text').textContent.trim(),own=[...document.querySelectorAll('.psg-refs li')].some(e=>e.textContent.replace(/\s+/g,' ').includes(clean.replace(/\s+/g,' ').slice(0,40)));out.push('p'+n+' '+ms+'ms '+(own?'LIST ':'PDF ')+(c.left>=0&&c.right<=innerWidth&&c.bottom<=innerHeight?'':'OUTSIDE ')+'"'+z(x.closest('.page'))+'" => '+clean.slice(0,170))}else{jump++;out.push('p'+n+' jump to page '+A.page+' "'+z(x.closest('.page'))+'"');A.page=n;await zz(150)}
+     if(shown===1&&!t0){t0=1;window.keepNote=1}}}
+  return{pages:A.pagesCount,version:w.pdfjsLib&&w.pdfjsLib.version,refs:document.querySelectorAll('.psg-refs li').length,shown,jump,out}});
+ log.push(a+' '+JSON.stringify({...o,out:undefined})+' errors '+JSON.stringify([...new Set(errs)]));o.out.forEach(x=>log.push('   '+x));
+ if(o.shown)await p.screenshot({path:'pictures/note-'+a.replace(/\W+/g,'-')+'.jpg',type:'jpeg',quality:80});
+ }catch(e){log.push(a+' '+String(e).slice(0,300)+' errors '+JSON.stringify(errs.slice(0,3)))}await p.close();}
+await b.close();fs.writeFileSync('pictures/readers'+PART+'.txt',log.join('\n'));
