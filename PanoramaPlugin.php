@@ -882,14 +882,14 @@ class PanoramaPlugin extends ThemePlugin
         }
         $months = 'Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?';
         $date = "(?:(?<!\\d)\\d{1,2}(?:st|nd|rd|th)?\\s+(?:{$months})\\.?,?\\s+\\d{4}|(?:{$months})\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4}|\\d{4}\\s*[-\\/.年]\\s*\\d{1,2}\\s*[-\\/.月]\\s*\\d{1,2})";
-        $found = ['general' => [], 'abstract' => [], 'full' => []];
+        $found = ['general' => [], 'abstract' => [], 'full' => [], 'extension' => []];
         // A date range at the end of a call's title describes the submission window.
         if (preg_match("/{$date}\s*[–—-]\s*({$date})\s*$/iu", $title, $m)) {
             $found['general'][] = $m[1];
         }
         // Only explicit submission labels, or a bare deadline at the start of a clause.
         // A generic deadline "for registration/payment/revision" is not a submission deadline.
-        $label = '(?:(?:full\s+(?:paper|manuscript)s?|(?:paper|manuscript|abstract)s?|submissions?)\s+(?:submission\s+)?deadline|deadline\s+for\s+(?:submissions?|(?:full\s+)?(?:paper|manuscript|abstract)s?)|submissions?\s+(?:are\s+)?(?:close|due|window|period)|(?:full\s+)?(?:papers?|manuscripts?|abstracts?)\s+(?:must\s+be\s+submitted|are\s+due)|(?:投稿|徵稿|征稿|徵文|征文|(?:全文|摘要)\s*(?:提交|遞交|递交|投稿|送交)?)\s*截止(?:日期|時間|时间|日)?|截稿(?:日期|時間|时间|日)?|(?<![\p{L}])(?:the\s+)?deadline\s*(?:is\s*)?[:：]|(?:^|[;；。])\s*截止(?:日期|時間|时间|日)?)';
+        $label = '(?:(?:full\s+(?:paper|manuscript)s?|(?:paper|manuscript|abstract)s?|submissions?)\s+(?:submission\s+)?deadline|deadline\s+for\s+(?:submissions?|(?:full\s+)?(?:paper|manuscript|abstract)s?)|submissions?\s+(?:are\s+)?(?:close|due|window|period)|(?:full\s+)?(?:papers?|manuscripts?|abstracts?)\s+(?:must\s+be\s+submitted|are\s+due)|(?:投稿|徵稿|征稿|徵文|征文|(?:全文|摘要)\s*(?:提交|遞交|递交|投稿|送交)?)\s*截止(?:日期|時間|时间|日)?|截稿(?:日期|時間|时间|日)?|(?<![\p{L}])(?:the\s+)?deadline\s*(?:(?:is\s*)?[:：]|(?:has\s+been\s+)?extended\s+(?:to|until)|extension\s*[:：])|(?:^|[;；。])\s*截止(?:日期|時間|时间|日)?)';
         foreach (['title', 'descriptionShort', 'description'] as $name) {
             $plain = $this->toPlain(str_replace('<', ' <', $text[$name] ?? ''));
             preg_match_all("/({$label})([^.;。；]{0,40}?)({$date})(?:\s*\(?(?:extended |延長|延长)?(?:to|until|至|到|[–—-])\s*({$date}))?/iu", $plain, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
@@ -898,17 +898,29 @@ class PanoramaPlugin extends ThemePlugin
                 $before = preg_replace('/^.*[.;。；]/us', '', $prefix);
                 // Exclude an otherwise plausible label qualified by a later editorial stage.
                 $unrelated = '/\b(?:revisions?|revised|reviews?|registration|payments?|fees?|notification|acceptance)\b|修訂|修订|審稿|审稿|註冊|注册|繳費|缴费|報名|报名/iu';
-                $generic = (bool) preg_match('/^(?:the\s+)?deadline\s*(?:is\s*)?[:：]$/iu', trim($m[1][0]));
+                $generic = (bool) preg_match('/^(?:the\s+)?deadline\s*(?:(?:is\s*)?[:：]|(?:has\s+been\s+)?extended\s+(?:to|until)|extension\s*[:：])$/iu', trim($m[1][0]));
                 if (preg_match('/(?:revis(?:ion|ed)|review|registrat(?:ion|e)|payments?|fees?|notification|acceptance|修訂|修订|審稿|审稿|註冊|注册|繳費|缴费)\s*$/iu', $before)
                     || ($generic && preg_match($unrelated, $before)) || preg_match($unrelated, $m[2][0])) {
                     continue;
                 }
                 $kind = preg_match('/\babstract|摘要/iu', $m[1][0]) ? 'abstract'
                     : (preg_match('/\b(?:full\s+)?(?:paper|manuscript)|全文/iu', $m[1][0]) ? 'full' : 'general');
+                // An explicitly extended submission deadline supersedes an earlier full-paper
+                // deadline even when the later sentence has no 'full paper' qualifier.
+                // An abstract-only extension must not supersede a full-paper deadline.
+                $extension = '\b(?:extend(?:ed|ing)?|extension)\b|延[長长期至後后]|推[遲迟]';
+                if ($kind === 'general' && preg_match('/(?:\babstract|摘要)\s*[:：]?\s*(?:extended\s*|延[長长期]\s*)?$/iu', $before)) {
+                    $kind = 'abstract';
+                }
+                if ($kind === 'general' && !preg_match($unrelated, $before)
+                    && (preg_match('/(?:' . $extension . ')\s*$/iu', $before)
+                        || preg_match('/' . $extension . '/iu', $m[0][0]))) {
+                    $kind = 'extension';
+                }
                 array_push($found[$kind], $m[3][0], $m[4][0] ?? '');
             }
         }
-        $found = $found['full'] ?: ($found['general'] ?: $found['abstract']);
+        $found = array_merge($found['full'] ?: ($found['general'] ?: $found['abstract']), $found['extension']);
         $days = array_map(function (string $day): string {
             if (preg_match('/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})$/u', $day, $m)) {
                 [, $year, $month, $day] = $m;
