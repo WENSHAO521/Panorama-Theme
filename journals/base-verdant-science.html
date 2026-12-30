@@ -3274,7 +3274,7 @@ body{border-top:6px solid var(--psg-brand)!important}
     recommendations(side);
     if(given.preview)notice(main,'Preview','This version has not been published. Readers cannot see it yet.').classList.add('is-preview');
     else if(old)notice(main,'Earlier version','You are reading version '+shown.number+', published on '+day(shown.date)+'. A newer version is available.',latest.href,'Read the latest version');
-    if(revised)notice(main,'Correction','This article has been corrected. This is version '+shown.number+', published on '+day(shown.date)+'.',first.href,'Read version '+first.number).classList.add('is-general');
+    if(corrected&&shown&&shown===latest&&shown!==first)notice(main,'Correction','This article has been corrected. This is version '+shown.number+', published on '+day(shown.date)+'.',first.href,'Read version '+first.number).classList.add('is-general');
     else if(corrected&&!old)notice(main,'Correction','This article has been corrected since it was first published.').classList.add('is-general');
     linkNotices(main,title,noticeOf,doi?doiOf(doi.href):'',abs?abs.innerHTML:'');
 
