@@ -2,6 +2,6 @@ phone a real click opens it true
   box [12,409,378,604,390,800]
   Escape closes it true
   the cross closes it true
-  scrolling closes it false
+  scrolling closes it true
   Go to reference 2 to 12, closed true
   errors []

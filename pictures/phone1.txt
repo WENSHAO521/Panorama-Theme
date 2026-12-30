@@ -2,6 +2,6 @@ desk a real click opens it true
   box [1008,494,1428,665,1440,900]
   Escape closes it true
   the cross closes it true
-  scrolling closes it false
+  scrolling closes it true
   Go to reference 2 to 12, closed true
   errors []
