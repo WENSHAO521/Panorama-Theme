@@ -28,7 +28,7 @@ use PKP\security\Role;
 class PanoramaPlugin extends ThemePlugin
 {
     /** Found in every version of the design code pasted into the Custom Header plugin */
-    private const PASTED_CODE = '/id="psg-(?:redesign|details)/';
+    private const PASTED_CODE = '/\bid\s*=\s*["\']psg-(?:redesign|details)/i';
 
     /** Links in the journals' own texts whose page has another address now */
     private const MOVED_PAGES = [
@@ -55,7 +55,8 @@ class PanoramaPlugin extends ThemePlugin
     private const POPULAR_DAYS = 90;
     private const POPULAR_KEEP = 6 * 3600;
 
-    private const NOTICE_WORDS = ['retract', 'withdraw', 'correct', 'errat', 'corrigend', 'addendum', 'expression of concern', '更正', '勘誤', '勘误', '撤稿'];
+    // Match an editorial notice heading, not a word occurring in an ordinary research title.
+    private const NOTICE_HEADING = '/^[\s\[\(【]*(?:notice of (?:retraction|correction)\b|retraction notice\b|expression of concern\b|(?:(?:author|publisher)(?:[’\']s)?\s+)?(?:retraction|correction|errat(?:um|a)|corrigend(?:um|a)|addendum)(?:\s+notice)?\s*(?:[\]\):：–—-]|(?:to)\b|$)|更正(?:公告|通知|聲明|声明|[:：])|勘[誤误](?:公告|通知|[:：])|撤稿(?:公告|通知|聲明|声明|[:：]))/iu';
 
     /**
      * @copydoc ThemePlugin::init()
@@ -151,12 +152,16 @@ class PanoramaPlugin extends ThemePlugin
 
         // Pages the design reads in the background are only searched for text.
         $isLite = isset($_SERVER['HTTP_X_PSG_LITE']) || ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'XMLHttpRequest';
-        // The same header name as the Custom Header plugin, so the design never appears twice.
-        // Anything else saved there is kept.
-        $pasted = (string) PluginRegistry::getPlugin('generic', 'customheaderplugin')
-            ?->getSetting($context->getId(), 'content');
+        // Replace only identifiable theme blocks. Preserve independent verification tags,
+        // scripts and styles, and never re-enable a disabled Custom Header plugin.
+        $custom = PluginRegistry::getPlugin('generic', 'customheaderplugin');
+        $pasted = $custom && $custom->getEnabled($context->getId())
+            ? (string) $custom->getSetting($context->getId(), 'content') : '';
+        if (preg_match(self::PASTED_CODE, $pasted)) {
+            $templateMgr->addHeader('custom', $this->withoutLegacyDesign($pasted, $isViewer ? $this->getDesign($journal) : $code));
+        }
         $templateMgr->addHeader(
-            preg_match(self::PASTED_CODE, $pasted) ? 'custom' : 'panoramaDesign',
+            'panoramaDesign',
             $isLite ? '' : ($isViewer ? $this->getDesignFonts($journal, $context) . $code : $this->moveToFiles($code, $context))
         );
         if (!$isLite && $isViewer) {
@@ -435,13 +440,51 @@ class PanoramaPlugin extends ThemePlugin
             foreach ($templateMgr->getTemplateVars('galleyPublication')?->getData('authors') ?? [] as $author) {
                 $names[] = $this->toPlain((string) $author->getFullName());
             }
+            $data = [];
             if ($names = array_filter($names)) {
-                $this->writePageData($templateMgr, ['authors' => implode(', ', $names)]);
+                $data['authors'] = implode(', ', $names);
+            }
+            $publication = $templateMgr->getTemplateVars('galleyPublication');
+            $article = $templateMgr->getTemplateVars('article') ?? $templateMgr->getTemplateVars('submission');
+            if ($publication && $article) {
+                $path = [$article->getBestId()];
+                if ($publication->getId() != $article->getData('currentPublicationId')) {
+                    array_push($path, 'version', $publication->getId());
+                }
+                $request = Application::get()->getRequest();
+                $data['articleUrl'] = $request->getDispatcher()->url($request, Application::ROUTE_PAGE, null, 'article', 'view', $path);
+            }
+            if ($data) {
+                $this->writePageData($templateMgr, $data);
             }
         } catch (\Throwable $e) {
             // Without the data the page takes the names from the article page.
             error_log('panorama: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Remove exact legacy design blocks and older versions of the same named blocks, retaining
+     * everything not identified as part of the theme. No persisted settings are modified.
+     */
+    private function withoutLegacyDesign(string $pasted, string $design): string
+    {
+        $pattern = '#<(script|style)\b[^>]*>.*?</\1\s*>|<link\b[^>]*>#is';
+        $id = fn (string $block) => preg_match('/^<[^>]*\s+id\s*=\s*(["\'])(.*?)\1/is', $block, $m) ? strtolower($m[2]) : '';
+        preg_match_all($pattern, $design, $matches);
+        $known = $ids = [];
+        foreach ($matches[0] as $block) {
+            $known[hash('sha256', trim($block))] = true;
+            if ($name = $id($block)) {
+                $ids[$name] = true;
+            }
+        }
+        return preg_replace_callback($pattern, function (array $m) use ($known, $ids, $id): string {
+            $block = $m[0];
+            $name = $id($block);
+            return isset($known[hash('sha256', trim($block))]) || isset($ids[$name])
+                || preg_match('/^psg-(?:redesign|details)(?:-|$)/', $name) ? '' : $block;
+        }, $pasted) ?? $pasted;
     }
 
     /**
@@ -521,20 +564,30 @@ class PanoramaPlugin extends ThemePlugin
                 if ($i < 5) {
                     $data['news'][] = $this->getNewsItem($item);
                 }
-                if ($this->isNotice($item['title'])) {
-                    $data['notices'][] = ['href' => $item['href'], 'title' => $item['title'], 'doi' => $item['doi']];
+                if ($this->isAnnouncementNotice($item['title'])) {
+                    $data['notices'][] = array_intersect_key($item, array_flip(['href', 'title', 'targetDoi', 'ambiguousDoi']));
                 }
             }
             $articles = array_values($this->getArticles($context));
-            foreach ($articles as $item) {
-                if ($this->isNotice($item['title'])) {
-                    $data['notices'][] = $item + ['article' => true];
-                }
+            $notices = array_filter($articles, fn ($item) => $this->isNotice($item['title']));
+            $abstracts = $notices ? $this->getTexts('publication_settings', 'publication_id', array_column($notices, 'publication'), ['abstract'], $context) : [];
+            foreach ($notices as $item) {
+                $target = $this->noticeTarget($abstracts[$item['publication']]['abstract'] ?? '', $item['doi']);
+                $data['notices'][] = $item + $target + ['article' => true];
             }
-            // Only a page that shows a notice needs the article titles.
+            // Exact-title matching is only safe against a complete journal list and a unique title.
+            $data['articlesComplete'] = count($articles) < 2000;
+            $shown = $templateMgr->getTemplateVars('publication');
+            if (!$isAnnouncement && $shown) {
+                $key = $this->titleKey($this->toPlain((string) $shown->getLocalizedFullTitle()));
+                $matches = array_filter($articles, fn ($item) => $this->titleKey($item['title']) === $key);
+                $data['articleTitleUnique'] = $key !== '' && $data['articlesComplete'] && count($matches) === 1
+                    && (int) reset($matches)['publication'] === (int) $shown->getId();
+            }
+            // Only a notice page needs every title.
             $needsArticles = $isAnnouncement
-                ? $this->isNotice((string) $templateMgr->getTemplateVars('announcement')?->getLocalizedData('title'))
-                : in_array(true, array_column($data['notices'], 'article'), true);
+                ? $this->isAnnouncementNotice((string) $templateMgr->getTemplateVars('announcement')?->getLocalizedData('title'))
+                : ($shown && $this->isNotice($this->toPlain((string) $shown->getLocalizedFullTitle())));
             if ($needsArticles) {
                 $data['articles'] = $articles;
             }
@@ -761,7 +814,25 @@ class PanoramaPlugin extends ThemePlugin
 
     private function isNotice(string $title): bool
     {
-        return (bool) preg_match('/' . implode('|', self::NOTICE_WORDS) . '/iu', $title);
+        return (bool) preg_match(self::NOTICE_HEADING, $title);
+    }
+
+    private function isAnnouncementNotice(string $title): bool
+    {
+        return $this->isNotice($title) || (bool) preg_match('/^\W*(?:retracted|corrected)\b/i', $title);
+    }
+
+    /** DOI references from a notice, without confusing its own DOI with the target. */
+    private function noticeTarget(string $text, string $ownDoi = ''): array
+    {
+        preg_match_all('#10\.\d{4,9}/[^\s"\'<>;,)\]]+#i', html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8'), $m);
+        $dois = array_values(array_unique(array_filter(array_map(fn ($doi) => strtolower(rtrim($doi, '.')), $m[0]), fn ($doi) => $doi !== strtolower($ownDoi))));
+        return ['targetDoi' => count($dois) === 1 ? $dois[0] : '', 'ambiguousDoi' => count($dois) > 1];
+    }
+
+    private function titleKey(string $title): string
+    {
+        return trim(mb_strtolower(preg_replace('/[^\p{L}\p{N}]+/u', ' ', $title)));
     }
 
     /** Announcements that have not expired, newest first */
@@ -779,15 +850,14 @@ class PanoramaPlugin extends ThemePlugin
         $items = [];
         foreach ($rows as $id => $date) {
             $text = $texts[$id] ?? [];
-            preg_match('#10\.\d{4,9}/[^\s"\'<>;,)\]]+#', ($text['descriptionShort'] ?? '') . ' ' . ($text['description'] ?? ''), $doi);
+            $target = $this->noticeTarget(($text['descriptionShort'] ?? '') . ' ' . ($text['description'] ?? ''));
             $items[] = [
                 'href' => $this->getPageUrl('announcement', $id),
                 'title' => $this->toPlain($text['title'] ?? ''),
                 'date' => substr($date, 0, 10),
-                'doi' => strtolower(rtrim($doi[0] ?? '', '.')),
                 'deadline' => $this->findDeadline($text),
                 'id' => (int) $id,
-            ];
+            ] + $target;
         }
         return $items;
     }
@@ -812,17 +882,33 @@ class PanoramaPlugin extends ThemePlugin
         }
         $months = 'Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?';
         $date = "(?:(?<!\\d)\\d{1,2}(?:st|nd|rd|th)?\\s+(?:{$months})\\.?,?\\s+\\d{4}|(?:{$months})\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4}|\\d{4}\\s*[-\\/.年]\\s*\\d{1,2}\\s*[-\\/.月]\\s*\\d{1,2})";
-        $found = [];
-        // "Call for Mini Reviews | 20 November 2026–20 November 2027"
-        if (preg_match("/{$date}\\s*[–—-]\\s*({$date})\\s*$/iu", $title, $m)) {
-            $found[] = $m[1];
+        $found = ['general' => [], 'abstract' => [], 'full' => []];
+        // A date range at the end of a call's title describes the submission window.
+        if (preg_match("/{$date}\s*[–—-]\s*({$date})\s*$/iu", $title, $m)) {
+            $found['general'][] = $m[1];
         }
-        $label = '(?<!revision )(?<!review )(?<!registration )(?<!payment )deadline|submissions? (?:close|due|window|period)|截稿|截止(?:日期|時間|时间|日)';
+        // Only explicit submission labels, or a bare deadline at the start of a clause.
+        // A generic deadline "for registration/payment/revision" is not a submission deadline.
+        $label = '(?:(?:full\s+(?:paper|manuscript)s?|(?:paper|manuscript|abstract)s?|submissions?)\s+(?:submission\s+)?deadline|deadline\s+for\s+(?:submissions?|(?:full\s+)?(?:paper|manuscript|abstract)s?)|submissions?\s+(?:are\s+)?(?:close|due|window|period)|(?:full\s+)?(?:papers?|manuscripts?|abstracts?)\s+(?:must\s+be\s+submitted|are\s+due)|(?:投稿|徵稿|征稿|徵文|征文|全文|摘要)\s*截止(?:日期|時間|时间|日)?|截稿(?:日期|時間|时间|日)?|(?<![\p{L}])(?:the\s+)?deadline\s*(?:is\s*)?[:：]|(?:^|[;；。])\s*截止(?:日期|時間|时间|日)?)';
         foreach (['title', 'descriptionShort', 'description'] as $name) {
             $plain = $this->toPlain(str_replace('<', ' <', $text[$name] ?? ''));
-            preg_match_all("/(?:{$label})[^.;。；]{0,40}?({$date})(?:\\s*\\(?(?:extended |延長|延长)?(?:to|until|至|到|[–—-])\\s*({$date}))?/iu", $plain, $m);
-            array_push($found, ...$m[1], ...$m[2]);
+            preg_match_all("/({$label})([^.;。；]{0,40}?)({$date})(?:\s*\(?(?:extended |延長|延长)?(?:to|until|至|到|[–—-])\s*({$date}))?/iu", $plain, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+            foreach ($matches as $m) {
+                $prefix = substr($plain, 0, $m[1][1]);
+                $before = preg_replace('/^.*[.;。；]/us', '', $prefix);
+                // Exclude an otherwise plausible label qualified by a later editorial stage.
+                $unrelated = '/\b(?:revisions?|revised|reviews?|registration|payments?|fees?|notification|acceptance)\b|修訂|修订|審稿|审稿|註冊|注册|繳費|缴费|報名|报名/iu';
+                $generic = (bool) preg_match('/^(?:the\s+)?deadline\s*(?:is\s*)?[:：]$/iu', trim($m[1][0]));
+                if (preg_match('/(?:revis(?:ion|ed)|review|registrat(?:ion|e)|payments?|fees?|notification|acceptance|修訂|修订|審稿|审稿|註冊|注册|繳費|缴费)\s*$/iu', $before)
+                    || ($generic && preg_match($unrelated, $before)) || preg_match($unrelated, $m[2][0])) {
+                    continue;
+                }
+                $kind = preg_match('/\babstract|摘要/iu', $m[1][0]) ? 'abstract'
+                    : (preg_match('/\b(?:full\s+)?(?:paper|manuscript)|全文/iu', $m[1][0]) ? 'full' : 'general');
+                array_push($found[$kind], $m[3][0], $m[4][0] ?? '');
+            }
         }
+        $found = $found['full'] ?: ($found['general'] ?: $found['abstract']);
         $days = array_map(function (string $day): string {
             if (preg_match('/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})$/u', $day, $m)) {
                 [, $year, $month, $day] = $m;
@@ -885,7 +971,7 @@ class PanoramaPlugin extends ThemePlugin
         $articles = $this->getArticles($context);
         $items = [];
         foreach ($ids as $id) {
-            if (isset($articles[$id]) && !$this->isNotice($articles[$id]['title']) && count($items) < self::POPULAR) {
+            if (isset($articles[$id]) && !$this->isNotice($articles[$id]['title']) && !preg_match('/^\W*retracted\b/i', $articles[$id]['title']) && count($items) < self::POPULAR) {
                 $items[$id] = $articles[$id];
             }
         }
@@ -907,7 +993,7 @@ class PanoramaPlugin extends ThemePlugin
         $own = $this->getAuthors($context, [$publication->getId()])[$publication->getId()] ?? [];
         $articles = array_filter(
             $this->getArticles($context),
-            fn ($item, $id) => $id !== (int) $publication->getData('submissionId') && !$this->isNotice($item['title']),
+            fn ($item, $id) => $id !== (int) $publication->getData('submissionId') && !$this->isNotice($item['title']) && !preg_match('/^\W*retracted\b/i', $item['title']),
             ARRAY_FILTER_USE_BOTH
         );
         $others = $this->getAuthors($context, array_column($articles, 'publication'));
@@ -923,33 +1009,38 @@ class PanoramaPlugin extends ThemePlugin
                 }
             }
             usort($items, fn ($a, $b) => strcmp($b['date'], $a['date']));
-            $works[] = ['name' => $author['name'], 'items' => array_slice($items, 0, 20)];
+            $works[] = ['name' => $author['name'], 'orcid' => $author['orcid'], 'items' => array_slice($items, 0, 20)];
         }
         return $works;
     }
 
-    /** One ORCID decides; without two of them to compare, the full name does */
+    /** ORCID is decisive; lacking either ORCID, require matching full name AND email. */
     private function isSamePerson(array $a, array $b): bool
     {
         if ($a['orcid'] !== '' && $b['orcid'] !== '') {
             return $a['orcid'] === $b['orcid'];
         }
-        $plain = fn (string $name) => mb_strtolower(preg_replace('/[^\p{L}\p{N}]+/u', '', $name));
-        return $plain($a['name']) !== '' && $plain($a['name']) === $plain($b['name']);
+        $name = $this->titleKey($a['name']);
+        $email = strtolower(trim($a['email'] ?? ''));
+        return $name !== '' && $email !== '' && $name === $this->titleKey($b['name'])
+            && $email === strtolower(trim($b['email'] ?? ''));
     }
 
     /** The authors of these publications in their order, by publication */
     private function getAuthors(Context $context, array $publicationIds): array
     {
-        $rows = DB::table('authors')->whereIn('publication_id', $publicationIds)->orderBy('seq')->orderBy('author_id')->pluck('publication_id', 'author_id');
-        $texts = $this->getTexts('author_settings', 'author_id', $rows->keys()->all(), ['givenName', 'familyName', 'preferredPublicName', 'orcid'], $context);
+        $rows = DB::table('authors')->whereIn('publication_id', $publicationIds)->orderBy('seq')->orderBy('author_id')->get(['author_id', 'publication_id', 'email']);
+        $texts = $this->getTexts('author_settings', 'author_id', $rows->pluck('author_id')->all(), ['givenName', 'familyName', 'preferredPublicName', 'orcid'], $context);
         $authors = [];
-        foreach ($rows as $id => $publicationId) {
-            $text = $texts[$id] ?? [];
+        foreach ($rows as $row) {
+            $publicationId = $row->publication_id;
+            $text = $texts[$row->author_id] ?? [];
             $name = $text['preferredPublicName'] ?? trim(($text['givenName'] ?? '') . ' ' . ($text['familyName'] ?? ''));
             if ($name !== '') {
                 $authors[$publicationId][] = [
                     'name' => $this->toPlain($name),
+                    // Server-side corroboration only; never include email in the page data.
+                    'email' => (string) $row->email,
                     'orcid' => preg_match('/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/i', $text['orcid'] ?? '', $m) ? strtoupper($m[0]) : '',
                 ];
             }
