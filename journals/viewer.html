@@ -527,8 +527,8 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
                 /* the article page may spell it a little differently; when nothing there fits, it is another kind of link */
                 if(!best){var has=wordsOf(text),top=.65;listed1.forEach(function(c){var n=c.words.length>4?c.words.filter(function(q){return has.indexOf(q)>=0;}).length/c.words.length:0;if(n>top){top=n;best=c;}});}
                 if(!best&&listed1.length)return go();
-                /* a bare number is the number of the entry; otherwise it is a page, such as the last one of the article */
-                var no=/^\[?(\d+)\]?$/.exec(markOf(a)),own=/^\[?(\d+)[\].]/.exec(text);if(no&&!(own&&own[1]===no[1])&&!(best&&listed1.indexOf(best)+1===+no[1]))return go();
+                /* a bare number is the year or the number of the entry; otherwise it is a page, such as the last one of the article */
+                var no=/^\[?(\d+)\]?[,;]?$/.exec(markOf(a)),own=/^\[?(\d+)[\].]/.exec(text);if(no&&!(no[1].length===4&&text.indexOf(no[1])>=0)&&!(own&&own[1]===no[1])&&!(best&&listed1.indexOf(best)+1===+no[1]))return go();
                 var li=best?d.importNode(best.li,true):add(el('li','',text+' '),scholar(text));place1(a,li,go);
               });});});
         }).catch(go);
