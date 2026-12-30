@@ -1,0 +1,296 @@
+
+:root{
+  --afs-navy:#06152f;
+  --afs-navy-light:#153b62;
+  --afs-accent:#a85b3f;
+  --afs-accent-strong:#cf8057;
+  --afs-blue:#4d9db7;
+  --afs-border:#c9d7e3;
+  --afs-border-soft:#e3ebf1;
+  --afs-paper:#ffffff;
+  --afs-mist:#f2f6f8;
+  --afs-ink:#06152f;
+  --afs-copy:#29415b;
+  --afs-serif:Georgia,"Times New Roman",serif;
+  --afs-sans:Arial,Helvetica,sans-serif;
+  --afs-content:1136px;
+  --afs-space-1:8px;
+  --afs-space-2:16px;
+  --afs-space-3:24px;
+  --afs-space-4:32px;
+  --afs-space-5:48px;
+  --afs-control-height:44px;
+}
+#afs-unified-root,
+#afs-unified-root *{box-sizing:border-box}
+#afs-unified-root{color:var(--afs-copy);font:14px/1.58 var(--afs-sans);letter-spacing:0}
+#afs-unified-root .afs-wrap{width:min(calc(100% - 64px),var(--afs-content));margin-inline:auto}
+#afs-unified-root h1,
+#afs-unified-root h2,
+#afs-unified-root h3{font-family:var(--afs-serif);font-weight:700;color:var(--afs-navy);letter-spacing:-.02em}
+#afs-unified-root a{transition:color .16s ease,background-color .16s ease,border-color .16s ease}
+
+/* One editorial header language across home and all route pages. */
+#afs-unified-root .afs-utility{height:42px;border:0;background:var(--afs-paper);color:var(--afs-navy)}
+#afs-unified-root .afs-utility-inner{height:100%;display:flex;align-items:center;justify-content:space-between}
+#afs-unified-root .afs-publisher{font-size:13px;font-weight:700;letter-spacing:0}
+#afs-unified-root .afs-account a{font-size:12px;color:var(--afs-navy);text-decoration:none}
+#afs-unified-root .afs-account a:hover{color:var(--afs-accent)}
+#afs-unified-root .afs-hero{min-height:274px;background-color:var(--afs-navy)!important;background-image:linear-gradient(116deg,#06152f 0%,#10294a 55%,#62433e 100%)!important;background-size:cover!important}
+#afs-unified-root .afs-hero-inner{min-height:274px;align-items:center}
+#afs-unified-root .afs-title{font-size:48px;line-height:1.05;letter-spacing:-.035em;color:#fff}
+#afs-unified-root .afs-kicker{font-size:11px;letter-spacing:.15em;color:#dce6ee}
+#afs-unified-root .afs-status{gap:12px;font-size:14px;color:#fff}
+#afs-unified-root .afs-status > span + span{border-left-color:rgba(255,255,255,.42)}
+#afs-unified-root .afs-cta{min-height:var(--afs-control-height);padding:0 26px;border-radius:0;background:var(--afs-accent);font:700 14px/1 var(--afs-sans);letter-spacing:0}
+#afs-unified-root .afs-cta:hover{background:var(--afs-accent-strong)}
+#afs-unified-root .afs-follow{min-height:var(--afs-control-height);padding:0 12px;font-size:14px}
+#afs-unified-root .afs-search-input{height:var(--afs-control-height);border-color:rgba(255,255,255,.58);border-radius:0;font-size:14px}
+#afs-unified-root .afs-search-submit{height:var(--afs-control-height);width:var(--afs-control-height)}
+#afs-unified-root .afs-advanced-search{font-size:12px}
+
+/* Native OJS navigation is retained; only its shared visual treatment changes. */
+#afs-unified-root .afs-native-menu{border-bottom:1px solid var(--afs-border);background:var(--afs-paper)}
+#afs-unified-root .afs-native-menu .pkp_navigation_primary{min-height:54px;gap:0}
+#afs-unified-root .afs-native-menu .pkp_navigation_primary > li > a{display:flex;align-items:center;min-height:54px;padding:0 20px;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;color:var(--afs-navy);font:13px/1 var(--afs-sans)}
+#afs-unified-root .afs-native-menu .pkp_navigation_primary > li > a:hover,
+#afs-unified-root .afs-native-menu .pkp_navigation_primary > li > a:focus,
+#afs-unified-root .afs-native-menu .pkp_navigation_primary > li > a[aria-expanded="true"]{background:transparent!important;color:var(--afs-accent)!important;border-bottom-color:var(--afs-accent)!important;outline:0!important}
+#afs-unified-root .afs-native-menu .pkp_navigation_primary ul{border:1px solid var(--afs-border);border-radius:0;box-shadow:0 10px 24px rgba(6,21,47,.12)}
+
+/* Shared content grid, typography, cards, and measured whitespace. */
+#afs-unified-root .afs-overview{border-bottom:1px solid var(--afs-border);background:var(--afs-paper)}
+#afs-unified-root .afs-overview-inner{padding:var(--afs-space-4) 0;gap:var(--afs-space-5)}
+#afs-unified-root .afs-overview-copy{padding-right:var(--afs-space-5);border-right:1px solid var(--afs-border)}
+#afs-unified-root .afs-overview h2{margin:0 0 12px;font-size:31px;line-height:1.12}
+#afs-unified-root .afs-overview-copy p{max-width:620px;margin:0;color:var(--afs-copy);font-size:14px;line-height:1.66}
+#afs-unified-root .afs-inline-link,
+#afs-unified-root .afs-metrics-link,
+#afs-unified-root .afs-section-link{color:var(--afs-accent);font-weight:700;text-decoration:none}
+#afs-unified-root .afs-inline-link:hover,
+#afs-unified-root .afs-metrics-link:hover,
+#afs-unified-root .afs-section-link:hover{color:var(--afs-navy)}
+#afs-unified-root .afs-metrics{padding:0}
+#afs-unified-root .afs-metrics-title{margin:0 0 12px;color:var(--afs-navy);font-size:15px}
+#afs-unified-root .afs-metrics-grid{border-top:1px solid var(--afs-border-soft)}
+#afs-unified-root .afs-metric{min-height:72px;padding:12px 10px;border-color:var(--afs-border-soft)}
+#afs-unified-root .afs-metric-icon{width:28px;height:28px;color:var(--afs-accent)}
+#afs-unified-root .afs-metric-label{font-size:12px;color:var(--afs-copy)}
+#afs-unified-root .afs-metric-value{font-family:var(--afs-serif);font-size:19px;color:var(--afs-navy)}
+#afs-unified-root .afs-metric-year{font-size:11px;color:var(--afs-copy)}
+
+#afs-unified-root .afs-research{border-bottom:1px solid var(--afs-border);background:var(--afs-paper)}
+#afs-unified-root .afs-latest{padding:var(--afs-space-4) var(--afs-space-5) var(--afs-space-5) 0;border-right:1px solid var(--afs-border)}
+#afs-unified-root .afs-calls{padding:var(--afs-space-4) 0 var(--afs-space-5) var(--afs-space-4)}
+#afs-unified-root .afs-section-head{min-height:36px;margin-bottom:var(--afs-space-2)}
+#afs-unified-root .afs-latest-title,
+#afs-unified-root .afs-calls-title{margin:0;font-size:27px;line-height:1.15}
+#afs-unified-root .afs-tabs{gap:0;border-bottom:1px solid var(--afs-border)}
+#afs-unified-root .afs-tab{min-height:38px;padding:0 0;margin-right:34px;border-bottom:2px solid transparent;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--afs-copy);font-size:12px}
+#afs-unified-root .afs-tab.is-active{color:var(--afs-navy);border-bottom-color:var(--afs-accent)}
+#afs-unified-root .afs-article-list{border-top:1px solid var(--afs-border)}
+#afs-unified-root .afs-article-row{padding:var(--afs-space-3) 0;border-color:var(--afs-border-soft)}
+#afs-unified-root .afs-article-type{font-size:10px;letter-spacing:.11em;color:var(--afs-navy)}
+#afs-unified-root .afs-article-open{color:var(--afs-accent)}
+#afs-unified-root .afs-article-title{font-size:21px;line-height:1.18;color:var(--afs-navy)}
+#afs-unified-root .afs-article-authors,
+#afs-unified-root .afs-article-meta{font-size:12px;color:var(--afs-copy)}
+#afs-unified-root .afs-article-cover{border:1px solid var(--afs-border);border-radius:0;background:var(--afs-mist)}
+#afs-unified-root .afs-article-stat{color:var(--afs-copy)}
+#afs-unified-root .afs-article-stat strong{color:var(--afs-navy)}
+#afs-unified-root .afs-call-card{margin-top:var(--afs-space-2);padding:20px;border:1px solid var(--afs-border-soft);border-radius:0;background:var(--afs-mist);box-shadow:none}
+#afs-unified-root .afs-call-kicker{font-size:10px;letter-spacing:.09em;color:var(--afs-accent)}
+#afs-unified-root .afs-call-title{font-size:18px;line-height:1.17;color:var(--afs-navy)}
+
+/* Keep the calls column readable at every desktop width; it stacks before it can clip. */
+#afs-unified-root .afs-research{grid-template-columns:minmax(0,1fr) minmax(370px,410px)}
+#afs-unified-root .afs-calls,
+#afs-unified-root .afs-call-group,
+#afs-unified-root .afs-call-card{min-width:0}
+#afs-unified-root .afs-section-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline}
+#afs-unified-root .afs-section-head > a{white-space:nowrap}
+#afs-unified-root .afs-call-card{width:100%;background:#eef4fb;border-color:transparent}
+@media (max-width:1000px){
+  #afs-unified-root .afs-research{grid-template-columns:1fr}
+  #afs-unified-root .afs-latest{padding-right:0;border-right:0}
+  #afs-unified-root .afs-calls{padding-left:0;border-top:1px solid var(--afs-border)}
+}
+#afs-unified-root .afs-call-description{font-size:12px;line-height:1.5;color:var(--afs-copy)}
+
+/* Search, archive, announcement, and article routes use the same paper panel. */
+#afs-unified-root .afs-route{padding:var(--afs-space-5) 0 64px;background:var(--afs-mist)}
+#afs-unified-root .afs-route-card{padding:40px 48px 48px;border:1px solid var(--afs-border);border-radius:0;background:var(--afs-paper);box-shadow:none}
+#afs-unified-root .afs-route-card h1{margin:0 0 var(--afs-space-3);font-size:38px;line-height:1.1}
+#afs-unified-root .afs-route-card h2{font-size:27px;line-height:1.18}
+#afs-unified-root .afs-route-card h3{font-size:20px;line-height:1.22}
+#afs-unified-root .afs-route-card p,
+#afs-unified-root .afs-route-card li{color:var(--afs-copy);font-size:14px;line-height:1.65}
+#afs-unified-root .afs-route-card a{color:var(--afs-accent)}
+#afs-unified-root .afs-route-card a:hover{color:var(--afs-navy)}
+#afs-unified-root .afs-route-card input,
+#afs-unified-root .afs-route-card select,
+#afs-unified-root .afs-route-card textarea{min-height:var(--afs-control-height);border:1px solid var(--afs-border);border-radius:0;background:#fff;box-shadow:none;color:var(--afs-navy);font:14px var(--afs-sans)}
+#afs-unified-root .afs-route-card input:focus,
+#afs-unified-root .afs-route-card select:focus,
+#afs-unified-root .afs-route-card textarea:focus{border-color:var(--afs-blue);box-shadow:0 0 0 3px rgba(77,157,183,.14);outline:0}
+#afs-unified-root .afs-route-card button,
+#afs-unified-root .afs-route-card input[type="submit"]{min-height:var(--afs-control-height);border:1px solid var(--afs-accent);border-radius:0;background:var(--afs-accent);box-shadow:none;color:#fff;font:700 13px var(--afs-sans);letter-spacing:.02em}
+#afs-unified-root .afs-route-card button:hover,
+#afs-unified-root .afs-route-card input[type="submit"]:hover{background:var(--afs-accent-strong);border-color:var(--afs-accent-strong)}
+#afs-unified-root .afs-theme-article .afs-route-card{max-width:var(--afs-content)}
+#afs-unified-root .afs-account-layout{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);min-height:430px;border:1px solid var(--afs-border)}
+#afs-unified-root .afs-account-aside{display:flex;flex-direction:column;justify-content:space-between;padding:40px 38px;background:var(--afs-mist);border-right:1px solid var(--afs-border)}
+#afs-unified-root .afs-account-brand{margin:0;color:var(--afs-navy);font-size:14px;font-weight:700}
+#afs-unified-root .afs-account-kicker{margin:28px 0 0;color:var(--afs-blue);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+#afs-unified-root .afs-account-aside h2{margin:42px 0 16px;font-size:29px;line-height:1.1}
+#afs-unified-root .afs-account-aside p{margin:0;color:var(--afs-copy);font-size:14px;line-height:1.65}
+#afs-unified-root .afs-account-facts{margin:32px 0 0;padding:0;list-style:none;border-top:1px solid var(--afs-border)}
+#afs-unified-root .afs-account-facts li{padding:12px 0;border-bottom:1px solid var(--afs-border);color:var(--afs-navy);font-size:13px}
+#afs-unified-root .afs-account-location{margin-top:32px;color:var(--afs-copy);font-size:12px}
+#afs-unified-root .afs-account-main{min-width:0;padding:38px 42px;background:var(--afs-paper)}
+#afs-unified-root .afs-account-main .page-header{margin:0 0 24px;padding:0;border:0}
+#afs-unified-root .afs-account-main .page-header h1{margin:0;padding:0;border:0;font-size:38px}
+
+/* Footer and responsive rules deliberately reuse the cover palette. */
+#afs-unified-root .afs-footer{background:linear-gradient(112deg,#06152f 0%,#0a2341 58%,#342b39 100%);color:#f6f8fa}
+#afs-unified-root .afs-footer-inner{padding:48px 0 18px}
+#afs-unified-root .afs-footer-brand-kicker{color:#b8c7d4;font-size:10px;letter-spacing:.11em}
+#afs-unified-root .afs-footer-brand-name{font-size:29px;line-height:1.08;color:#fff}
+#afs-unified-root .afs-footer-copy{max-width:320px;color:#dde6ed;font-size:12px;line-height:1.6}
+#afs-unified-root .afs-footer-col h3{font:700 12px/1.2 var(--afs-sans);letter-spacing:.04em;color:#fff}
+#afs-unified-root .afs-footer-col a{color:#dde6ed;font-size:12px;text-decoration:none}
+#afs-unified-root .afs-footer-col a:hover{color:#fff}
+#afs-unified-root .afs-footer a:focus{outline:0!important;box-shadow:none!important}
+#afs-unified-root .afs-footer-bottom{margin-top:36px;padding-top:17px;border-top-color:rgba(201,215,227,.35);color:#b8c7d4;font-size:11px}
+
+@media (max-width:760px){
+  #afs-unified-root .afs-wrap{width:min(calc(100% - 32px),var(--afs-content))}
+  #afs-unified-root .afs-hero,#afs-unified-root .afs-hero-inner{min-height:auto}
+  #afs-unified-root .afs-title{font-size:37px}
+  #afs-unified-root .afs-overview-inner{gap:24px;padding:28px 0}
+  #afs-unified-root .afs-overview-copy{padding:0 0 24px;border-right:0;border-bottom:1px solid var(--afs-border)}
+  #afs-unified-root .afs-latest{padding:28px 0;border-right:0}
+  #afs-unified-root .afs-calls{padding:28px 0}
+  #afs-unified-root .afs-route{padding:32px 0 48px}
+  #afs-unified-root .afs-route-card{padding:28px 22px 32px}
+  #afs-unified-root .afs-route-card h1{font-size:31px}
+  #afs-unified-root .afs-account-layout{grid-template-columns:1fr}
+  #afs-unified-root .afs-account-aside{padding:28px 22px;border-right:0;border-bottom:1px solid var(--afs-border)}
+  #afs-unified-root .afs-account-aside h2{margin-top:24px;font-size:25px}
+  #afs-unified-root .afs-account-main{padding:28px 22px}
+}
+
+/* Preserve the installed OJS typography and icon fonts inside native controls. */
+#afs-unified-root .fa,#afs-unified-root .fas,#afs-unified-root .far{font-family:"Font Awesome 6 Free","Font Awesome 5 Free",FontAwesome!important}
+#afs-unified-root .fab{font-family:"Font Awesome 6 Brands","Font Awesome 5 Brands",FontAwesome!important}
+/* The hero follows the approved 4191 reference: a readable white display title. */
+#afs-unified-root .afs-hero h1,
+#afs-unified-root .afs-hero .afs-journal-title{max-width:650px!important;margin:0 0 16px!important;color:#fff!important;font:700 42px/1.1 Georgia,"Times New Roman",serif!important;letter-spacing:-.035em!important;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+#afs-unified-root .afs-hero .afs-status,
+#afs-unified-root .afs-hero .afs-follow,
+#afs-unified-root .afs-hero .afs-advanced-search{color:#fff!important}
+#afs-unified-root .afs-hero .afs-search-input{color:#fff!important}
+#afs-unified-root .afs-hero .afs-search-input::placeholder{color:rgba(255,255,255,.88)!important}
+#afs-unified-root .afs-utility{height:54px}
+#afs-unified-root .afs-publisher{font-size:15px;line-height:1.2}
+#afs-unified-root .afs-account a{font-size:14px;line-height:1.2}
+
+/* The native OJS account menu remains intact, but its dropdown is a real overlay. */
+#afs-unified-root .afs-user-slot{position:relative;height:54px;overflow:visible}
+#afs-unified-root .afs-user-slot > #navigationUser,
+#afs-unified-root .afs-user-slot > nav > #navigationUser,
+#afs-unified-root .afs-user-slot > .pkp_navigation_user_wrapper > #navigationUser,
+#afs-unified-root .afs-user-slot > .pkp_navigation_user_wrapper > ul{display:flex!important;align-items:center!important;gap:0!important;height:54px!important;margin:0!important;padding:0!important;list-style:none!important}
+#afs-unified-root .afs-user-slot #navigationUser > li{position:relative;display:block!important;height:54px!important;margin:0!important;padding:0!important;list-style:none!important}
+#afs-unified-root .afs-user-slot #navigationUser > li > a{display:flex!important;align-items:center!important;gap:6px;height:54px!important;padding:0 0 0 18px!important;color:var(--afs-navy)!important;font-size:14px!important;white-space:nowrap!important}
+#afs-unified-root .afs-user-slot #navigationUser > li > a:hover{color:var(--afs-accent)!important}
+#afs-unified-root .afs-user-slot #navigationUser > li,
+#afs-unified-root .afs-user-slot #navigationUser > li > a{background:transparent!important;border:0!important;border-radius:0!important}
+#afs-unified-root .afs-user-slot #navigationUser > li.open > a,
+#afs-unified-root .afs-user-slot #navigationUser > li.show > a,
+#afs-unified-root .afs-user-slot #navigationUser > li > a[aria-expanded="true"]{background:transparent!important;box-shadow:none!important;color:var(--afs-accent)!important}
+#afs-unified-root .afs-user-slot #navigationUser .caret,
+#afs-unified-root .afs-user-slot #navigationUser .dropdown-toggle::after{display:inline-block!important}
+#afs-unified-root .afs-user-slot #navigationUser .dropdown-menu{display:none!important;position:absolute!important;z-index:10020!important;top:calc(100% - 3px)!important;right:0!important;left:auto!important;min-width:184px!important;height:auto!important;margin:0!important;padding:7px 0!important;border:1px solid var(--afs-border)!important;border-radius:0!important;background:var(--afs-paper)!important;box-shadow:0 10px 26px rgba(6,21,47,.18)!important;list-style:none!important}
+#afs-unified-root .afs-user-slot #navigationUser .open > .dropdown-menu,
+#afs-unified-root .afs-user-slot #navigationUser .show > .dropdown-menu,
+#afs-unified-root .afs-user-slot #navigationUser [aria-expanded="true"] + .dropdown-menu{display:block!important}
+#afs-unified-root .afs-user-slot #navigationUser .dropdown-menu li{display:block!important;width:100%!important;height:auto!important;margin:0!important;padding:0!important}
+#afs-unified-root .afs-user-slot #navigationUser .dropdown-menu a{display:flex!important;align-items:center!important;justify-content:space-between;min-height:38px!important;padding:9px 15px!important;color:var(--afs-navy)!important;font-size:13px!important;line-height:1.25!important;white-space:nowrap!important}
+#afs-unified-root .afs-user-slot #navigationUser .dropdown-menu a:hover{background:var(--afs-mist)!important;color:var(--afs-accent)!important}
+#afs-unified-root .afs-user-slot #navigationUser .badge{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:18px!important;height:18px!important;margin-left:3px!important;padding:0 5px!important;border-radius:9px!important;background:var(--afs-accent)!important;color:#fff!important;font-size:10px!important;line-height:1!important}
+
+/* Footer markup uses a native h2, not a custom title class. */
+#afs-unified-root .afs-footer .afs-footer-brand h2{display:block!important;margin:10px 0 16px!important;color:#fff!important;font-family:Georgia,"Times New Roman",serif!important;font-size:27px!important;line-height:1.12!important;font-weight:400!important}
+#afs-unified-root .afs-footer .afs-footer-kicker{color:#b8c7d4!important}
+#afs-unified-root .afs-footer .afs-footer-brand p{color:#dde6ed!important}
+#afs-unified-root .afs-inline-link,
+#afs-unified-root .afs-metrics-link,
+#afs-unified-root .afs-section-head > a,
+#afs-unified-root .afs-call-card > a{display:inline-flex!important;align-items:center!important;gap:7px}
+#afs-unified-root .afs-link-icon{width:15px!important;height:15px!important;flex:0 0 15px;object-fit:contain}
+#afs-unified-root .afs-metrics > h2{display:flex;align-items:center;gap:7px}
+#afs-unified-root .afs-title-icon{width:14px;height:14px;flex:0 0 14px}
+
+/* Measured directly from the approved 4191 reference at the same viewport. */
+#afs-unified-root .afs-wrap{width:min(1148px,calc(100% - 48px))}
+#afs-unified-root .afs-utility,
+#afs-unified-root .afs-utility-inner{height:42px}
+#afs-unified-root .afs-publisher,
+#afs-unified-root .afs-account a{font-size:12px}
+#afs-unified-root .afs-hero,
+#afs-unified-root .afs-hero-inner{min-height:278px}
+#afs-unified-root .afs-hero-inner{grid-template-columns:167px minmax(0,1fr) 278px;gap:34px;padding:32px 0 34px}
+#afs-unified-root .afs-cover-frame{width:167px;height:236px;aspect-ratio:182 / 257;border:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.94),0 10px 24px rgba(0,0,0,.22)}
+#afs-unified-root .afs-status{margin-bottom:28px;font-size:14px}
+#afs-unified-root .afs-cta{min-width:198px;height:42px;min-height:42px;padding:0 24px 0 29px;font-size:14px}
+#afs-unified-root .afs-follow{height:42px;min-height:42px;font-size:14px}
+#afs-unified-root .afs-search-input,
+#afs-unified-root .afs-search-submit{height:43px}
+#afs-unified-root .afs-hero-search{width:278px}
+#afs-unified-root .afs-native-menu .pkp_navigation_primary{min-height:50px;gap:22px}
+#afs-unified-root .afs-native-menu .pkp_navigation_primary > li > a{min-height:50px;padding:0 4px;font-size:15px}
+#afs-unified-root .afs-overview-inner{min-height:224px;padding:0;grid-template-columns:1.02fr .98fr}
+#afs-unified-root .afs-overview-copy{height:224px;padding:34px 48px 30px 0}
+#afs-unified-root .afs-overview h2{font-size:31px}
+#afs-unified-root .afs-overview-copy p{margin:16px 0 18px;font-size:13px;line-height:1.72}
+#afs-unified-root .afs-metrics{height:224px;padding:31px 0 24px 49px}
+#afs-unified-root .afs-metrics-title{margin-bottom:12px;font-size:13px}
+#afs-unified-root .afs-metric{min-height:68px;padding:4px 20px 9px 0}
+#afs-unified-root .afs-metric:nth-child(even){padding-left:28px}
+#afs-unified-root .afs-metric-value{font-size:20px}
+#afs-unified-root .afs-research{grid-template-columns:minmax(0,1fr) 324px}
+#afs-unified-root .afs-latest{padding:25px 48px 80px 0}
+#afs-unified-root .afs-calls{padding:25px 0 80px 39px}
+#afs-unified-root .afs-latest-title,
+#afs-unified-root .afs-calls-title{font-size:24px}
+#afs-unified-root .afs-tabs{height:40px;margin-top:5px}
+#afs-unified-root .afs-article-row{min-height:172px;padding:21px 0}
+#afs-unified-root .afs-article-row.has-image{grid-template-columns:minmax(0,1fr) 175px}
+#afs-unified-root .afs-article-row:not(.has-image){grid-template-columns:1fr}
+#afs-unified-root .afs-article-title{font-size:18px;line-height:1.25}
+#afs-unified-root .afs-article-image{width:175px;height:105px}
+#afs-unified-root .afs-call-card{margin-top:12px;padding:17px 16px 16px}
+#afs-unified-root .afs-call-card h3{margin:0 0 7px;font-size:16px;line-height:1.12;font-weight:600!important}
+#afs-unified-root .afs-footer-inner{padding:58px 0 52px}
+#afs-unified-root .afs-footer-main{gap:64px}
+#afs-unified-root .afs-footer .afs-footer-brand h2{font-size:30px;line-height:1.05}
+
+/* Match the quieter typographic hierarchy of the approved 4191 reference. */
+#afs-unified-root .afs-overview h2,
+#afs-unified-root .afs-latest-title,
+#afs-unified-root .afs-calls-title,
+#afs-unified-root .afs-article-title,
+#afs-unified-root .afs-call-card h3,
+#afs-unified-root .afs-route-card h1,
+#afs-unified-root .afs-route-card h2,
+#afs-unified-root .afs-route-card h3{font-weight:400!important}
+#afs-unified-root .afs-overview-copy p,
+#afs-unified-root .afs-article-authors,
+#afs-unified-root .afs-article-meta,
+#afs-unified-root .afs-call-description{font-weight:400!important}
+#afs-unified-root .afs-metrics-title,
+#afs-unified-root .afs-metric-label{font-weight:600!important}
+#afs-unified-root .afs-hero h1,#afs-unified-root .afs-hero .afs-journal-title{font-weight:700!important}
+@media (max-width:760px){#afs-unified-root .afs-hero h1,#afs-unified-root .afs-hero .afs-journal-title{font-size:34px!important}}
+@media (max-width:470px){#afs-unified-root .afs-hero h1,#afs-unified-root .afs-hero .afs-journal-title{font-size:30px!important}}

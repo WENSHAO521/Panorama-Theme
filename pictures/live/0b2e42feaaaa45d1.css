@@ -1,0 +1,37 @@
+
+/* Match the AFS archive geometry while keeping each journal's own palette. */
+#jc-archive-wrap.jc-afs-archive-wrap{width:min(1148px,100%)!important;max-width:1148px!important;margin:0 auto!important;padding:0 0 72px!important;background:transparent!important;color:var(--tx)!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-heading{margin:0 0 38px!important;padding:35px 0 33px!important;border-bottom:1px solid var(--bd)!important;background:var(--bg)!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-eyebrow{margin:0 0 10px!important;color:var(--ac)!important;font-family:var(--ss)!important;font-size:11px!important;font-weight:600!important;letter-spacing:.12em!important;line-height:1.2!important;text-transform:uppercase!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-heading h1{margin:0!important;padding:0!important;border:0!important;color:var(--n)!important;font-family:var(--dp)!important;font-size:43px!important;font-weight:400!important;line-height:1.08!important;letter-spacing:-.025em!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-heading>p:last-child{max-width:680px!important;margin:12px 0 0!important;color:var(--mu)!important;font-family:var(--sf)!important;font-size:14px!important;line-height:1.55!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template{display:grid!important;grid-template-columns:minmax(0,1fr) 250px!important;gap:45px!important;align-items:start!important;padding:0!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-list{display:grid!important;gap:16px!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-card{display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;gap:20px!important;align-items:center!important;min-height:190px!important;padding:16px!important;border:1px solid var(--bd)!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;overflow:visible!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-cover{display:flex!important;align-items:center!important;justify-content:center!important;width:112px!important;height:158px!important;aspect-ratio:182 / 257!important;line-height:0!important;background:var(--bl)!important;text-decoration:none!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-cover img{display:block!important;width:112px!important;height:158px!important;max-width:none!important;aspect-ratio:182 / 257!important;object-fit:contain!important;object-position:center!important;background:var(--bl)!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-copy{min-width:0!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-series{margin:0 0 8px!important;color:var(--nl)!important;font-family:var(--ss)!important;font-size:10px!important;font-weight:700!important;letter-spacing:.08em!important;line-height:1.2!important;text-transform:uppercase!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-copy h2{margin:0 0 9px!important;padding:0!important;border:0!important;color:var(--n)!important;font-family:var(--dp)!important;font-size:24px!important;font-weight:400!important;line-height:1.15!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-copy h2 a{color:inherit!important;text-decoration:none!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-count{margin:0!important;color:var(--mu)!important;font-family:var(--ss)!important;font-size:11px!important;line-height:1.4!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-link{display:inline-flex!important;align-items:center!important;gap:7px!important;margin-top:17px!important;color:var(--nl)!important;font-family:var(--ss)!important;font-size:12px!important;line-height:1.2!important;text-decoration:none!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-link:hover,
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-copy h2 a:hover{color:var(--ac)!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-years{border-top:3px solid var(--nl)!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-years h2{margin:19px 0 10px!important;padding:0!important;border:0!important;color:var(--n)!important;font-family:var(--ss)!important;font-size:14px!important;font-weight:700!important;line-height:1.2!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-years a{display:block!important;padding:10px 0!important;border-top:1px solid var(--bd)!important;color:var(--nl)!important;font-family:var(--ss)!important;font-size:12px!important;line-height:1.2!important;text-decoration:none!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-years a:last-child{border-bottom:1px solid var(--bd)!important;}
+#jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-years a:hover{color:var(--ac)!important;}
+@media(max-width:760px){
+  #jc-archive-wrap.jc-afs-archive-wrap{width:100%!important;max-width:none!important;}
+  #jc-archive-wrap.jc-afs-archive-wrap{padding-bottom:48px!important;}
+  #jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-heading{margin-bottom:28px!important;padding:27px 0 25px!important;}
+  #jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-heading h1{font-size:32px!important;}
+  #jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template{grid-template-columns:1fr!important;gap:32px!important;}
+  #jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-years{order:-1!important;}
+  #jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-card{grid-template-columns:94px minmax(0,1fr)!important;gap:16px!important;padding:14px!important;min-height:0!important;}
+  #jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-cover,
+  #jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-cover img{width:94px!important;height:133px!important;aspect-ratio:182 / 257!important;}
+  #jc-archive-wrap.jc-afs-archive-wrap .jc-afs-archive-template-copy h2{font-size:20px!important;}
+}

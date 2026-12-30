@@ -1,0 +1,35 @@
+
+/* Wallpaper-derived palette v2: sampled from the live journal artwork. */
+:root{
+    --n:#071222;--nl:#3F83B2;--ac:#4B94C2;--ac2:#9BC6D6;--bd:#2A4157;--bl:#102235;--bg:#081527;--bgl:#112A40;
+    --tx:#F1F4F5;--t2:#D7E2E8;--mu:#99A9B5;--ml:#708797;--ix-paper:#081527;--ix-ink:#F1F4F5;--ix-blue:#4B94C2;--ix-citron:#102235;--ix-line:#334E67;--ix-soft:#2A4157;--ix-deep:#030A15;--ix-cyan:#9BC6D6;--ix-violet:#5C82A1;--jc-card:#0E1D2F;
+    color-scheme:dark;
+}
+body.jc-resonance-site,body.jc-resonance-home{background:#081527!important;color:#F1F4F5!important;}
+body.jc-resonance-site #jc-header,body.jc-resonance-site #jc-sd-header{background:#030A15!important;color:#F1F4F5!important;}
+body.jc-resonance-site .jc-index-masthead,body.jc-resonance-home .jc-index-masthead{background:#081527!important;border-bottom-color:#334E67!important;}
+body.jc-resonance-site .jc-index-mark,body.jc-resonance-home .jc-index-mark{background:#030A15!important;border-right-color:#9BC6D6!important;}
+body.jc-resonance-site .jc-index-monogram,body.jc-resonance-home .jc-index-monogram{color:#F1F4F5!important;}
+body.jc-resonance-site .jc-index-monogram>span+span,body.jc-resonance-home .jc-index-monogram>span+span{border-top-color:#9BC6D6!important;}
+body.jc-resonance-site .jc-index-journal-title,body.jc-resonance-home .jc-index-journal-title{color:#F1F4F5!important;}
+body.jc-resonance-site .jc-index-journal-title:hover,body.jc-resonance-home .jc-index-journal-title:hover{color:#9BC6D6!important;}
+body.jc-resonance-site .jc-index-identity,body.jc-resonance-home .jc-index-identity{color:#F1F4F5!important;border-left-color:#334E67!important;}
+body.jc-resonance-site .jc-index-identity span,body.jc-resonance-home .jc-index-identity span{border-top-color:#334E67!important;}
+body.jc-resonance-site #headerNavigationContainer.jc-ojs-native-nav{background:#081527!important;border-bottom-color:#334E67!important;color:#F1F4F5!important;}
+body.jc-resonance-site .jc-hero,body.jc-resonance-site .jc-banner,body.jc-resonance-site #jc-list-root,body.jc-resonance-site #jc-workflow{background:#081527!important;color:#F1F4F5!important;}
+body.jc-resonance-site .jc-kicker,body.jc-resonance-site .jc-issue-kicker,body.jc-resonance-site .jc-sec-lbl{color:#4B94C2!important;}
+body.jc-resonance-site .jc-hero-title,body.jc-resonance-site .jc-issue-copy h1,body.jc-resonance-site .jc-list-hd h2,body.jc-resonance-site .jc-card-title,body.jc-resonance-site .jc-aside-hd{color:#F1F4F5!important;}
+body.jc-resonance-site .jc-hero-btn-primary,body.jc-resonance-site .jc-sd-submit-main{background:#030A15!important;border-color:#030A15!important;color:#F1F4F5!important;}
+body.jc-resonance-site .jc-hero-btn-primary:hover,body.jc-resonance-site .jc-sd-submit-main:hover{background:#4B94C2!important;border-color:#4B94C2!important;color:#F1F4F5!important;}
+body.jc-resonance-site .jc-hero-btn-secondary,body.jc-resonance-site .jc-sd-outline{background:transparent!important;border-color:#4B94C2!important;color:#4B94C2!important;}
+body.jc-resonance-site .jc-issue-hero,body.jc-resonance-site .jc-card,body.jc-resonance-site .jc-aside-card,body.jc-resonance-site .jc-sd-panel,body.jc-resonance-site .jc-sd-pathway{border-color:#2A4157!important;background:#0E1D2F!important;color:#F1F4F5!important;}
+body.jc-resonance-site .jc-aside-hd{background:#102235!important;border-bottom-color:#2A4157!important;}
+body.jc-resonance-site .jc-issue-desc,body.jc-resonance-site .jc-card-abs,body.jc-resonance-site .jc-card-authors,body.jc-resonance-site .jc-aside-text{color:#99A9B5!important;}
+
+body.jc-resonance-site .jc-card-title a,body.jc-resonance-site .jc-list-hd-link,body.jc-resonance-site .jc-aside-link{color:#4B94C2!important;}
+
+body.jc-resonance-site .jc-card-title a:hover,body.jc-resonance-site .jc-list-hd-link:hover,body.jc-resonance-site .jc-aside-link:hover{color:#9BC6D6!important;}
+body.jc-resonance-site input,body.jc-resonance-site textarea,body.jc-resonance-site select{background:#0E1D2F!important;color:#F1F4F5!important;border-color:#2A4157!important;}
+body.jc-resonance-site #jc-footer,body.jc-resonance-site #jc-sd-footer{background:#030A15!important;color:#F1F4F5!important;border-top-color:#334E67!important;}
+body.jc-resonance-site #jc-footer a,body.jc-resonance-site #jc-sd-footer a{color:#9BC6D6!important;}
+body.jc-resonance-home #jc-resonance-design{background:#081527!important;color:#F1F4F5!important;}

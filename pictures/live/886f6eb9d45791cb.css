@@ -1,0 +1,103 @@
+
+/* Apply the CSGS overflow fix to every menu and section page. */
+body.jc-resonance-site #jc-banner{overflow:hidden!important;}
+body.jc-resonance-site #jc-banner .jc-banner-in{display:grid!important;grid-template-columns:auto auto minmax(0,1fr) auto!important;align-items:center!important;min-width:0!important;}
+body.jc-resonance-site #jc-banner .jc-banner-title{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;line-height:1.35!important;}
+body.jc-resonance-site #main-content.page_about{box-sizing:border-box!important;max-width:100%!important;overflow:visible!important;}
+body.jc-resonance-site #main-content.page_about>div:not(.page-header){box-sizing:border-box!important;}
+body.jc-resonance-site #main-content.page_about p,
+body.jc-resonance-site #main-content.page_about li,
+body.jc-resonance-site #main-content.page_about h1,
+body.jc-resonance-site #main-content.page_about h2,
+body.jc-resonance-site #main-content.page_about h3,
+body.jc-resonance-site #main-content.page_about h4,
+body.jc-resonance-site #main-content.page_about h5,
+body.jc-resonance-site #main-content.page_about h6,
+body.jc-resonance-site #main-content.page_about a,
+body.jc-resonance-site #main-content.page_about span,
+body.jc-resonance-site #main-content.page_about strong,
+body.jc-resonance-site #main-content.page_about em,
+body.jc-resonance-site #main-content.page_about td,
+body.jc-resonance-site #main-content.page_about th{box-sizing:border-box!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:normal!important;white-space:normal!important;}
+body.jc-resonance-site #main-content.page_about table{width:100%!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;}
+body.jc-resonance-site #main-content.page_about img,
+body.jc-resonance-site #main-content.page_about svg,
+body.jc-resonance-site #main-content.page_about video,
+body.jc-resonance-site #main-content.page_about iframe,
+body.jc-resonance-site #main-content.page_about object,
+body.jc-resonance-site #main-content.page_about embed{max-width:100%!important;}
+body.jc-resonance-site #jc-page-shell .jc-rebuild-hero,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-dek,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-layout,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-article,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body,
+body.jc-resonance-site #jc-page-shell .jc-news-layout,
+body.jc-resonance-site #jc-page-shell .jc-news-detail-body,
+body.jc-resonance-site #jc-page-shell .jc-news-intro,
+body.jc-resonance-site #jc-page-shell .jc-utility-layout,
+body.jc-resonance-site #jc-page-shell .jc-utility-main,
+body.jc-resonance-site #jc-page-shell .jc-search-layout,
+body.jc-resonance-site #jc-page-shell .jc-search-results-body{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;overflow:visible!important;}
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body p,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body li,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body div,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body h1,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body h2,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body h3,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body h4,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body h5,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body h6,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body a,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body span,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body strong,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body em,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body td,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body th,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-dek p,
+body.jc-resonance-site #jc-page-shell .jc-news-detail-body p,
+body.jc-resonance-site #jc-page-shell .jc-news-detail-body li,
+body.jc-resonance-site #jc-page-shell .jc-news-detail-body div,
+body.jc-resonance-site #jc-page-shell .jc-utility-main p,
+body.jc-resonance-site #jc-page-shell .jc-utility-main li,
+body.jc-resonance-site #jc-page-shell .jc-search-results-body p,
+body.jc-resonance-site #jc-page-shell .jc-search-results-body li{box-sizing:border-box!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:normal!important;white-space:normal!important;}
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body table,
+body.jc-resonance-site #jc-page-shell .jc-news-detail-body table{width:100%!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;}
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body img,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body svg,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body video,
+body.jc-resonance-site #jc-page-shell .jc-rebuild-section-body iframe,
+body.jc-resonance-site #jc-page-shell .jc-news-detail-body img,
+body.jc-resonance-site #jc-page-shell .jc-news-detail-body svg,
+body.jc-resonance-site #jc-page-shell .jc-news-detail-body video,
+body.jc-resonance-site #jc-page-shell .jc-news-detail-body iframe{max-width:100%!important;}
+body.jc-resonance-site .jc-adaptive-section-body,
+body.jc-resonance-site .jc-adaptive-section-body p,
+body.jc-resonance-site .jc-adaptive-section-body li,
+body.jc-resonance-site .jc-adaptive-section-body div,
+body.jc-resonance-site .jc-adaptive-section-body h1,
+body.jc-resonance-site .jc-adaptive-section-body h2,
+body.jc-resonance-site .jc-adaptive-section-body h3,
+body.jc-resonance-site .jc-adaptive-section-body h4,
+body.jc-resonance-site .jc-adaptive-section-body h5,
+body.jc-resonance-site .jc-adaptive-section-body h6,
+body.jc-resonance-site .jc-adaptive-section-body a,
+body.jc-resonance-site .jc-adaptive-section-body span,
+body.jc-resonance-site .jc-adaptive-section-body strong,
+body.jc-resonance-site .jc-adaptive-section-body td,
+body.jc-resonance-site .jc-adaptive-section-body th{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:normal!important;white-space:normal!important;}
+body.jc-resonance-site .jc-adaptive-section-body table{width:100%!important;max-width:100%!important;table-layout:fixed!important;}
+body.jc-resonance-site .jc-adaptive-section-body img,
+body.jc-resonance-site .jc-adaptive-section-body svg,
+body.jc-resonance-site .jc-adaptive-section-body video,
+body.jc-resonance-site .jc-adaptive-section-body iframe{max-width:100%!important;}
+body.jc-resonance-site .jc-sec-block,
+body.jc-resonance-site .jc-sec-lbl{min-width:0!important;max-width:100%!important;overflow:visible!important;}
+body.jc-resonance-site .jc-sec-lbl{display:block!important;position:static!important;height:auto!important;min-height:0!important;background:transparent!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important;margin:0 0 14px!important;padding:0 0 10px!important;}
+@media(max-width:640px){
+    body.jc-resonance-site #jc-banner .jc-banner-in{grid-template-columns:auto minmax(0,1fr)!important;}
+    body.jc-resonance-site #jc-banner .jc-banner-label,
+    body.jc-resonance-site #jc-banner .jc-banner-sep,
+    body.jc-resonance-site #jc-banner .jc-banner-cta{display:none!important;}
+}

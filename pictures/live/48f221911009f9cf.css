@@ -1,0 +1,14 @@
+
+#afs-unified-root .afs-utility{height:68px!important}
+#afs-unified-root .afs-utility-inner,#afs-unified-root .afs-publisher{height:67px!important}
+#afs-unified-root .afs-user-slot,#afs-unified-root .afs-user-slot ul,#afs-unified-root .afs-user-slot #navigationUser,#afs-unified-root .afs-user-slot li,#afs-unified-root .afs-user-slot a{height:67px!important}
+#afs-unified-root .afs-publisher-logo{width:460px!important;height:52px!important;max-height:52px!important}
+#afs-unified-root .afs-publisher-wordmark{display:inline-flex!important;flex-direction:column!important;align-items:flex-start!important;line-height:1!important;text-decoration:none!important}
+#afs-unified-root .afs-publisher-name{color:var(--afs-ink,#10243a)!important;font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif!important;font-size:17.6px!important;font-weight:600!important;letter-spacing:-.02em!important}
+#afs-unified-root .afs-publisher-sub{margin-top:3px!important;color:var(--afs-muted,#6b7280)!important;font-family:"Inter","Noto Sans",Arial,sans-serif!important;font-size:6.7px!important;font-weight:600!important;letter-spacing:.15em!important;white-space:nowrap!important}
+#afs-unified-root .afs-login-fallback,#afs-unified-root .afs-user-slot .pkp_navigation_user_wrapper a,#afs-unified-root .afs-user-slot #navigationUser a{font-size:17px!important;line-height:1.2!important}
+#afs-unified-root .afs-login-fallback,#afs-unified-root .afs-user-slot a[href*="/login"]{font-weight:700!important}
+#afs-unified-root .afs-user-slot #navigationUser > li > a[href*="/login"]{font-size:17px!important}
+#afs-unified-root .afs-user-slot #navigationUser .dropdown-menu a{font:400 14px/1.35 var(--afs-sans)!important;min-height:42px!important;padding:10px 16px!important}
+#afs-unified-root .afs-user-slot #navigationUser .dropdown-menu .badge{font-size:10px!important;font-weight:700!important}
+@media(max-width:720px){#afs-unified-root .afs-utility{height:56px!important}#afs-unified-root .afs-utility-inner,#afs-unified-root .afs-publisher{height:55px!important}#afs-unified-root .afs-user-slot,#afs-unified-root .afs-user-slot ul,#afs-unified-root .afs-user-slot #navigationUser,#afs-unified-root .afs-user-slot li,#afs-unified-root .afs-user-slot a{height:55px!important}#afs-unified-root .afs-publisher-logo{width:270px!important;height:34px!important;max-height:34px!important}#afs-unified-root .afs-publisher-name{font-size:15px!important}#afs-unified-root .afs-publisher-sub{margin-top:2.5px!important;font-size:5.8px!important}#afs-unified-root .afs-login-fallback,#afs-unified-root .afs-user-slot .pkp_navigation_user_wrapper a,#afs-unified-root .afs-user-slot #navigationUser a,#afs-unified-root .afs-user-slot #navigationUser > li > a[href*="/login"]{font-size:14px!important}}

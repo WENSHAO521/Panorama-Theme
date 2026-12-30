@@ -1,0 +1,98 @@
+
+/* FSSS proportion system: white page surfaces, dark journal structure, and restrained journal-specific accents. */
+:root{--n:#211A17;--nl:#5C4335;--ac:#805A37;--ac2:#D0B78F;--bd:#DED4C5;--bl:#F0EBE2;--bg:#FAF7F0;--bgl:#F5F0E7;--tx:#302723;--t2:#594D43;--mu:#756A5D;--ml:#776858;--ix-paper:#FAF7F0;--ix-ink:#302723;--ix-blue:#805A37;--ix-citron:#EBDCC1;--ix-line:#D7CABA;--ix-soft:#F0EBE2;--ix-deep:#211A17;--ix-cyan:#D0B78F;--ix-violet:#80543F;--jc-card:#FFFDFA;color-scheme:light;}
+html,
+body.jc-resonance-site,
+body.jc-resonance-home,
+body.jc-resonance-site .pkp_structure_page,
+body.jc-resonance-site .pkp_structure_content,
+body.jc-resonance-site .pkp_structure_main,
+body.jc-resonance-site .page_about,
+body.jc-resonance-site .page_issueArchive,
+body.jc-resonance-site #jc-archive-wrap,
+body.jc-resonance-site #jc-page-shell,
+body.jc-resonance-site #jc-adaptive-page{background:#FFFFFF!important;color:var(--tx)!important;}
+body.jc-resonance-site #jc-header,
+body.jc-resonance-site #jc-sd-header,
+body.jc-resonance-site #jc-header .jc-ojs-top,
+body.jc-resonance-site #jc-header .jc-ojs-brand{background:#FFFFFF!important;color:var(--tx)!important;border-color:var(--bd)!important;}
+body.jc-resonance-site #jc-header .jc-ojs-brand span{color:var(--tx)!important;}
+body.jc-resonance-site .jc-index-masthead,
+body.jc-resonance-home .jc-index-masthead{background:#FFFFFF!important;border-bottom-color:var(--bd)!important;}
+body.jc-resonance-site .jc-index-mark,
+body.jc-resonance-home .jc-index-mark{background:var(--n)!important;border-right-color:var(--ac2)!important;}
+body.jc-resonance-site .jc-index-monogram,
+body.jc-resonance-home .jc-index-monogram{color:#FFFFFF!important;}
+body.jc-resonance-site .jc-index-monogram>span+span,
+body.jc-resonance-home .jc-index-monogram>span+span{border-top-color:var(--ac2)!important;}
+body.jc-resonance-site .jc-index-journal-title,
+body.jc-resonance-home .jc-index-journal-title{color:var(--tx)!important;}
+body.jc-resonance-site .jc-index-journal-title:hover,
+body.jc-resonance-home .jc-index-journal-title:hover{color:var(--ac)!important;}
+body.jc-resonance-site .jc-index-identity,
+body.jc-resonance-home .jc-index-identity{color:var(--tx)!important;border-left-color:var(--bd)!important;}
+body.jc-resonance-site .jc-index-identity span,
+body.jc-resonance-home .jc-index-identity span{border-top-color:var(--bd)!important;}
+body.jc-resonance-site #headerNavigationContainer.jc-ojs-native-nav{background:#FFFFFF!important;border-bottom-color:var(--bd)!important;color:var(--tx)!important;}
+body.jc-resonance-site #headerNavigationContainer.jc-ojs-native-nav .jc-nav-a,
+body.jc-resonance-site #headerNavigationContainer.jc-ojs-native-nav #main-navigation a{color:var(--t2)!important;}
+body.jc-resonance-site .jc-hero,
+body.jc-resonance-site .jc-banner,
+body.jc-resonance-site #jc-list-root,
+body.jc-resonance-site #jc-workflow{background:#FFFFFF!important;color:var(--tx)!important;}
+body.jc-resonance-site #jc-banner{background:var(--bl)!important;border-top:3px solid var(--ac)!important;border-bottom:1px solid var(--bd)!important;}
+body.jc-resonance-site #jc-banner .jc-banner-dot{background:var(--ac2)!important;}
+body.jc-resonance-site #jc-banner .jc-banner-label{color:var(--ac)!important;}
+body.jc-resonance-site #jc-banner .jc-banner-sep{color:var(--bd)!important;}
+body.jc-resonance-site #jc-banner .jc-banner-title{color:var(--tx)!important;}
+body.jc-resonance-site #jc-banner .jc-banner-cta{background:var(--n)!important;border-color:var(--n)!important;color:#FFFFFF!important;box-shadow:none!important;}
+body.jc-resonance-site .jc-kicker,
+body.jc-resonance-site .jc-issue-kicker,
+body.jc-resonance-site .jc-sec-lbl{color:var(--ac)!important;}
+body.jc-resonance-site .jc-hero-title,
+body.jc-resonance-site .jc-issue-copy h1,
+body.jc-resonance-site .jc-list-hd h2,
+body.jc-resonance-site .jc-card-title,
+body.jc-resonance-site .jc-aside-hd{color:var(--tx)!important;}
+body.jc-resonance-site .jc-hero-btn-primary,
+body.jc-resonance-site .jc-sd-submit-main{background:var(--n)!important;border-color:var(--n)!important;color:#FFFFFF!important;}
+body.jc-resonance-site .jc-hero-btn-primary:hover,
+body.jc-resonance-site .jc-sd-submit-main:hover{background:var(--ac)!important;border-color:var(--ac)!important;color:#FFFFFF!important;}
+body.jc-resonance-site .jc-hero-btn-secondary,
+body.jc-resonance-site .jc-sd-outline{background:transparent!important;border-color:var(--ac)!important;color:var(--ac)!important;}
+
+body.jc-resonance-site .jc-issue-hero,body.jc-resonance-site .jc-aside-card,body.jc-resonance-site .jc-sd-panel,body.jc-resonance-site .jc-sd-pathway{border-color:var(--bd)!important;background:#FFFFFF!important;color:var(--tx)!important;}
+body.jc-resonance-site .jc-card{background:transparent!important;border:0!important;border-bottom:1px solid var(--bd)!important;border-radius:0!important;box-shadow:none!important;}
+body.jc-resonance-site .jc-card:first-of-type{border-top:1px solid var(--bd)!important;margin-top:10px!important;}
+body.jc-resonance-site .jc-aside-hd{background:var(--bl)!important;border-bottom-color:var(--bd)!important;}
+body.jc-resonance-site .jc-issue-desc,
+body.jc-resonance-site .jc-card-abs,
+body.jc-resonance-site .jc-card-authors,
+body.jc-resonance-site .jc-aside-text{color:var(--mu)!important;}
+
+body.jc-resonance-site .jc-card-title a,body.jc-resonance-site .jc-list-hd-link,body.jc-resonance-site .jc-aside-link{color:var(--ac)!important;}
+
+body.jc-resonance-site .jc-card-title a:hover,body.jc-resonance-site .jc-list-hd-link:hover,body.jc-resonance-site .jc-aside-link:hover{color:var(--ac2)!important;}
+body.jc-resonance-site input,
+body.jc-resonance-site textarea,
+body.jc-resonance-site select{background:#FFFFFF!important;color:var(--tx)!important;border-color:var(--bd)!important;}
+body.jc-resonance-site #jc-footer,
+body.jc-resonance-site #jc-sd-footer{background:var(--n)!important;color:#FFFFFF!important;border-top-color:var(--ac2)!important;}
+body.jc-resonance-site #jc-footer a,
+body.jc-resonance-site #jc-sd-footer a{color:var(--ac2)!important;}
+body.jc-resonance-home #jc-resonance-design{background:#FFFFFF!important;color:var(--tx)!important;}
+body.jc-resonance-site .jc-rebuild-dek,
+body.jc-resonance-site .jc-news-intro,
+body.jc-resonance-site .jc-search-guide,
+body.jc-resonance-site .jc-utility-aside,
+body.jc-resonance-site .jc-adaptive-dek{background:var(--bl)!important;color:var(--tx)!important;}
+body.jc-resonance-site .jc-rebuild-dek p,
+body.jc-resonance-site .jc-rebuild-section-body p,
+body.jc-resonance-site .jc-rebuild-section-body li,
+body.jc-resonance-site .jc-news-detail-body p,
+body.jc-resonance-site .jc-news-detail-body li{color:var(--tx)!important;}
+body.jc-resonance-site .jc-rebuild-section-body th,
+body.jc-resonance-site .jc-adaptive-table-wrap th{background:var(--n)!important;color:#FFFFFF!important;}
+body.jc-resonance-site .jc-rebuild-section-body table,
+body.jc-resonance-site .jc-adaptive-table-wrap{border-color:var(--bd)!important;}
+body.jc-resonance-site .jc-adaptive-section-body blockquote{background:var(--bl)!important;border-left-color:var(--ac)!important;color:var(--tx)!important;}
