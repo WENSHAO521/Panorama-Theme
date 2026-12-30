@@ -16,6 +16,6 @@ for(const a of L){const key=a.split('/')[0].toLowerCase(),p=await b.newPage(),er
      if(shown===1&&!t0){t0=1;window.keepNote=1}}}
   return{pages:A.pagesCount,version:w.pdfjsLib&&w.pdfjsLib.version,refs:document.querySelectorAll('.psg-refs li').length,shown,jump,out}});
  log.push(a+' '+JSON.stringify({...o,out:undefined})+' errors '+JSON.stringify([...new Set(errs)]));o.out.forEach(x=>log.push('   '+x));
- if(o.shown)await p.screenshot({path:'pictures/note-'+a.replace(/\W+/g,'-')+'.jpg',type:'jpeg',quality:80});
+ await p.evaluate(()=>{const f=document.querySelector('iframe'),w=f.contentWindow;f.focus()});if(o.shown)await p.screenshot({path:'pictures/note-'+a.replace(/\W+/g,'-')+'.jpg',type:'jpeg',quality:80});
  }catch(e){log.push(a+' '+String(e).slice(0,300)+' errors '+JSON.stringify(errs.slice(0,3)))}await p.close();}
 await b.close();fs.writeFileSync('pictures/readers'+PART+'.txt',log.join('\n'));
