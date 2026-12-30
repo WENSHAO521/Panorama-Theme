@@ -57,6 +57,8 @@ for (const fixture of fixtures) {
     await check({...notice,title:'Retraction: '+title,targetDoi:'10.63802/different'},true,0);
     await check({...notice,title:'Retraction: '+title+' in China',targetDoi:doi},true,0);
     await check({...notice,title:'Retraction: '+title,targetDoi:doi},false,1);
+    await check({...notice,title:'Retraction note: '+title,targetDoi:doi},false,1);
+    await check({...notice,title:'Retraction note to: '+title,targetDoi:doi},false,1);
     await check({...notice,title:'Retraction: '+title,targetDoi:'',ambiguousDoi:true},true,0);
     await check({...notice,title:'Retraction: '+title,targetDoi:''},true,1);
     await check({...notice,title:'Retraction: '+title,targetDoi:''},false,0);

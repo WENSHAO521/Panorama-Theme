@@ -40,6 +40,9 @@ namespace {
         ['Call for Papers', 'Author payment period deadline: 1 May 2027.', ''],
         ['征稿启事', '投稿截止：2027年3月15日', '2027-03-15'],
         ['徵稿啟事', '全文截止日期：2027年3月15日', '2027-03-15'],
+        ['Call for Papers', 'Abstract deadline: 15 March 2027; 全文提交截止日期：2027年6月30日', '2027-06-30'],
+        ['徵稿啟事', '摘要提交截止日期：2027年3月15日；全文遞交截止日期：2027年6月30日', '2027-06-30'],
+        ['征稿启事', '摘要递交截止日期：2027年3月15日；全文投稿截止日期：2027年6月30日', '2027-06-30'],
         ['Call for Papers', 'Abstract submission deadline: 31 January 2027. Full paper deadline: 30 June 2027.', '2027-06-30'],
         ['Call for Papers', 'Submission deadline: 15 March 2027 (extended to 15 April 2027).', '2027-04-15'],
         ['Call for Papers', 'Submission window: 1 January 2027 – 30 June 2027.', '2027-06-30'],
@@ -55,7 +58,7 @@ namespace {
     foreach (['Antidepressant withdrawal among adolescents', 'Currency corrections and market returns', 'Correctness of the algorithm', 'Correction of optical aberrations'] as $title) {
         same(false, call('isNotice', $title), $title);
     }
-    foreach (['Correction to: A Study', 'Retraction: A Study', 'Retraction notice: A Study', '撤稿公告：某研究'] as $title) {
+    foreach (['Correction to: A Study', 'Retraction: A Study', 'Retraction notice: A Study', 'Retraction note: A Study', 'Retraction note to: A Study', '撤稿公告：某研究'] as $title) {
         same(true, call('isNotice', $title), $title);
     }
     $a = ['name' => 'Wei Wang', 'orcid' => '0000-0001-1111-1111', 'email' => 'one@example.org'];

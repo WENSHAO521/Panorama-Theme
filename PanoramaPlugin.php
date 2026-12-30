@@ -56,7 +56,7 @@ class PanoramaPlugin extends ThemePlugin
     private const POPULAR_KEEP = 6 * 3600;
 
     // Match an editorial notice heading, not a word occurring in an ordinary research title.
-    private const NOTICE_HEADING = '/^[\s\[\(【]*(?:notice of (?:retraction|correction)\b|retraction notice\b|expression of concern\b|(?:(?:author|publisher)(?:[’\']s)?\s+)?(?:retraction|correction|errat(?:um|a)|corrigend(?:um|a)|addendum)(?:\s+notice)?\s*(?:[\]\):：–—-]|(?:to)\b|$)|更正(?:公告|通知|聲明|声明|[:：])|勘[誤误](?:公告|通知|[:：])|撤稿(?:公告|通知|聲明|声明|[:：]))/iu';
+    private const NOTICE_HEADING = '/^[\s\[\(【]*(?:notice of (?:retraction|correction)\b|retraction (?:notice|note)\b|expression of concern\b|(?:(?:author|publisher)(?:[’\']s)?\s+)?(?:retraction|correction|errat(?:um|a)|corrigend(?:um|a)|addendum)(?:\s+notice)?\s*(?:[\]\):：–—-]|(?:to)\b|$)|更正(?:公告|通知|聲明|声明|[:：])|勘[誤误](?:公告|通知|[:：])|撤稿(?:公告|通知|聲明|声明|[:：]))/iu';
 
     /**
      * @copydoc ThemePlugin::init()
@@ -889,7 +889,7 @@ class PanoramaPlugin extends ThemePlugin
         }
         // Only explicit submission labels, or a bare deadline at the start of a clause.
         // A generic deadline "for registration/payment/revision" is not a submission deadline.
-        $label = '(?:(?:full\s+(?:paper|manuscript)s?|(?:paper|manuscript|abstract)s?|submissions?)\s+(?:submission\s+)?deadline|deadline\s+for\s+(?:submissions?|(?:full\s+)?(?:paper|manuscript|abstract)s?)|submissions?\s+(?:are\s+)?(?:close|due|window|period)|(?:full\s+)?(?:papers?|manuscripts?|abstracts?)\s+(?:must\s+be\s+submitted|are\s+due)|(?:投稿|徵稿|征稿|徵文|征文|全文|摘要)\s*截止(?:日期|時間|时间|日)?|截稿(?:日期|時間|时间|日)?|(?<![\p{L}])(?:the\s+)?deadline\s*(?:is\s*)?[:：]|(?:^|[;；。])\s*截止(?:日期|時間|时间|日)?)';
+        $label = '(?:(?:full\s+(?:paper|manuscript)s?|(?:paper|manuscript|abstract)s?|submissions?)\s+(?:submission\s+)?deadline|deadline\s+for\s+(?:submissions?|(?:full\s+)?(?:paper|manuscript|abstract)s?)|submissions?\s+(?:are\s+)?(?:close|due|window|period)|(?:full\s+)?(?:papers?|manuscripts?|abstracts?)\s+(?:must\s+be\s+submitted|are\s+due)|(?:投稿|徵稿|征稿|徵文|征文|(?:全文|摘要)\s*(?:提交|遞交|递交|投稿|送交)?)\s*截止(?:日期|時間|时间|日)?|截稿(?:日期|時間|时间|日)?|(?<![\p{L}])(?:the\s+)?deadline\s*(?:is\s*)?[:：]|(?:^|[;；。])\s*截止(?:日期|時間|时间|日)?)';
         foreach (['title', 'descriptionShort', 'description'] as $name) {
             $plain = $this->toPlain(str_replace('<', ' <', $text[$name] ?? ''));
             preg_match_all("/({$label})([^.;。；]{0,40}?)({$date})(?:\s*\(?(?:extended |延長|延长)?(?:to|until|至|到|[–—-])\s*({$date}))?/iu", $plain, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
