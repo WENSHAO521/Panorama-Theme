@@ -1,0 +1,30 @@
+scripts corrected 9
+new rggd/article/view/164 200 PANEL MISSING
+new cropt/article/view/363 200 PANEL MISSING
+new cropt/article/view/317 200 PANEL MISSING
+new jlpcs/article/view/133 200 no bio
+new jscc/article/view/290 200 PANEL MISSING
+new jlpcs/article/view/329 200 PANEL MISSING
+new jlpcs/article/view/64 200 no bio
+new pemr/article/view/63 200 no bio
+new jlpcs/article/view/195 200 PANEL MISSING
+new pemr/article/view/108 200 no bio
+new pemr/article/view/94 200 no bio
+new pemr/article/view/85 200 PANEL MISSING
+new jlpcs/article/view/60 200 no bio
+new Resonance/article/view/360 200 PANEL MISSING ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new Resonance/article/view/333 200 PANEL MISSING ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new grhas/article/view/262 200 no bio
+new grhas/article/view/204 200 no bio
+new tts/article/view/298 200 PANEL MISSING ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new healthnexus/article/view/308 200 PANEL MISSING ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new tts/article/view/174 200 PANEL MISSING ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new healthnexus/article/view/169 200 no bio
+new healthnexus/article/view/141 200 PANEL MISSING ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new tts/article/view/146 200 no bio
+new tts/article/view/120 200 PANEL MISSING ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new tts/article/view/157 200 no bio
+new grhas/article/view/73 200 PANEL MISSING ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new grhas/article/view/48 200 no bio
+new grhas/article/view/27 200 PANEL MISSING ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new grhas/article/view/15 200 PANEL MISSING ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
