@@ -1,0 +1,51 @@
+csgs/article/view/274 swap 2373 52950
+csgs/article/view/274 {"pages":12,"version":"4.10.38","refs":32,"shown":14,"jump":3} errors []
+   p2 63ms LIST "patterns, and regional thermal structure, while ﬁxed station" => Voogt, J. A., & Oke, T. R. (2003). Thermal remote sensing of urban climates. Remote Sensing of Environment, 86(3), 370–384. https://doi.org/10.1016/S0034-4257(03)00079-8
+   p2 51ms LIST "systems ( Hart and Martinez ," => Hart, J. K., & Martinez, K. (2006). Environmental sensor networks: A revolution in the earth system science? Earth-Science Reviews, 78(3-4), 177–191. https://doi.org/10.1
+   p2 51ms LIST "2019 )." => Karagulian, F., Barbiere, M., Kotsev, A., Spinelle, L., Gerboles, M., Lagler, F., Redon, N., Crunaire, S., & Borowiak, A. (2019). Review of the performance of low-cost se
+   p3 50ms LIST "moisture, material, and momentum across atmosphere, land, wa" => Arnfield, A. J. (2003). Two decades of urban climate research: A review of turbulence, exchanges of energy and water, and the urban heat island. International Journal of 
+   p3 51ms LIST "2017 )." => Oke, T. R., Mills, G., Christen, A., & Voogt, J. A. (2017). Urban climates. Cambridge University Press. https://doi.org/10.1017/9781139016476
+   p3 52ms LIST "  Stewart and Oke ," => Stewart, I. D., & Oke, T. R. (2012). Local climate zones for urban temperature studies. Bulletin of the American Meteorological Society, 93(12), 1879–1900. https://doi.or
+   p4 50ms LIST "pixels, and thermal anisotropy are strong ( Voogt and Oke ," => Voogt, J. A., & Oke, T. R. (2003). Thermal remote sensing of urban climates. Remote Sensing of Environment, 86(3), 370–384. https://doi.org/10.1016/S0034-4257(03)00079-8
+   p4 50ms LIST "of which emphasize learning, cross-institutional coordinatio" => Folke, C., Hahn, T., Olsson, P., & Norberg, J. (2005). Adaptive governance of social-ecological systems. Annual Review of Environment and Resources, 30, 441–473. https://
+   p4 51ms LIST "  2009 ;" => Ostrom, E. (2009). A polycentric approach for coping with climate change (Policy Research Working Paper 5095). World Bank. https://doi.org/10.1596/1813-9450-5095
+   p6 50ms LIST "and visual mapping, making them especially useful for low-al" => Manfreda, S., McCabe, M. F., Miller, P. E., Lucas, R., Pajuelo Madrigal, V., Mallinis, G., Ben Dor, E., Helman, D., Estes, L., Ciraolo, G., Mullerova, J., Tauro, F., De L
+   p6 51ms LIST "2018 ;" => Batty, M. (2018). Digital twins. Environment and Planning B: Urban Analytics and City Science, 45(5), 817–820. https://doi.org/10.1177/2399808318796416
+   p6 51ms LIST "Bettencourt ," => Bettencourt, L. M. A. (2024). Recent achievements and conceptual challenges for urban digital twins. Nature Computational Science, 4(3), 150–153. https://doi.org/10.1038/
+   p8 jump to page 8 ""
+   p8 jump to page 8 ""
+   p9 jump to page 9 "First, simulation modelling can be used to test whether a fo"
+   p9 50ms LIST "2021a ," => Bauer, P., Dueben, P. D., Hoefler, T., Quintino, T., Schulthess, T. C., & Wedi, N. P. (2021a). The digital revolution of earth-system science. Nature Computational Scienc
+   p9 51ms LIST "2023 )." => Li, X., Feng, M., Ran, Y., Su, Y., Liu, F., Huang, C., Shen, H., Xiao, Q., Su, J., Yuan, S., & Guo, H. (2023). Big data in earth system science and progress towards a dig
+csgs/article/view/259 swap 2423 53000
+csgs/article/view/259 {"pages":16,"version":"4.10.38","refs":25,"shown":18,"jump":0} errors []
+   p1 50ms LIST "Xu et al.  " => Xu, K., Mittal, K., & Basu, N. (2025b). Transcriptomic points of departure for 6PPD-Quinone derived from human Caco-2 and HepG2 cells. Toxicology in Vitro, 109, 106129. d
+   p1 58ms LIST "Zhang et al.  " => Zhang, S., Tang, J., Qiu, Z., Huo, X., Liu, D., & Zeng, X. (2025). Environmental and human health risks of 6PPD and 6PPDQ: Assessment and implications. Toxics, 13, 873. d
+   p1 51ms LIST "  Tian et al.  " => Tian, Z., Zhao, H., Peter, K. T., Gonzalez, M., Wetzel, J., Wu, C., Hu, X., Prat, J., Mudrock, E., & Kolodziej, E. P. (2020). A ubiquitous tire rubber-derived chemical in
+   p2 50ms LIST "Liang et al.  " => Liang, Y., Zhu, F., Li, J., Wan, X., Ge, Y., Liang, G., & Zhou, Y. (2024). P-phenylenediamine antioxidants and their quinone derivatives: A review of their environmental 
+   p2 51ms LIST "( 2020 )." => Tian, Z., Zhao, H., Peter, K. T., Gonzalez, M., Wetzel, J., Wu, C., Hu, X., Prat, J., Mudrock, E., & Kolodziej, E. P. (2020). A ubiquitous tire rubber-derived chemical in
+   p2 50ms LIST "( 2025b ). Exposure assessments indicate that children face " => Xu, K., Mittal, K., & Basu, N. (2025b). Transcriptomic points of departure for 6PPD-Quinone derived from human Caco-2 and HepG2 cells. Toxicology in Vitro, 109, 106129. d
+   p3 52ms LIST "Ramezany et al.  " => Ramezany, S., Martinez, G., Mugnai, A., Houle, D., & Bellenger, J. P. (2025). Feasibility of using Pleurozium schreberi as a biomonitor to study antiozonant dispersion: A
+   p3 50ms LIST "  Xu et al.  " => Xu, K., Mittal, K., & Basu, N. (2025b). Transcriptomic points of departure for 6PPD-Quinone derived from human Caco-2 and HepG2 cells. Toxicology in Vitro, 109, 106129. d
+   p3 50ms LIST "  Zhang et al.  " => Zhang, S., Tang, J., Qiu, Z., Huo, X., Liu, D., & Zeng, X. (2025). Environmental and human health risks of 6PPD and 6PPDQ: Assessment and implications. Toxics, 13, 873. d
+   p4 50ms LIST "risk assessment Lillicrap et al.  " => Lillicrap, T., et al. (2015). Continuous control with deep reinforcement learning. Proc. Int. Conf. Mach. Learn., 1871–1880.
+   p4 51ms LIST "  Fedus et al.  " => Fedus, W., et al. (2021). Switch transformers: Scaling to trillion parameter models with simple and efficient sparsity. Adv. Neural Inf. Process. Syst., 34, 1037–1051.
+   p4 50ms LIST "Li et al.  " => Li, Y., et al. (2021). Dyhead: Unifying object detection heads with attentions. Adv. Neural Inf. Process. Syst., 34, 22661–22672.
+   p7 51ms LIST "Xu et al.  " => Xu, K., Mittal, K., & Basu, N. (2025b). Transcriptomic points of departure for 6PPD-Quinone derived from human Caco-2 and HepG2 cells. Toxicology in Vitro, 109, 106129. d
+   p7 50ms LIST "( 2025b ). In contrast, low-emission regions such as Qinghai" => Xu, K., Mittal, K., & Basu, N. (2025b). Transcriptomic points of departure for 6PPD-Quinone derived from human Caco-2 and HepG2 cells. Toxicology in Vitro, 109, 106129. d
+   p7 50ms LIST "( 2025a )." => Wang, B., Sun, W., Ye, X., Liu, Z., & Zhang, H. (2025a). Occurrence, analytical methods, and ecotoxicological effects of 6PPD-Quinone in aquatic environments: A review. T
+   p9 50ms LIST "Ramezany et al.  " => Ramezany, S., Martinez, G., Mugnai, A., Houle, D., & Bellenger, J. P. (2025). Feasibility of using Pleurozium schreberi as a biomonitor to study antiozonant dispersion: A
+   p9 51ms LIST "Wang et al.  " => Wang, B., Sun, W., Ye, X., Liu, Z., & Zhang, H. (2025a). Occurrence, analytical methods, and ecotoxicological effects of 6PPD-Quinone in aquatic environments: A review. T
+   p9 50ms LIST "( 2025a )." => Wang, B., Sun, W., Ye, X., Liu, Z., & Zhang, H. (2025a). Occurrence, analytical methods, and ecotoxicological effects of 6PPD-Quinone in aquatic environments: A review. T
+tts/article/view/298 swap 2754 53320
+tts/article/view/298 {"pages":5,"version":"2.4.154","refs":17,"shown":0,"jump":7} errors ["TypeError: A.pdfLinkService.goToDestination is not a function"]
+   p2 jump to page 2 "1"
+   p2 jump to page 2 "3"
+   p2 jump to page 2 "5"
+   p3 jump to page 3 "一經驗世界進行俯瞰、預示與重新編碼的超現實世界。 7"
+   p3 jump to page 3 "9"
+   p3 jump to page 3 "11"
+   p4 jump to page 4 "12"
+afs/article/view/366 swap 2397 52951
+afs/article/view/366 {"pages":25,"version":"4.10.38","refs":21,"shown":0,"jump":1} errors []
+   p1 jump to page 25 ""

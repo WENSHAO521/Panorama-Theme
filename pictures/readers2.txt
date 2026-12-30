@@ -1,0 +1,45 @@
+healthnexus/article/view/348 swap 2439 52985
+healthnexus/article/view/348 {"pages":8,"version":"4.10.38","refs":7,"shown":5,"jump":5} errors []
+   p1 54ms LIST "prosthetic dislocation after surgery [ 1 –" => Ning E, Chen K, Ouyang XH. Nursing care of a case of pulmonary fat embolism after total hip arthroplasty in an elderly patient. Chinese Journal of Clinical and Basic Orth
+   p1 51ms LIST "– 3 ]. Hemiarthroplasty can restore hip stability and facili" => Ou DY, Huang CR, Chen YM, Ou GJ. Periprosthetic fracture after hemiarthroplasty in an elderly patient: A case report. Journal of Clinical Orthopedics. 2021;24(2):187.
+   p1 51ms LIST "follow-up. The case report was organized with reference to t" => Riley DS, Barber MS, Kienle GS, et al. CARE guidelines for case reports: explanation and elaboration document. J Clin Epidemiol. 2017;89:218-235.
+   p2 jump to page 6 ""
+   p2 jump to page 6 ""
+   p2 jump to page 7 ""
+   p3 jump to page 7 ""
+   p3 jump to page 5 ""
+   p3 50ms LIST "hip fracture surgery [ 5 –" => Riley DS, Barber MS, Kienle GS, et al. CARE guidelines for case reports: explanation and elaboration document. J Clin Epidemiol. 2017;89:218-235.
+   p8 50ms PDF "  7  " => Date/Period Event Key Findings Nursing/Management 2025-07-18 Admission 7h post-fall Left hip pain, restricted movement; CT: femoral neck fracture
+jscc/article/view/291 swap 2032 52597
+jscc/article/view/291 {"pages":10,"version":"4.10.38","refs":52,"shown":12,"jump":3} errors []
+   p2 50ms LIST "unaided human judgment ( Glikson & Woolley ," => Glikson, E., & Woolley, A. W. (2020). Human trust in artificial intelligence: Review of empirical research. Academy of Management Annals, 14(2), 627-660. https://doi.org/
+   p2 51ms LIST "2004 ;" => Durkheim, E. (1995). The elementary forms of religious life (K. E. Fields, Trans.). Free Press. (Original work published 1912)
+   p2 50ms LIST "  Reeves" => Reeves, B., & Nass, C. (1996). The media equation: How people treat computers, television, and new media like real people and places. CSLI Publications.
+   p3 50ms LIST "( 1995 )’s distinction between the sacred and the profane id" => Durkheim, E. (1995). The elementary forms of religious life (K. E. Fields, Trans.). Free Press. (Original work published 1912)
+   p3 51ms LIST "  2007 ;" => Bloom, P. (2007). Religion is natural. Developmental Science, 10(1), 147-151. https://doi.org/10.1111/j.1467-7687.2007.00577.x
+   p3 jump to page 9 ""
+   p4 50ms LIST "  Sundar  " => Sundar, S. S. (2020). Rise of machine agency: A framework for studying the psychology of human-AI interaction (HAII). Journal of Computer-Mediated Communication, 25(1), 7
+   p4 51ms LIST "( 2020 ) argues that users increasingly encounter AI" => Sundar, S. S. (2020). Rise of machine agency: A framework for studying the psychology of human-AI interaction (HAII). Journal of Computer-Mediated Communication, 25(1), 7
+   p4 jump to page 7 ""
+   p5 50ms LIST "search for order, prediction, and reliable cues of control (" => Kay, A. C., Gaucher, D., Napier, J. L., Callan, M. J., & Laurin, K. (2008). God and the government: Testing a compensatory control mechanism for the support of external s
+   p5 51ms LIST "  2007 ;" => Epley, N., Waytz, A., & Cacioppo, J. T. (2007). On seeing human: A three-factor theory of anthropomorphism. Psychological Review, 114(4), 864-886. https://doi.org/10.1037
+   p5 50ms LIST "  2024 ;" => err. Journal of Experimental Psychology: General, 144(1), 114- 126. https://doi.org/10.1037/xge0000033
+   p6 jump to page 7 ""
+   p6 50ms LIST "  Epley et al. ," => Epley, N., Waytz, A., & Cacioppo, J. T. (2007). On seeing human: A three-factor theory of anthropomorphism. Psychological Review, 114(4), 864-886. https://doi.org/10.1037
+   p6 51ms LIST "Moon ," => & Technology, 38, Article 18. https://doi.org/10.1007/ s13347-024-00813-3
+Silence/article/view/227 swap 2368 52918
+Silence/article/view/227 {"pages":10,"version":"4.10.38","refs":33,"shown":12,"jump":0} errors []
+   p1 51ms LIST "extensive research into attention mechanism optimization spe" => “Don’t take things out of context: Attention intervention for enhancing chain-of-thought reasoning in large language models,” arXiv preprint arXiv:2503.11154, 2025. [Onli
+   p1 51ms LIST "processing longer sequences typical in few-shot learning sce" => “Entailment as few-shot learner,” arXiv preprint arXiv:2104.14690, 2021. [Online]. Available: https://doi.org/10.48550/arxiv.2104.14690
+   p1 51ms LIST "  14 ]. However, existing approaches often rely on static ta" => “Taan: Task-aware attention network for few-shot classification,” in International Conference on Pattern Recognition (ICPR), 2021. [Online]. Available: https://doi.org/10
+   p2 50ms LIST "prototype-guided attention can signiﬁcantly improve feature " => Springer International Publishing, 2020, pp. 443–455. [Online]. Available: https://doi.org/10.1007/978-3-030-41964-6-37 [16] “Improved prototypical networks for few-shot 
+   p2 51ms LIST "multiple granularities [ 6 ," => “The explainability of transformers: Current status and directions,” Computers, 2024. [Online]. Available: https://doi.org/10.3390/computers13040092
+   p2 50ms LIST "by considering the entire support set as context [ 1 ," => “Don’t take things out of context: Attention intervention for enhancing chain-of-thought reasoning in large language models,” arXiv preprint arXiv:2503.11154, 2025. [Onli
+   p3 50ms LIST "benchmarks and challenging scenarios [ 23 ]." => “You need to pay better attention,” arXiv preprint arXiv:2403.01643, 2024. [Online]. Available: https://doi.org/10.48550/arxiv.2403.01643
+   p3 51ms LIST "inter-class separation while reducing intra-class variance [" => 2022, p. 9967771. [Online]. Available: https://doi.org/10.1109/docs55193.2022.9967771 [26] “Improved prototypical networks for few-shot learning,” Pattern Recognition Let
+   p3 50ms LIST "utilizing multi-scale multi-head self-attention and introduc" => “Multi-scale self-attention for text classification,” in Proceedings of the AAAI Conference on Artificial Intelligence, vol. 34, no. 05, 2020, pp. 8816–8823. [Online]. Av
+   p4 50ms LIST "overhead of multi-scale mechanisms are not explicitly discus" => “An analysis of attention mechanisms and its variance in transformer,” Journal of Computational Science, 2024. [Online]. Available: https://doi.org/10.54254/2755-2721/47/
+   p6 50ms LIST "FewRel dataset for few-shot relation classiﬁcation and the C" => “Modified prototypical networks for few-shot text classification based on class-covariance metric and attention,” in 2021 IEEE International Conference on Artificial Inte
+   p6 51ms LIST "algebraic word problems [ 33 ]. All datasets were preprocess" => Artificial Intelligence and Robotics (ICAIR), 2021, p. 9567906. [Online]. Available: https://doi.org/10.1109/icarm52023.2021.9567906 [33] “Don’t take things out of contex
+Silence/article/view/251 swap 2478 53028
+Silence/article/view/251 {"pages":6,"version":"4.10.38","refs":26,"shown":0,"jump":0} errors []

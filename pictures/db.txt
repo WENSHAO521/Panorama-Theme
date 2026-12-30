@@ -1,0 +1,114 @@
+== mysql
+ok   order: views and downloads of 90 days ["One x","Two","Six","Three"]
+ok   one item {"href":"https:\/\/j.test\/afs\/article\/view\/1","title":"One x","authors":["Fang Sun","Li Wei"]}
+ok   kept for some hours "One x"
+ok   then counted again "Three"
+ok   no statistics []
+ok   same ORCID or, without one, same name; not the other Fang Sun, a notice, a draft or another journal [["Fang Sun",["Six","Two"]],["Li Wei",["Three"]]]
+ok   deadlines {"12":"2027-03-31"}
+ok   news item [{"href":"https:\/\/j.test\/afs\/announcement\/view\/13","title":"News","date":"2026-01-03"},{"href":"https:\/\/j.test\/afs\/announcement\/view\/12","title":"Call for Papers","date":"2026-01-02","deadline":"2027-03-31"}]
+ok   two blocks, title cannot end the script [2,"One x",2]
+[
+    {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "@id": "https://j.test/afs/article/view/1#article",
+        "headline": "One x",
+        "name": "One x",
+        "author": [
+            {
+                "@type": "Person",
+                "name": "Fang Sun",
+                "affiliation": [
+                    {
+                        "@type": "Organization",
+                        "name": "Uni A & Co",
+                        "sameAs": "https://ror.org/01abc"
+                    }
+                ],
+                "sameAs": "https://orcid.org/0000-0000-0000-0001"
+            }
+        ],
+        "datePublished": "2026-11-20",
+        "abstract": "First. Second.",
+        "keywords": [
+            "AI",
+            "ethics"
+        ],
+        "inLanguage": "zh-Hant",
+        "isPartOf": {
+            "@type": "PublicationIssue",
+            "issueNumber": "2",
+            "isPartOf": {
+                "@type": "PublicationVolume",
+                "volumeNumber": "2",
+                "isPartOf": {
+                    "@type": "Periodical",
+                    "@id": "https://j.test/afs#journal",
+                    "name": "AI & Future Society",
+                    "issn": "3053-4011",
+                    "url": "https://j.test/afs",
+                    "publisher": {
+                        "@type": "Organization",
+                        "name": "Panorama Scholarly Group",
+                        "url": "https://panorama-sg.com"
+                    }
+                }
+            }
+        },
+        "pageStart": "19",
+        "pageEnd": "42",
+        "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "DOI",
+            "value": "10.1/x"
+        },
+        "sameAs": "https://doi.org/10.1/x",
+        "image": "https://j.test/s.jpg",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Panorama Scholarly Group",
+            "url": "https://panorama-sg.com"
+        },
+        "url": "https://j.test/afs/article/view/1",
+        "mainEntityOfPage": "https://j.test/afs/article/view/1",
+        "isAccessibleForFree": true
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "AI & Future Society",
+                "item": "https://j.test/afs"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Vol. 2 No. 2 (2026)",
+                "item": "https://j.test/afs/issue/view/30"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "One x",
+                "item": "https://j.test/afs/article/view/1"
+            }
+        ]
+    }
+]
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Periodical","@id":"https://j.test/afs#journal","name":"AI \u0026 Future Society","issn":"3053-4011","url":"https://j.test/afs","publisher":{"@type":"Organization","name":"Panorama Scholarly Group","url":"https://panorama-sg.com"},"description":"About","image":"https://j.test/s.jpg"}</script>
+== pgsql
+ok   order: views and downloads of 90 days ["One x","Two","Six","Three"]
+ok   one item {"href":"https:\/\/j.test\/afs\/article\/view\/1","title":"One x","authors":["Fang Sun","Li Wei"]}
+ok   kept for some hours "One x"
+ok   then counted again "Three"
+ok   no statistics []
+ok   same ORCID or, without one, same name; not the other Fang Sun, a notice, a draft or another journal [["Fang Sun",["Six","Two"]],["Li Wei",["Three"]]]
+ok   deadlines {"12":"2027-03-31"}
+ok   news item [{"href":"https:\/\/j.test\/afs\/announcement\/view\/13","title":"News","date":"2026-01-03"},{"href":"https:\/\/j.test\/afs\/announcement\/view\/12","title":"Call for Papers","date":"2026-01-02","deadline":"2027-03-31"}]
+ok   two blocks, title cannot end the script [2,"One x",2]
+exit 0
