@@ -1,14 +1,14 @@
-tts http 200 swapped 2
-tts {"popular":6,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
-afs-phone http 200 swapped 2
-afs-phone {"popular":6,"due":["Closes 31 March 2027","1 day left"],"open":0,"names":0,"works":0,"over":0} errors []
-cropt http 200 swapped 2
-cropt {"popular":0,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
-grhas http 200 swapped 2
-grhas {"popular":6,"due":["Closed 25 September 2026"],"open":0,"names":0,"works":0,"over":0} errors []
-afs-news-phone http 200 swapped 2
-afs-news-phone {"popular":0,"due":["Closes 31 March 2027","Closes 31 December 2026, 1 day left","Closed 15 April 2026","Closed 5 October 2025"],"open":0,"names":0,"works":0,"over":0} errors []
-health-call-phone http 200 swapped 2
-health-call-phone {"popular":0,"due":["Closes 10 January 2027, 11 days left"],"open":0,"names":0,"works":0,"over":0} errors []
-health-author-phone http 200 swapped 2
-health-author-phone {"popular":0,"due":[],"open":1,"names":2,"works":5,"over":0} errors []
+jlpcs http 200 swapped 2
+jlpcs {"popular":6,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
+csgs http 200 swapped 2
+csgs {"popular":0,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
+resonance http 200 swapped 2
+resonance {"popular":6,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
+pemr http 200 swapped 2
+pemr {"popular":6,"due":[],"open":0,"names":0,"works":0,"over":0} errors []
+afs-call http 200 swapped 2
+afs-call {"popular":0,"due":["Closes 31 March 2027"],"open":0,"names":0,"works":0,"over":0} errors []
+resonance-author http 200 swapped 2
+resonance-author {"popular":0,"due":[],"open":1,"names":2,"works":2,"over":0} errors []
+cropt-author http 200 swapped 2
+cropt-author {"popular":0,"due":[],"open":2,"names":3,"works":2,"over":0} errors []
