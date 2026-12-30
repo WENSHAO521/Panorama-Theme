@@ -1,8 +1,43 @@
 Resonance/article/view/360 swap 2208 52793
 Resonance/article/view/360 {"pages":13,"version":"4.10.38","refs":32,"shown":0,"jump":0} errors []
 Silence/article/view/314 swap 2518 53068
-Silence/article/view/314 ReferenceError: Cannot access 'mk' before initialization errors []
+Silence/article/view/314 {"pages":12,"version":"4.10.38","refs":37,"shown":15,"jump":2} errors []
+   p1 #16 "16" => Gillespie, T. (2010). The politics of platforms. New Media & Society, 12(3), 347–364. https://doi.org/10.1177/1461444809342738
+   p1 #27 "27" => Nieborg, D. B., & Poell, T. (2018). The platformization of cultural production: Theorizing the contingent cultural commodity. New Media & Society, 20(11), 4275–4292. http
+   p1 #34 "34" => van Dijck, J., & Poell, T. (2013). Understanding social media logic. Media and Communication, 1(1), 2–14. https://doi.org/10.17645/mac.v1i1.70
+   p2 #17 "17" => Gillespie, T. (2014). The relevance of algorithms. In T. Gillespie, P. J. Boczkowski, & K. A. Foot (Eds.), Media technologies: Essays on communication, materiality, and s
+   p2 #20 "20" => Helmond, A. (2015). The platformization of the web: Making web data platform ready. Social Media + Society, 1(2), 1–11. https://doi.org/10.1177/2056305115603080
+   p2 #15 "15" => Floridi, L., & Chiriatti, M. (2020). GPT-3: Its nature, scope, limits, and consequences. Minds and Machines, 30(4), 681–694. https://doi.org/10.1007/s11023-020-09548-1
+   p3 #18 "18" => Gorwa, R. (2019). What is platform governance? Information, Communication & Society, 22(6), 854–871. https://doi.org/10.1080/1369118X.2019.1573914
+   p3 #12 "12" => Cotter, K. (2019). Playing the visibility game: How digital influencers and algorithms negotiate influence on Instagram. New Media & Society, 21(4), 895–913. https://doi.
+   p3 #7 "7" => Braun, V., & Clarke, V. (2006). Using thematic analysis in psychology. Qualitative Research in Psychology, 3(2), 77–101. https://doi.org/10.1191/1478088706qp063oa
+   p4 jump to page 5 "1"
+   p6 #10 "10" => Bucher, T. (2017). The algorithmic imaginary: Exploring the ordinary affects of Facebook algorithms. Information, Communication & Society, 20(1), 30–44. https://doi.org/1
+   p6 #12 "12" => Cotter, K. (2019). Playing the visibility game: How digital influencers and algorithms negotiate influence on Instagram. New Media & Society, 21(4), 895–913. https://doi.
+   p7 jump to page 7 "2"
+   p7 #19 "19" => Gorwa, R., Binns, R., & Katzenbach, C. (2020). Algorithmic content moderation: Technical and political challenges in the automation of platform governance. Big Data & Soc
+   p8 #21 "21" => Johnson, C., Dowd, T. J., & Ridgeway, C. L. (2006). Legitimacy as a social process. Annual Review of Sociology, 32, 53–78. https://doi.org/10.1146/annurev.soc.32.061604.1
+   p8 #23 "23" => Lamont, M. (2012). Toward a comparative sociology of valuation and evaluation. Annual Review of Sociology, 38, 201–221. https://doi.org/10.1146/annurev-soc-070308-120022
+   p8 #32 "32" => Suchman, M. C. (1995). Managing legitimacy: Strategic and institutional approaches. Academy of Management Review, 20(3), 571–610. https://doi.org/10.5465/amr.1995.9508080
 healthnexus/article/view/267 swap 2411 52957
-healthnexus/article/view/267 ReferenceError: Cannot access 'mk' before initialization errors []
+healthnexus/article/view/267 {"pages":15,"version":"4.10.38","refs":91,"shown":13,"jump":4} errors []
+   p2 #1 "1" => LI J G, WANG L Q, YANG X Y, et al. Chinese herbal medicine Dengzhan Xixin injection for acute ischemic stroke: A systematic review and meta-analysis of randomised control
+   p2 #9 "9" => ZHONG L L D, KUN W, SHI N, et al. Evidence-based Chinese Medicine Clinical Practice Guideline for Stroke in Hong Kong [J]. Chin Med, 2020, 15(1): 116.
+   p2 #17 "17" => ZHU T, WANG L, FENG Y, et al. Classical Active Ingredients and Extracts of Chinese Herbal Medicines: Pharmacokinetics, Pharmacodynamics, and Molecular Mechanisms for Isch
+   p3 #21 "21" => CHEN C. Searching for intellectual turning points: progressive knowledge domain visualization [J]. Proc Natl Acad Sci U S A, 2004, 101 Suppl 1(Suppl 1): 5303-10.
+   p3 jump to page 9 "2"
+   p3 jump to page 10 "4"
+   p4 jump to page 14 "4"
+   p4 jump to page 12 "8"
+   p4 #31 "31" => TUO Q Z, ZHANG S T, LEI P. Mechanisms of neuronal cell death in ischemic stroke and their therapeutic implications [J]. Med Res Rev, 2022, 42(1): 259-305.
+   p5 #33 "33" => SONG C, FANG X, FANG N, et al. Buyang Huanwu Decoction suppresses ischemic stroke by suppressing glycolysis and cell apoptosis in rat brain microvascular endothelial cell
+   p5 #44 "44" => CHANG C C, CHANG Y C, HU W L, et al. Oxidative Stress and Salvia miltiorrhiza in Aging-Associated Cardiovascular Diseases [J]. Oxid Med Cell Longev, 2016, 2016: 4797102.
+   p5 #18 "18" => LI X H, YIN F T, ZHOU X H, et al. The Signaling Pathways and Targets of Natural Compounds from Traditional Chinese Medicine in Treating Ischemic Stroke [J]. Molecules, 20
+   p6 #88 "88" => XU M, WU R X, LI X L, et al. Traditional medicine in China for ischemic stroke: bioactive components, pharmacology, and mechanisms [J]. J Integr Neurosci, 2022, 21(1): 26
+   p6 #90 "90" => HOWELL J A, BIDWELL G L, 3RD. Targeting the NF-κB pathway for therapy of ischemic stroke [J]. Ther Deliv, 2020, 11(2): 113-23.
+   p14 #30 "30," => WU J, LI M, LI A, et al. Mechanism of Salvia miltiorrhiza Bge. for the Treatment of Ischemic Stroke Based on Bioinformatics and Network Pharmacology [J]. Evid Based Compl
+   p14 #54 "54" => WU L, SONG H, ZHANG C, et al. Efficacy and Safety of Panax notoginseng Saponins in the Treatment of Adults With Ischemic Stroke in China: A Randomized Clinical Trial [J].
+   p14 #60 "60" => WANG P, CAO Y, YU J, et al. Baicalin alleviates ischemia-induced memory impairment by inhibiting the phosphorylation of CaMKII in hippocampus [J]. Brain Res, 2016, 1642: 
 afs/article/view/324 swap 2255 52809
-afs/article/view/324 ReferenceError: Cannot access 'mk' before initialization errors []
+afs/article/view/324 {"pages":24,"version":"4.10.38","refs":53,"shown":0,"jump":1} errors []
+   p1 jump to page 24 "42"

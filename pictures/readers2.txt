@@ -1,8 +1,45 @@
 healthnexus/article/view/348 swap 2439 52985
-healthnexus/article/view/348 ReferenceError: Cannot access 'mk' before initialization errors []
+healthnexus/article/view/348 {"pages":8,"version":"4.10.38","refs":7,"shown":4,"jump":6} errors []
+   p1 #1 "1" => Ning E, Chen K, Ouyang XH. Nursing care of a case of pulmonary fat embolism after total hip arthroplasty in an elderly patient. Chinese Journal of Clinical and Basic Orth
+   p1 #3 "3" => Ou DY, Huang CR, Chen YM, Ou GJ. Periprosthetic fracture after hemiarthroplasty in an elderly patient: A case report. Journal of Clinical Orthopedics. 2021;24(2):187.
+   p1 #4 "4" => Riley DS, Barber MS, Kienle GS, et al. CARE guidelines for case reports: explanation and elaboration document. J Clin Epidemiol. 2017;89:218-235.
+   p2 jump to page 6 "1"
+   p2 jump to page 6 "2"
+   p2 jump to page 7 "6"
+   p3 jump to page 7 "5"
+   p3 jump to page 5 "2"
+   p3 #5 "5" => National Institute for Health and Care Excellence. Hip fracture: management. London: NICE; 2023.
+   p8 jump to page 8 "7"
 jscc/article/view/291 swap 2032 52597
-jscc/article/view/291 ReferenceError: Cannot access 'mk' before initialization errors []
+jscc/article/view/291 {"pages":10,"version":"4.10.38","refs":52,"shown":5,"jump":10} errors []
+   p2 #16 "Glikson & Woolley" => Glikson, E., & Woolley, A. W. (2020). Human trust in artificial intelligence: Review of empirical research. Academy of Management Annals, 14(2), 627-660. https://doi.org/
+   p2 jump to page 9 "2004"
+   p2 #38 "Reeves" => Reeves, B., & Nass, C. (1996). The media equation: How people treat computers, television, and new media like real people and places. CSLI Publications.
+   p3 jump to page 9 "1995"
+   p3 jump to page 9 "2007"
+   p3 jump to page 9 "2009"
+   p4 #41 "Sundar" => Sundar, S. S. (2020). Rise of machine agency: A framework for studying the psychology of human-AI interaction (HAII). Journal of Computer-Mediated Communication, 25(1), 7
+   p4 jump to page 10 "2020"
+   p4 jump to page 7 "Figure 1"
+   p5 #24 "Kay et al." => Kay, A. C., Gaucher, D., Napier, J. L., Callan, M. J., & Laurin, K. (2008). God and the government: Testing a compensatory control mechanism for the support of external s
+   p5 jump to page 9 "2007"
+   p5 jump to page 9 "2024"
+   p6 jump to page 7 "Table 1"
+   p6 #13 "Epley et al." => Epley, N., Waytz, A., & Cacioppo, J. T. (2007). On seeing human: A three-factor theory of anthropomorphism. Psychological Review, 114(4), 864-886. https://doi.org/10.1037
+   p6 jump to page 10 "Moon"
 Silence/article/view/227 swap 2368 52918
-Silence/article/view/227 ReferenceError: Cannot access 'mk' before initialization errors []
+Silence/article/view/227 {"pages":10,"version":"4.10.38","refs":33,"shown":12,"jump":0} errors []
+   p1 #1 "1" => “Don’t take things out of context: Attention intervention for enhancing chain-of-thought reasoning in large language models,” arXiv preprint arXiv:2503.11154, 2025. [Onli
+   p1 #11 "11" => “Entailment as few-shot learner,” arXiv preprint arXiv:2104.14690, 2021. [Online]. Available: https://doi.org/10.48550/arxiv.2104.14690
+   p1 #9 "14" => “Taan: Task-aware attention network for few-shot classification,” in International Conference on Pattern Recognition (ICPR), 2021. [Online]. Available: https://doi.org/10
+   p2 #16 "16" => “Improved prototypical networks for few-shot learning,” Pattern Recognition Letters, vol. 136, pp. 313–320, 2020. [Online]. Available: https://doi.org/10.1016/j.patrec.20
+   p2 #6 "6" => “Self-attention attribution: Interpreting information interactions inside transformer,” in Proceedings of the AAAI Conference on Artificial Intelligence, 2021. [Online]. 
+   p2 #1 "1" => “Don’t take things out of context: Attention intervention for enhancing chain-of-thought reasoning in large language models,” arXiv preprint arXiv:2503.11154, 2025. [Onli
+   p3 #23 "23" => “Leveraging task variability in meta-learning,” Journal of Machine Learning Research, 2023. [Online]. Available: https://doi.org/10.1007/s42979-023-01951-6
+   p3 #16 "26" => “Improved prototypical networks for few-shot learning,” Pattern Recognition Letters, vol. 136, pp. 313–320, 2020. [Online]. Available: https://doi.org/10.1016/j.patrec.20
+   p3 #18 "29" => “Multi-scale self-attention for text classification,” in Proceedings of the AAAI Conference on Artificial Intelligence, vol. 34, no. 05, 2020, pp. 8816–8823. [Online]. Av
+   p4 #31 "31" => “An analysis of attention mechanisms and its variance in transformer,” Journal of Computational Science, 2024. [Online]. Available: https://doi.org/10.54254/2755-2721/47/
+   p6 #32 "32" => “Modified prototypical networks for few-shot text classification based on class-covariance metric and attention,” in 2021 IEEE International Conference on Artificial Inte
+   p6 #1 "33" => “Don’t take things out of context: Attention intervention for enhancing chain-of-thought reasoning in large language models,” arXiv preprint arXiv:2503.11154, 2025. [Onli
 Silence/article/view/251 swap 2478 53028
 Silence/article/view/251 {"pages":6,"version":"4.10.38","refs":26,"shown":0,"jump":0} errors []
