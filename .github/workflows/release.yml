@@ -25,6 +25,12 @@ jobs:
         run: |
           php .github/check.php "$RUNNER_TEMP/scripts"
           find "$RUNNER_TEMP/scripts" -type f -print0 | xargs -0 -n1 node --check
+      - name: Look for names that do not exist
+        run: |
+          cp .github/eslint.config.mjs "$RUNNER_TEMP/scripts/"
+          cd "$RUNNER_TEMP/scripts"
+          npm install --no-save --no-audit --no-fund eslint@9.39.1 globals@16.5.0
+          npx eslint .
 
   release:
     needs: check
