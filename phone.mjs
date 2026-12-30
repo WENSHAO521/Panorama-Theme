@@ -15,7 +15,7 @@ for(const [a,width,height,name] of [['csgs/article/view/274',390,800,'phone'],['
  log.push('  box '+JSON.stringify(await p.evaluate(()=>{const c=document.querySelector('.psg-note').getBoundingClientRect();return[c.left,c.top,c.right,c.bottom].map(Math.round).concat(innerWidth,innerHeight)})));
  await p.keyboard.press('Escape');await wait(200);log.push('  Escape closes it '+!(await has()));
  await p.mouse.click(x,y);await wait(500);await p.click('.psg-note-x');await wait(200);log.push('  the cross closes it '+!(await has()));
- await p.mouse.click(x,y);await wait(500);await p.mouse.move(x,y+150);await p.mouse.wheel({deltaY:300});await wait(500);log.push('  scrolling closes it '+!(await has()));
+ await p.mouse.click(x,y);await wait(500);await p.mouse.move(x,y-120);await p.mouse.wheel({deltaY:300});await wait(500);log.push('  scrolling closes it '+!(await has()));
  [x,y]=await spot();await p.mouse.click(x,y);await wait(500);const at=await p.evaluate(()=>document.querySelector('iframe').contentWindow.PDFViewerApplication.page);await p.click('.psg-note-go');await wait(1200);log.push('  Go to reference '+at+' to '+await p.evaluate(()=>document.querySelector('iframe').contentWindow.PDFViewerApplication.page)+', closed '+!(await has()));
  if(name==='desk'){await p.evaluate(()=>{document.body.classList.add('psg-dark');document.querySelector('iframe').contentWindow.PDFViewerApplication.page=2});await wait(1200);[x,y]=await spot();await p.mouse.click(x,y);await wait(500);await p.screenshot({path:'pictures/reader-dark.jpg',type:'jpeg',quality:85});}
  }

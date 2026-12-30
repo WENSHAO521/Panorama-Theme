@@ -12,16 +12,16 @@ jobs:
       pg: {image: 'postgres:16', env: {POSTGRES_PASSWORD: x, POSTGRES_DB: ojs}, ports: ['5432:5432'], options: '--health-cmd=pg_isready --health-interval=3s --health-retries=20'}
     steps:
       - uses: actions/checkout@v5
-      - run: composer require -q --no-interaction illuminate/database:^11 illuminate/events:^11 illuminate/cache:^11 && mkdir -p pictures && (php db.php 2>&1; echo "exit $?") | tee pictures/db.txt
+      - run: composer require -q --no-interaction illuminate/database:^11 illuminate/events:^11 illuminate/cache:^11 && rm -rf pictures && mkdir -p pictures && (php db.php 2>&1; echo "exit $?") | tee pictures/db.txt && php due.php > pictures/due.txt
       - uses: actions/upload-artifact@v4
-        with: {name: db, path: pictures/db.txt}
+        with: {name: db, path: 'pictures/*.txt'}
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     strategy: {fail-fast: false, matrix: {what: [pages, readers, phone], part: [0, 1, 2]}}
     steps:
       - uses: actions/checkout@v5
-      - run: rm -rf pictures && npm install --no-save --no-audit --no-fund puppeteer-core@24 && node ${{ matrix.what }}.mjs ${{ matrix.part }}
+      - run: sudo apt-get install -y -qq fonts-noto-cjk > /dev/null; rm -rf pictures && npm install --no-save --no-audit --no-fund puppeteer-core@24 && node ${{ matrix.what }}.mjs ${{ matrix.part }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: '${{ matrix.what }}-${{ matrix.part }}', path: pictures}

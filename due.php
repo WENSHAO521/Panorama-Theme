@@ -1,0 +1,5 @@
+<?php // The deadline finder on the announcements that are on the site today
+$s=file_get_contents('theme/PanoramaPlugin.php');function cut($s,$n){preg_match('/    private function '.$n.'\(.*?\n    }\n/s',$s,$m);return str_replace('private','public',$m[0]);}
+eval('class T{'.cut($s,'findDeadline').cut($s,'toPlain').'}');$t=new T;
+foreach(['Resonance','afs','grhas','tts','jesa','jlpcs','pemr','healthnexus','Silence','cropt'] as $j){$h=@file_get_contents("https://journals.panorama-sg.com/$j/announcement");preg_match_all('#announcement/view/(\d+)#',(string)$h,$m);
+ foreach(array_slice(array_unique($m[1]),0,8) as $i){$p=(string)@file_get_contents("https://journals.panorama-sg.com/$j/announcement/view/$i");if(!preg_match('#announcement-full.*?<h1[^>]*>(.*?)</h1>(.*?)</article>#s',$p,$x))continue;$d=$t->findDeadline(['title'=>$x[1],'description'=>$x[2]]);$plain=$t->toPlain(str_replace('<',' <',$x[2]));preg_match_all('/.{50}(?:deadline|截稿|截止).{70}/iu',$plain,$w);echo $j,' ',$i,' ',$d?:'-','  ',mb_substr($t->toPlain($x[1]),0,80),$d||!$w[0]?'':'   !! '.implode(' ## ',array_slice($w[0],0,3)),"\n";}}
