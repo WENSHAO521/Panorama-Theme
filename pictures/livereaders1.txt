@@ -1,0 +1,47 @@
+csgs/article/view/274 {"pages":12,"version":"4.10.38","refs":32,"shown":14,"jump":3} errors []
+   p2 #30 "Voogt" => Voogt, J. A., & Oke, T. R. (2003). Thermal remote sensing of urban climates. Remote Sensing of Environment, 86(3), 370–384. https://doi.org/10.1016/S0034-4257(03)00079-8
+   p2 #11 "Hart and Martinez," => Hart, J. K., & Martinez, K. (2006). Environmental sensor networks: A revolution in the earth system science? Earth-Science Reviews, 78(3-4), 177–191. https://doi.org/10.1
+   p2 #15 "2019" => Karagulian, F., Barbiere, M., Kotsev, A., Spinelle, L., Gerboles, M., Lagler, F., Redon, N., Crunaire, S., & Borowiak, A. (2019). Review of the performance of low-cost se
+   p3 #1 "Arnﬁeld" => Arnfield, A. J. (2003). Two decades of urban climate research: A review of turbulence, exchanges of energy and water, and the urban heat island. International Journal of 
+   p3 #24 "2017" => Oke, T. R., Mills, G., Christen, A., & Voogt, J. A. (2017). Urban climates. Cambridge University Press. https://doi.org/10.1017/9781139016476
+   p3 #28 "Stewart and Oke," => Stewart, I. D., & Oke, T. R. (2012). Local climate zones for urban temperature studies. Bulletin of the American Meteorological Society, 93(12), 1879–1900. https://doi.or
+   p4 #30 "Voogt and Oke" => Voogt, J. A., & Oke, T. R. (2003). Thermal remote sensing of urban climates. Remote Sensing of Environment, 86(3), 370–384. https://doi.org/10.1016/S0034-4257(03)00079-8
+   p4 #10 "Folke et al.," => Folke, C., Hahn, T., Olsson, P., & Norberg, J. (2005). Adaptive governance of social-ecological systems. Annual Review of Environment and Resources, 30, 441–473. https://
+   p4 #25 "2009" => Ostrom, E. (2009). A polycentric approach for coping with climate change (Policy Research Working Paper 5095). World Bank. https://doi.org/10.1596/1813-9450-5095
+   p6 #20 "Manfreda et al." => Manfreda, S., McCabe, M. F., Miller, P. E., Lucas, R., Pajuelo Madrigal, V., Mallinis, G., Ben Dor, E., Helman, D., Estes, L., Ciraolo, G., Mullerova, J., Tauro, F., De L
+   p6 #2 "2018" => Batty, M. (2018). Digital twins. Environment and Planning B: Urban Analytics and City Science, 45(5), 817–820. https://doi.org/10.1177/2399808318796416
+   p6 #5 "Bettencourt," => Bettencourt, L. M. A. (2024). Recent achievements and conceptual challenges for urban digital twins. Nature Computational Science, 4(3), 150–153. https://doi.org/10.1038/
+   p8 jump to page 8 "4"
+   p8 jump to page 8 "1"
+   p9 jump to page 9 "5"
+   p9 #3 "2021a" => Bauer, P., Dueben, P. D., Hoefler, T., Quintino, T., Schulthess, T. C., & Wedi, N. P. (2021a). The digital revolution of earth-system science. Nature Computational Scienc
+   p9 #19 "2023" => Li, X., Feng, M., Ran, Y., Su, Y., Liu, F., Huang, C., Shen, H., Xiao, Q., Su, J., Yuan, S., & Guo, H. (2023). Big data in earth system science and progress towards a dig
+csgs/article/view/259 {"pages":16,"version":"4.10.38","refs":25,"shown":18,"jump":0} errors []
+   p1 #21 "Xu et al." => Xu, K., Mittal, K., & Basu, N. (2025b). Transcriptomic points of departure for 6PPD-Quinone derived from human Caco-2 and HepG2 cells. Toxicology in Vitro, 109, 106129. d
+   p1 #22 "Zhang et al." => Zhang, S., Tang, J., Qiu, Z., Huo, X., Liu, D., & Zeng, X. (2025). Environmental and human health risks of 6PPD and 6PPDQ: Assessment and implications. Toxics, 13, 873. d
+   p1 #16 "Tian et al." => Tian, Z., Zhao, H., Peter, K. T., Gonzalez, M., Wetzel, J., Wu, C., Hu, X., Prat, J., Mudrock, E., & Kolodziej, E. P. (2020). A ubiquitous tire rubber-derived chemical in
+   p2 #7 "Liang et al." => Liang, Y., Zhu, F., Li, J., Wan, X., Ge, Y., Liang, G., & Zhou, Y. (2024). P-phenylenediamine antioxidants and their quinone derivatives: A review of their environmental 
+   p2 #16 "2020" => Tian, Z., Zhao, H., Peter, K. T., Gonzalez, M., Wetzel, J., Wu, C., Hu, X., Prat, J., Mudrock, E., & Kolodziej, E. P. (2020). A ubiquitous tire rubber-derived chemical in
+   p2 #21 "2025b" => Xu, K., Mittal, K., & Basu, N. (2025b). Transcriptomic points of departure for 6PPD-Quinone derived from human Caco-2 and HepG2 cells. Toxicology in Vitro, 109, 106129. d
+   p3 #13 "Ramezany et al." => Ramezany, S., Martinez, G., Mugnai, A., Houle, D., & Bellenger, J. P. (2025). Feasibility of using Pleurozium schreberi as a biomonitor to study antiozonant dispersion: A
+   p3 #21 "Xu et al." => Xu, K., Mittal, K., & Basu, N. (2025b). Transcriptomic points of departure for 6PPD-Quinone derived from human Caco-2 and HepG2 cells. Toxicology in Vitro, 109, 106129. d
+   p3 #22 "Zhang et al." => Zhang, S., Tang, J., Qiu, Z., Huo, X., Liu, D., & Zeng, X. (2025). Environmental and human health risks of 6PPD and 6PPDQ: Assessment and implications. Toxics, 13, 873. d
+   p4 #8 "Lillicrap et al." => Lillicrap, T., et al. (2015). Continuous control with deep reinforcement learning. Proc. Int. Conf. Mach. Learn., 1871–1880.
+   p4 #2 "Fedus et al." => Fedus, W., et al. (2021). Switch transformers: Scaling to trillion parameter models with simple and efficient sparsity. Adv. Neural Inf. Process. Syst., 34, 1037–1051.
+   p4 #6 "Li et al." => Li, Y., et al. (2021). Dyhead: Unifying object detection heads with attentions. Adv. Neural Inf. Process. Syst., 34, 22661–22672.
+   p7 #21 "Xu et al." => Xu, K., Mittal, K., & Basu, N. (2025b). Transcriptomic points of departure for 6PPD-Quinone derived from human Caco-2 and HepG2 cells. Toxicology in Vitro, 109, 106129. d
+   p7 #21 "2025b" => Xu, K., Mittal, K., & Basu, N. (2025b). Transcriptomic points of departure for 6PPD-Quinone derived from human Caco-2 and HepG2 cells. Toxicology in Vitro, 109, 106129. d
+   p7 #18 "2025a" => Wang, B., Sun, W., Ye, X., Liu, Z., & Zhang, H. (2025a). Occurrence, analytical methods, and ecotoxicological effects of 6PPD-Quinone in aquatic environments: A review. T
+   p9 #13 "Ramezany et al." => Ramezany, S., Martinez, G., Mugnai, A., Houle, D., & Bellenger, J. P. (2025). Feasibility of using Pleurozium schreberi as a biomonitor to study antiozonant dispersion: A
+   p9 #18 "Wang et al." => Wang, B., Sun, W., Ye, X., Liu, Z., & Zhang, H. (2025a). Occurrence, analytical methods, and ecotoxicological effects of 6PPD-Quinone in aquatic environments: A review. T
+   p9 #18 "2025a" => Wang, B., Sun, W., Ye, X., Liu, Z., & Zhang, H. (2025a). Occurrence, analytical methods, and ecotoxicological effects of 6PPD-Quinone in aquatic environments: A review. T
+tts/article/view/298 {"pages":5,"version":"2.4.154","refs":17,"shown":0,"jump":7} errors []
+   p2 jump to page 2 "1"
+   p2 jump to page 2 "3"
+   p2 jump to page 2 "5"
+   p3 jump to page 3 "7"
+   p3 jump to page 3 "9"
+   p3 jump to page 3 "11"
+   p4 jump to page 4 "12"
+afs/article/view/366 {"pages":25,"version":"4.10.38","refs":21,"shown":0,"jump":1} errors []
+   p1 jump to page 25 "67"

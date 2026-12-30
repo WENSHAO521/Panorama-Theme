@@ -1,0 +1,71 @@
+scripts corrected 0
+page csgs/issue/archive 200 
+page csgs/issue/current 200 
+page csgs 200 
+page csgs/about 404 
+page csgs/announcement 200 
+page cropt 200 
+page cropt/issue/archive 200 
+page cropt/about 404 
+page cropt/issue/current 200 
+page cropt/announcement 200 
+page jesa/issue/archive 200 
+page jesa 200  POPULAR 5 DUE ["Closed 15 December 2025"]
+page jesa/issue/current 200 
+page jesa/about 404 
+page jesa/announcement 200  DUE ["Closed 15 December 2025"]
+page rggd 200  POPULAR 6
+page rggd/issue/archive 200 
+page rggd/issue/current 200 
+page rggd/announcement 200 
+page rggd/about 404 
+page afs 200  POPULAR 6 DUE ["Closes 31 March 2027"]
+page afs/issue/archive 200 
+page afs/issue/current 200 
+page afs/about 404 
+page afs/announcement 200  DUE ["Closes 31 March 2027","Closes 20 November 2027","Closed 15 April 2026","Closed 5 October 2025"]
+page jscc 200 
+page jscc/issue/archive 200 
+page jscc/announcement 200 
+page jscc/issue/current 200 
+page jscc/about 404 
+page jlpcs 200  POPULAR 6 DUE ["Closed 15 April 2026","Closed 25 December 2025"]
+page jlpcs/issue/archive 200 
+page jlpcs/issue/current 200 
+page jlpcs/about 404 
+page jlpcs/announcement 200  DUE ["Closed 15 April 2026","Closed 25 December 2025","Closed 30 June 2025"]
+page pemr 200  POPULAR 6 DUE ["Closed 15 January 2026"]
+page pemr/issue/archive 200 
+page pemr/issue/current 200 
+page pemr/about 404 
+page pemr/announcement 200  DUE ["Closed 15 January 2026","Closed 30 August 2025"]
+page Silence 200  POPULAR 6
+page Silence/issue/archive 200 
+page Silence/announcement 200 
+page Silence/issue/current 200 
+page Silence/about 404 
+page grhas/issue/archive 200 
+page grhas 200  POPULAR 6 DUE ["Closed 25 September 2026"]
+page grhas/issue/current 200 
+page grhas/announcement 200  DUE ["Closed 25 September 2026","Closed 30 April 2026","Closed 15 March 2026","Closed 10 January 2026","Closed 20 November 2025","Closed 20 July 2025","Closed 30 May 2025"]
+page grhas/about 404 
+page Resonance 200  POPULAR 6
+page Resonance/issue/archive 200 
+page Resonance/issue/current 200 
+page Resonance/announcement 200  DUE ["Closed 15 February 2026","Closed 30 November 2025"]
+page Resonance/about 404 
+page hndh/issue/archive 200 
+page hndh 200 
+page hndh/issue/current 200 
+page hndh/about 404 
+page hndh/announcement 200 
+page healthnexus 200  POPULAR 6
+page healthnexus/issue/archive 200 
+page healthnexus/issue/current 200 
+page healthnexus/announcement 200  DUE ["Closed 20 November 2026","Closed 20 November 2025"]
+page healthnexus/about 404 
+page tts 200  POPULAR 6
+page tts/issue/archive 200 
+page tts/issue/current 200 
+page tts/announcement 200  DUE ["Closed 1 December 2026"]
+page tts/about 404 

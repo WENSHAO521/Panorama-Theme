@@ -1,0 +1,30 @@
+scripts corrected 0
+new jesa/article/view/77 200 panel
+new csgs/article/view/274 200 no bio
+new jesa/article/view/78 200 panel
+new jlpcs/article/view/196 200 no bio
+new jscc/article/view/287 200 panel
+new pemr/article/view/266 200 panel
+new afs/article/view/215 200 no bio
+new pemr/article/view/90 200 no bio
+new afs/article/view/93 200 panel
+new Silence/article/view/299 200 no bio
+new Silence/article/view/232 200 panel
+new Silence/article/view/227 200 panel
+new jlpcs/article/view/30 200 panel ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new hndh/article/view/356 200 panel ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new grhas/article/view/345 200 panel ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new Resonance/article/view/254 200 panel ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new Resonance/article/view/322 200 panel ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new Resonance/article/view/310 200 panel ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new grhas/article/view/168 200 no bio
+new Resonance/article/view/200 200 panel ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new Resonance/article/view/171 200 no bio
+new grhas/article/view/139 200 no bio
+new tts/article/view/136 200 no bio
+new healthnexus/article/view/150 200 no bio
+new Resonance/article/view/116 200 no bio
+new grhas/article/view/74 200 panel ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new grhas/article/view/44 200 no bio
+new grhas/article/view/26 200 panel ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
+new grhas/article/view/16 200 panel ERR ["console [contrimetric_loader] Error: empty coreJsUrl\n    at https://static.contrimetric.com/widget_online/1935235321614594224/1666/contrimetric_widget.min.js:1:13596\n    at https://static.contrimetric.com/wid"]
