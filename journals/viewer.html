@@ -398,8 +398,8 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
       function jumpTo(dest){var L=A.pdfLinkService;return (L.goToDestination||L.navigateTo).call(L,dest);}/* older readers have the second name */
       var heldAt=0;
       function jumpToStop(s,dest){
-        var L=A.pdfLinkService,mine=++moves;held=0;function hold(){if(!s.page||mine!==moves)return;held=s.page;heldAt=box.scrollTop;place();}
-        if(L.goToDestination)Promise.resolve(jumpTo(dest)).then(hold);else{jumpTo(dest);setTimeout(hold,250);}
+        var mine=++moves;held=0;
+        Promise.resolve(jumpTo(dest)).then(function(){if(s.page&&mine===moves&&A.pdfLinkService.goToDestination){held=s.page;heldAt=box.scrollTop;}place();});
       }
 
       /* contents: the section being read is marked */
