@@ -1,9 +1,1 @@
-ok afs/article/view/80 first 3 pages 3 contents 18 moved 0 
-ok csgs/article/view/258 first 17 pages 8 contents 23 moved 1 
-ok healthnexus/article/view/155 first 1 pages 7 contents 14 moved 0 
-ok Silence/article/view/299 first 72 pages 6 contents 7 moved 1 
-ok jlpcs/article/view/329 first 1 pages 8 contents 15 moved 0 
-ok cropt/article/view/335 first 17 pages 10 contents 23 moved 0 
-ok grhas/article/view/252 first 1 pages 7 contents 18 moved 0 
-ok tts/article/view/122 first 5 pages 6 contents 0 moved 0 
-ok afs/article/view/96 first 17 pages 9 contents 77 moved 0 
+ok Resonance/article/view/88 first 1 pages 6 contents 0 moved 0 

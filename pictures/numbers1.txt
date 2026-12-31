@@ -1,9 +1,2 @@
-ok Silence/article/view/279 first 69 pages 3 contents 4 moved 0 
-ok csgs/article/view/259 first 1 pages 16 contents 17 moved 1 
-ok afs/article/view/242 first 26 pages 9 contents 21 moved 0 
-ok jscc/article/view/287 first 1 pages 9 contents 22 moved 0 
-ok Resonance/article/view/322 first 35 pages 5 contents 6 moved 0 
-ok Resonance/article/view/360 first 31 pages 13 contents 25 moved 0 
-ok afs/article/view/79 first 1 pages 2 contents 5 moved 0 
-ok Resonance/article/view/200 first 1 pages 17 contents 0 moved 0 
-ok healthnexus/article/view/267 first 9 pages 15 contents 19 moved 0 
+DEBUG [[0,2,"2",1490,6828,842],[1,2,"2",1522,6828,842],[2,3,"3",2408,6828,842],[3,3,"3",3591,6828,842],[4,3,"3",3272,6828,842],[5,4,"4",4566,6828,842],[6,4,"4",4695,6828,842]]
+ok tts/article/view/298 first 1 pages 5 contents 7 moved 0 
