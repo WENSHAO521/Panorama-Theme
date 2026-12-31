@@ -243,7 +243,7 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
     var by=el('span','psg-by'),left=el('div','psg-bar'),mid=el('div','psg-bar psg-mid'),end=el('div','psg-bar is-end');by.textContent=known.authors||JOURNAL;
     var input=el('input'),total=el('span'),page=el('label','psg-page');input.type='text';input.inputMode='numeric';input.autocomplete='off';input.value='1';add(page,el('span','psg-sr',T('Page')),input,total);
     /* An article keeps the page numbers of its issue: the ones printed on it, which the file or OJS knows. Without them the pages are counted. */
-    var names=null;
+    var names=null,at=function(){return app.page;};
     function nameOf(n){return names&&names[n-1]||String(n);}
     function numbered(all,own){
       var r=/^\s*(\d+)\s*[-\u2010-\u2015]\s*(\d+)\s*$/.exec(isIssue?'':known.pages||''),first=r&&r[2]-r[1]+1===all?+r[1]:0;
@@ -252,9 +252,9 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
     }
     /* a number that is not in this article counts from its first page */
     function pageOf(x){x=x.trim().toLowerCase();var i=names?names.findIndex(function(n){return n&&n.toLowerCase()===x;}):-1,n=i<0?parseInt(x,10):i+1;return n>=1&&n<=app.pagesCount?n:0;}
-    var prev=tool('prev','Previous page',function(){app.page--;}),next=tool('next','Next page',function(){app.page++;});
+    var prev=tool('prev','Previous page',function(){app.page=at()-1;}),next=tool('next','Next page',function(){app.page=at()+1;});
     input.addEventListener('focus',function(){input.select();});
-    input.addEventListener('change',function(){var n=app&&pageOf(input.value);if(n)app.page=n;input.value=app?nameOf(app.page):1;});
+    input.addEventListener('change',function(){var n=app&&pageOf(input.value);if(n)app.page=n;input.value=app?nameOf(at()):1;});
     var scale=el('button','psg-tool psg-scale'),fits=true;scale.type='button';scale.title=T('Fit width');scale.addEventListener('click',function(){size(fits?'page-actual':'page-width');});
     function size(v){app.pdfViewer.currentScaleValue=v;fits=v==='page-width';scale.title=T(fits?'Actual size':'Fit width');}
     add(left,back,add(el('div','psg-names'),title,by));
@@ -381,7 +381,7 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
       sheet=function(on){S.replaceSync(css(on));};
       w.document.addEventListener('keydown',keys,true);w.document.addEventListener('pointerdown',function(){options(false);if(narrow.matches&&current)open(null);});
       app=A;var bus=A.eventBus,box=A.pdfViewer.container;
-      function place(){var n=A.page,all=A.pagesCount;if(!all)return;if(d.activeElement!==input)input.value=nameOf(n);total.textContent='/ '+nameOf(all);page.title=T('Page # of #',n,all);prev.disabled=n<=1;next.disabled=n>=all;
+      function place(){var n=at(),all=A.pagesCount;if(!all)return;if(d.activeElement!==input)input.value=nameOf(n);total.textContent='/ '+nameOf(all);page.title=T('Page # of #',n,all);prev.disabled=n<=1;next.disabled=n>=all;
         if(narrow.matches){P.pages.word.textContent=nameOf(n)+' / '+nameOf(all);P.pages.b.setAttribute('aria-label',T('Pages')+', '+T('Page # of #',n,all));}else{P.pages.word.textContent=T('Pages');P.pages.b.removeAttribute('aria-label');}mark();}
       function zoomed(){var s=A.pdfViewer.currentScale;if(s)scale.textContent=Math.round(s*100)+'%';}
       function read(){var far=box.scrollHeight-box.clientHeight;fill.style.transform='scaleX('+(far>0?Math.min(1,box.scrollTop/far):1)+')';}
@@ -392,22 +392,25 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
       bus.on('spreadmodechanged',function(){setTimeout(spread);});
       bus.on('pagerendered',function(){if(view.classList.contains('is-waiting'))reveal();read();});bus.on('documenterror',broken);
 
-      function jumpTo(dest){var L=A.pdfLinkService;(L.goToDestination||L.navigateTo).call(L,dest);}/* older readers have the second name */
+      function jumpTo(dest){var L=A.pdfLinkService;return (L.goToDestination||L.navigateTo).call(L,dest);}/* older readers have the second name */
+      /* A heading at the foot of its page brings mostly the next page into view. Until the reader scrolls on, the bar names the page of the heading. */
+      var held=0,heldAt=0;at=function(){return held||A.page;};
+      function jumpToStop(s,dest){held=0;Promise.resolve(jumpTo(dest)).then(function(){setTimeout(function(){if(s.page&&A.page===s.page+1){held=s.page;heldAt=box.scrollTop;place();}},60);});}
 
       /* contents: the section being read is marked */
       var stops=[],here={page:1,top:null};
-      bus.on('updateviewarea',function(e){var l=e.location;if(l){here={page:l.pageNumber,top:l.top};mark();}});
+      bus.on('updateviewarea',function(e){var l=e.location;if(held&&Math.abs(box.scrollTop-heldAt)>4){held=0;place();}if(l){here={page:l.pageNumber,top:l.top};mark();}});
       function mark(){
         var now=null;stops.forEach(function(s){if(!s.page)return;if(s.page<here.page||s.page===here.page&&(s.y==null||here.top==null||s.y>=here.top-40))now=s;});
         if(mark.now!==now){if(mark.now)mark.now.b.removeAttribute('aria-current');if(now){now.b.setAttribute('aria-current','true');inView(now.b,P.outline);}mark.now=now;}
-        var n=A.page;if(mark.page!==n&&thumbs.length){if(thumbs[mark.page-1])thumbs[mark.page-1].b.removeAttribute('aria-current');if(thumbs[n-1]){thumbs[n-1].b.setAttribute('aria-current','true');inView(thumbs[n-1].b,P.pages);}mark.page=n;}
+        var n=at();if(mark.page!==n&&thumbs.length){if(thumbs[mark.page-1])thumbs[mark.page-1].b.removeAttribute('aria-current');if(thumbs[n-1]){thumbs[n-1].b.setAttribute('aria-current','true');inView(thumbs[n-1].b,P.pages);}mark.page=n;}
       }
       function inView(b,tab){if(tab!==current||tab.body.contains(d.activeElement))return;var r=b.getBoundingClientRect(),o=tab.body.getBoundingClientRect();if(r.top<o.top||r.bottom>o.bottom)tab.body.scrollTop+=r.top-o.top-o.height/3;}
       function contents(pdf,items){
         function list(xs,depth){var ul=el('ul',depth?'':'psg-outline');xs.forEach(function(x){
           var li=el('li'),b=el('button',''),no=el('i'),s={b:b,page:0,y:null};b.type='button';add(b,el('b','',named(x.title)),no);stops.push(s);
           function shown(){no.textContent=nameOf(s.page);b.setAttribute('aria-label',named(x.title)+', '+T('Page #',nameOf(s.page)));later();}
-          b.addEventListener('click',function(){if(s.dest||x.dest)jumpTo(s.dest||x.dest);else if(/^https?:/.test(x.url||''))window.open(x.url,'_blank','noopener');if(narrow.matches)open(null);});
+          b.addEventListener('click',function(){if(s.dest||x.dest)jumpToStop(s,s.dest||x.dest);else if(/^https?:/.test(x.url||''))window.open(x.url,'_blank','noopener');if(narrow.matches)open(null);});
           if(x.dest)ready.push(Promise.resolve(typeof x.dest==='string'?pdf.getDestination(x.dest):x.dest).then(function(t){
             if(!t)return;var kind=t[1]&&t[1].name;s.y=kind==='XYZ'?t[3]:/^FitB?H$/.test(kind)?t[2]:null;
             return typeof t[0]==='number'?t[0]:pdf.getPageIndex(t[0]);}).then(function(i){if(i!=null){s.page=i+1;shown();return function(){return onNext(s,x.title,shown);};}}).catch(function(){}));
@@ -415,7 +418,8 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
         var ready=[];P.outline.body.appendChild(list(items,0));P.outline.b.hidden=false;
         Promise.all(ready).then(function(checks){checks.reduce(function(line,f){return line.then(f).catch(function(){});},new Promise(function(go){setTimeout(go,900);}));});
       }
-      /* A bookmark can point to the foot of the page before its heading. When the heading is not on that page but on the next, it leads there. */
+      /* A bookmark can point to the page before its heading, below the text there. When the heading is not on that page but on the next, it leads there.
+         One that points to the top of a page is right: its heading may be a picture. */
       function headingIn(ls,title){
         function plain(t){return t.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'').replace(/^[\divxl]+/,'');}
         var key=plain(title);if(key.length<3)return null;
@@ -423,7 +427,7 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
         return null;
       }
       function onNext(s,title,shown){
-        return linesOf(s.page-1).then(function(ls){if(headingIn(ls,title)||s.page>=A.pagesCount)return;
+        return linesOf(s.page-1).then(function(ls){if(!ls.length||s.y==null||s.y>ls.high*.6||s.page>=A.pagesCount||headingIn(ls,title))return;
           return linesOf(s.page).then(function(ls){var l=headingIn(ls,title);if(!l)return;s.page++;s.y=l.y+l.h*1.6;s.dest=[s.page-1,{name:'XYZ'},null,s.y,null];shown();});});
       }
       var due;function later(){clearTimeout(due);due=setTimeout(mark,60);}
@@ -435,7 +439,7 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
         var ul=el('ul','psg-pages'),eye=new IntersectionObserver(function(seen){seen.forEach(function(s){if(s.isIntersecting){eye.unobserve(s.target);var t=thumbs[s.target.dataset.n-1];line2=line2.then(function(){return draw(pdf,t);}).catch(function(){});}});},{root:P.pages.body,rootMargin:'300px'});
         for(var n=1;n<=pdf.numPages;n++){
           var li=el('li'),b=el('button',''),c=el('canvas');b.type='button';b.dataset.n=n;c.width=150;c.height=212;b.setAttribute('aria-label',T('Page #',nameOf(n)));add(b,c,el('span','',nameOf(n)));
-          b.addEventListener('click',function(){A.page=+this.dataset.n;if(narrow.matches)open(null);});thumbs.push({b:b,c:c,n:n});ul.appendChild(add(li,b));eye.observe(b);
+          b.addEventListener('click',function(){held=0;A.page=+this.dataset.n;if(narrow.matches)open(null);});thumbs.push({b:b,c:c,n:n});ul.appendChild(add(li,b));eye.observe(b);
         }
         P.pages.body.appendChild(ul);P.pages.b.hidden=false;
         /* later also the pages that nobody has looked for in the panel */
@@ -490,14 +494,14 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
          Files made with LaTeX have such links; every other link inside the file works as before. */
       var note=null,noteBy=null,lines=[],begins;
       function noteOff(back){if(!note)return;note.remove();note=null;if(back&&noteBy)noteBy.focus({preventScroll:true});noteBy=null;}
-      function linesOf(i){return lines[i]||(lines[i]=A.pdfDocument.getPage(i+1).then(function(p){return p.getTextContent();}).then(function(t){
-        var out=[],l=null;t.items.forEach(function(x){
+      function linesOf(i){return lines[i]||(lines[i]=A.pdfDocument.getPage(i+1).then(function(p){return p.getTextContent().then(function(t){
+        var out=[],l=null;out.high=p.view[3];t.items.forEach(function(x){
           if(!x.str)return;var h=x.height||Math.abs(x.transform[3])||10,a=x.transform[4],y=x.transform[5];
           /* small raised figures belong to their line; a wide gap is the space between two columns */
           if(!l||Math.abs(l.y-y)>h*.6||a<l.x-1||a-l.end>h*2.5){if(!x.str.trim())return;l={x:a,y:y,h:h,end:a,s:''};out.push(l);}
           else if(a-l.end>h*.18&&!/\s$/.test(l.s))l.s+=' ';
           l.s+=x.str;l.end=Math.max(l.end,a+(x.width||0));});
-        return out;}));}
+        return out;});}));}
       /* where the list of references starts: [page, height] */
       function refsBegin(){return begins||(begins=(function back(i){
         if(i<0)return Promise.resolve(null);

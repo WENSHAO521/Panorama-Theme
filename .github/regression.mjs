@@ -95,7 +95,7 @@ for (const [href,known,expected] of [
     assert.equal(requested,expected);
 }
 // The reader shows the page numbers printed on the article, and finds a page by them.
-const numbers = snippet(viewer,'    var names=null;','    var prev=tool(');
+const numbers = snippet(viewer,'    var names=null,','    var prev=tool(');
 for (const [pages,all,own,shown,typed] of [
     ['27-37',11,null,['27','34','37'],[['34',8],['8',8],['40',0]]],
     ['27\u201337',11,null,['27','34','37'],[['27',1]]],
