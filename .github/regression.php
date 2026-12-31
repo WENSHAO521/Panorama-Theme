@@ -88,7 +88,7 @@ namespace {
     same($custom, call('withoutLegacyDesign', $custom . $design, $design), 'remove duplicate exact design');
     $publication = new class {
         function getId() { return 8; }
-        function getData($key) { return []; }
+        function getData($key) { return $key === 'pages' ? '27–37' : []; }
     };
     $article = new class {
         function getBestId() { return 17; }
@@ -103,5 +103,6 @@ namespace {
     call('addViewerData', $template);
     preg_match('#<script[^>]+>(.*)</script>#s', $template->header, $m);
     same('https://journal.example/afs/article/view/17/version/8', json_decode($m[1] ?? '', true)['articleUrl'] ?? null, 'old viewer server path');
+    same('27–37', json_decode($m[1] ?? '', true)['pages'] ?? null, 'viewer page numbers');
     echo "PHP regression checks: {$tests} passed\n";
 }

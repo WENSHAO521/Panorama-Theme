@@ -242,9 +242,19 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
     back.textContent='';back.title=T(isIssue?'Back to issue':'Back to article');back.setAttribute('aria-label',back.title);back.appendChild(icon('back'));title.title=name;
     var by=el('span','psg-by'),left=el('div','psg-bar'),mid=el('div','psg-bar psg-mid'),end=el('div','psg-bar is-end');by.textContent=known.authors||JOURNAL;
     var input=el('input'),total=el('span'),page=el('label','psg-page');input.type='text';input.inputMode='numeric';input.autocomplete='off';input.value='1';add(page,el('span','psg-sr',T('Page')),input,total);
+    /* An article keeps the page numbers of its issue: the ones printed on it, which the file or OJS knows. Without them the pages are counted. */
+    var names=null;
+    function nameOf(n){return names&&names[n-1]||String(n);}
+    function numbered(all,own){
+      var r=/^\s*(\d+)\s*[-\u2010-\u2015]\s*(\d+)\s*$/.exec(isIssue?'':known.pages||''),first=r&&r[2]-r[1]+1===all?+r[1]:0;
+      if(!(own&&own.length===all&&own.some(function(x,i){return x&&x!==String(i+1);})))own=first>1?Array.from({length:all},function(x,i){return String(first+i);}):null;
+      names=own;
+    }
+    /* a number that is not in this article counts from its first page */
+    function pageOf(x){x=x.trim().toLowerCase();var i=names?names.findIndex(function(n){return n&&n.toLowerCase()===x;}):-1,n=i<0?parseInt(x,10):i+1;return n>=1&&n<=app.pagesCount?n:0;}
     var prev=tool('prev','Previous page',function(){app.page--;}),next=tool('next','Next page',function(){app.page++;});
     input.addEventListener('focus',function(){input.select();});
-    input.addEventListener('change',function(){var n=parseInt(input.value,10);if(app&&n>=1&&n<=app.pagesCount)app.page=n;input.value=app?app.page:1;});
+    input.addEventListener('change',function(){var n=app&&pageOf(input.value);if(n)app.page=n;input.value=app?nameOf(app.page):1;});
     var scale=el('button','psg-tool psg-scale'),fits=true;scale.type='button';scale.title=T('Fit width');scale.addEventListener('click',function(){size(fits?'page-actual':'page-width');});
     function size(v){app.pdfViewer.currentScaleValue=v;fits=v==='page-width';scale.title=T(fits?'Actual size':'Fit width');}
     add(left,back,add(el('div','psg-names'),title,by));
@@ -371,8 +381,8 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
       sheet=function(on){S.replaceSync(css(on));};
       w.document.addEventListener('keydown',keys,true);w.document.addEventListener('pointerdown',function(){options(false);if(narrow.matches&&current)open(null);});
       app=A;var bus=A.eventBus,box=A.pdfViewer.container;
-      function place(){var n=A.page,all=A.pagesCount;if(!all)return;if(d.activeElement!==input)input.value=n;total.textContent='/ '+all;prev.disabled=n<=1;next.disabled=n>=all;
-        if(narrow.matches){P.pages.word.textContent=n+' / '+all;P.pages.b.setAttribute('aria-label',T('Pages')+', '+T('Page # of #',n,all));}else{P.pages.word.textContent=T('Pages');P.pages.b.removeAttribute('aria-label');}mark();}
+      function place(){var n=A.page,all=A.pagesCount;if(!all)return;if(d.activeElement!==input)input.value=nameOf(n);total.textContent='/ '+nameOf(all);page.title=T('Page # of #',n,all);prev.disabled=n<=1;next.disabled=n>=all;
+        if(narrow.matches){P.pages.word.textContent=nameOf(n)+' / '+nameOf(all);P.pages.b.setAttribute('aria-label',T('Pages')+', '+T('Page # of #',n,all));}else{P.pages.word.textContent=T('Pages');P.pages.b.removeAttribute('aria-label');}mark();}
       function zoomed(){var s=A.pdfViewer.currentScale;if(s)scale.textContent=Math.round(s*100)+'%';}
       function read(){var far=box.scrollHeight-box.clientHeight;fill.style.transform='scaleX('+(far>0?Math.min(1,box.scrollTop/far):1)+')';}
       bus.on('pagechanging',function(){setTimeout(place);});bus.on('scalechanging',function(){setTimeout(zoomed);});bus.on('pagesinit',function(){place();zoomed();});
@@ -396,12 +406,25 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
       function contents(pdf,items){
         function list(xs,depth){var ul=el('ul',depth?'':'psg-outline');xs.forEach(function(x){
           var li=el('li'),b=el('button',''),no=el('i'),s={b:b,page:0,y:null};b.type='button';add(b,el('b','',named(x.title)),no);stops.push(s);
-          b.addEventListener('click',function(){if(x.dest)jumpTo(x.dest);else if(/^https?:/.test(x.url||''))window.open(x.url,'_blank','noopener');if(narrow.matches)open(null);});
-          if(x.dest)Promise.resolve(typeof x.dest==='string'?pdf.getDestination(x.dest):x.dest).then(function(t){
+          function shown(){no.textContent=nameOf(s.page);b.setAttribute('aria-label',named(x.title)+', '+T('Page #',nameOf(s.page)));later();}
+          b.addEventListener('click',function(){if(s.dest||x.dest)jumpTo(s.dest||x.dest);else if(/^https?:/.test(x.url||''))window.open(x.url,'_blank','noopener');if(narrow.matches)open(null);});
+          if(x.dest)ready.push(Promise.resolve(typeof x.dest==='string'?pdf.getDestination(x.dest):x.dest).then(function(t){
             if(!t)return;var kind=t[1]&&t[1].name;s.y=kind==='XYZ'?t[3]:/^FitB?H$/.test(kind)?t[2]:null;
-            return typeof t[0]==='number'?t[0]:pdf.getPageIndex(t[0]);}).then(function(i){if(i!=null){s.page=i+1;no.textContent=i+1;b.setAttribute('aria-label',named(x.title)+', '+T('Page #',i+1));later();}}).catch(function(){});
+            return typeof t[0]==='number'?t[0]:pdf.getPageIndex(t[0]);}).then(function(i){if(i!=null){s.page=i+1;shown();return function(){return onNext(s,x.title,shown);};}}).catch(function(){}));
           li.appendChild(b);if(x.items&&x.items.length&&depth<2)li.appendChild(list(x.items,depth+1));ul.appendChild(li);});return ul;}
-        P.outline.body.appendChild(list(items,0));P.outline.b.hidden=false;
+        var ready=[];P.outline.body.appendChild(list(items,0));P.outline.b.hidden=false;
+        Promise.all(ready).then(function(checks){checks.reduce(function(line,f){return line.then(f).catch(function(){});},new Promise(function(go){setTimeout(go,900);}));});
+      }
+      /* A bookmark can point to the foot of the page before its heading. When the heading is not on that page but on the next, it leads there. */
+      function headingIn(ls,title){
+        function plain(t){return t.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'').replace(/^[\divxl]+/,'');}
+        var key=plain(title);if(key.length<3)return null;
+        for(var i=0;i<ls.length;i++)for(var j=i,t='';j<i+4&&j<ls.length;j++){t+=ls[j].s;if(plain(t)===key)return ls[i];}
+        return null;
+      }
+      function onNext(s,title,shown){
+        return linesOf(s.page-1).then(function(ls){if(headingIn(ls,title)||s.page>=A.pagesCount)return;
+          return linesOf(s.page).then(function(ls){var l=headingIn(ls,title);if(!l)return;s.page++;s.y=l.y+l.h*1.6;s.dest=[s.page-1,{name:'XYZ'},null,s.y,null];shown();});});
       }
       var due;function later(){clearTimeout(due);due=setTimeout(mark,60);}
 
@@ -411,7 +434,7 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
       function pictures(pdf){
         var ul=el('ul','psg-pages'),eye=new IntersectionObserver(function(seen){seen.forEach(function(s){if(s.isIntersecting){eye.unobserve(s.target);var t=thumbs[s.target.dataset.n-1];line2=line2.then(function(){return draw(pdf,t);}).catch(function(){});}});},{root:P.pages.body,rootMargin:'300px'});
         for(var n=1;n<=pdf.numPages;n++){
-          var li=el('li'),b=el('button',''),c=el('canvas');b.type='button';b.dataset.n=n;c.width=150;c.height=212;b.setAttribute('aria-label',T('Page #',n));add(b,c,el('span','',n));
+          var li=el('li'),b=el('button',''),c=el('canvas');b.type='button';b.dataset.n=n;c.width=150;c.height=212;b.setAttribute('aria-label',T('Page #',nameOf(n)));add(b,c,el('span','',nameOf(n)));
           b.addEventListener('click',function(){A.page=+this.dataset.n;if(narrow.matches)open(null);});thumbs.push({b:b,c:c,n:n});ul.appendChild(add(li,b));eye.observe(b);
         }
         P.pages.body.appendChild(ul);P.pages.b.hidden=false;
@@ -456,7 +479,7 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
           listed=sign;Promise.all(rows.map(function(r){return textOf(r.page);})).then(function(ts){
             if(sign!==listed)return;hits.textContent='';rows.forEach(function(r,i){
               var li=el('li'),b=el('button',''),s=ts[i],a=s(r.at-44,r.at),z=s(r.at+r.n,r.at+r.n+70);if(r.at>44)a='\u2026'+a.replace(/^\S*\s/,'');if(s(r.at+r.n+70,r.at+r.n+71))z=z.replace(/\s\S*$/,'')+'\u2026';
-              b.type='button';b.dataset.at=r.page+'.'+r.k;add(b,el('small','',T('Page #',r.page+1)),d.createTextNode(a.replace(/\s+/g,' ')),el('mark','',s(r.at,r.at+r.n).replace(/\s+/g,' ')),d.createTextNode(z.replace(/\s+/g,' ')));
+              b.type='button';b.dataset.at=r.page+'.'+r.k;add(b,el('small','',T('Page #',nameOf(r.page+1))),d.createTextNode(a.replace(/\s+/g,' ')),el('mark','',s(r.at,r.at+r.n).replace(/\s+/g,' ')),d.createTextNode(z.replace(/\s+/g,' ')));
               b.addEventListener('click',function(){A.page=r.page+1;jump=r.k;going=true;look('');if(narrow.matches)open(null);});hits.appendChild(add(li,b));});
             rest.textContent=all>rows.length?T('The first # are listed',rows.length):'';point();});
         }else point();
@@ -540,8 +563,8 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
       [d,w.document].forEach(function(x){x.addEventListener('keydown',function(e){if(e.key==='Escape'&&note){e.preventDefault();e.stopImmediatePropagation();noteOff(true);}},true);});
 
       function loaded(){
-        var pdf=A.pdfDocument;P.find.b.hidden=more.hidden=false;mid.style.visibility='';place();zoomed();read();spread();pictures(pdf);setTimeout(reveal,2500);
-        pdf.getOutline().then(function(items){if(items&&items.length){contents(pdf,items);start(P.outline);}else start(P.info);},function(){start(P.info);});
+        var pdf=A.pdfDocument;P.find.b.hidden=more.hidden=false;mid.style.visibility='';numbered(pdf.numPages);place();zoomed();read();spread();setTimeout(reveal,2500);
+        pdf.getPageLabels().then(function(l){numbered(pdf.numPages,l);place();},function(){}).then(function(){pictures(pdf);return pdf.getOutline();}).then(function(items){if(items&&items.length){contents(pdf,items);start(P.outline);}else start(P.info);},function(){start(P.info);});
       }
       if(A.pdfDocument)loaded();else{var once=false;bus.on('documentloaded',function(){if(!once){once=true;loaded();}});}
     }
