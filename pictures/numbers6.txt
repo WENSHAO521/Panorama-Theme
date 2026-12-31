@@ -1,0 +1,22 @@
+BAD Resonance/article/view/254 first 24 pages 11 contents 34 moved 0 click "Global Cultural Flows and Affinity-Based Circulation" went to 2 not 3 ; click "Algorithms as Cultural Intermediaries" went to 2 not 3 ; click "Data Sources and Qualitative Dataset" went to 4 not 5 ; click "Analytical Procedure" went to 4 not 5 ; click "Conclusion" went to 8 not 9
+ok healthnexus/article/view/349 first 59 pages 5 contents 13 moved 0 
+ok healthnexus/article/view/308 first 24 pages 16 contents 44 moved 0 
+ok healthnexus/article/view/154 first 40 pages 11 contents 15 moved 0 
+FAIL Silence/article/view/244 TimeoutError: Waiting failed: 30000ms exceeded
+ok tts/article/view/132 first 57 pages 9 contents 0 moved 0 
+ok jlpcs/article/view/56 first 199 pages 25 contents 0 moved 0 
+ok jesa/article/view/151 first 42 pages 8 contents 0 moved 0 
+ok jlpcs/article/view/64 first 1 pages 8 contents 0 moved 0 
+ok grhas/article/view/187 first 31 pages 6 contents 0 moved 0 
+FAIL jlpcs/article/view/62 TimeoutError: Waiting failed: 30000ms exceeded
+ok hndh/article/view/356 first 14 pages 23 contents 0 moved 0 
+ok grhas/article/view/74 first 26 pages 12 contents 0 moved 0 
+ok grhas/article/view/27 first 125 pages 11 contents 0 moved 0 
+ok healthnexus/article/view/135 first 1 pages 7 contents 0 moved 0 
+FAIL tts/article/view/174 TimeoutError: Waiting failed: 30000ms exceeded
+ok pemr/article/view/76 first 32 pages 24 contents 0 moved 0 
+ok Silence/article/view/244 first 62 pages 7 contents 16 moved 0 
+ok Resonance/article/view/114 first 46 pages 5 contents 0 moved 0 
+ok tts/article/view/174 first 117 pages 9 contents 0 moved 0 
+ok jlpcs/article/view/62 first 54 pages 11 contents 0 moved 0 
+ok jlpcs/article/view/71 first 9 pages 18 contents 0 moved 0 

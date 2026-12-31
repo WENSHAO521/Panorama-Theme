@@ -1,33 +1,22 @@
-BAD grhas/article/view/46 first 1 pages 9 contents 12 moved 0 click "Theoretical background" went to 3 not 2 ; click "The Kim Dae-jung Administration (1998-2003): Adoption and Di" went to 4 not 3 ; click "Park Geun-hye administration (2013-2017): Competency-Based C" went to 5 not 4
-ok cropt/article/view/319 first 10 pages 7 contents 16 moved 0 
-ok Silence/article/view/232 first 13 pages 27 contents 51 moved 0 
-ok jscc/article/view/290 first 10 pages 12 contents 18 moved 0 
-BAD Resonance/article/view/257 first 7 pages 10 contents 8 moved 0 click "结语" went to 9 not 8
+BAD Silence/article/view/232 first 13 pages 27 contents 51 moved 0 click "Breakthroughs in Deployment Technologies: Quantization, Infe" went to 1 not 2 ; click "Low-bit Quantization and Inference Engine Optimization: Tech" went to 5 not 6 ; click "Standardization and Interoperability: The Cornerstone of Lar" went to 23 not 24
+ok Silence/article/view/251 first 48 pages 6 contents 20 moved 0 
+BAD tts/article/view/298 first 1 pages 5 contents 7 moved 0 click "引言" went to 1 not 2 ; click "道家「幻」與佛教「空」的概念區辨" went to 1 not 2 ; click "《紅樓夢》的「幻」敘事：不是否定現實，而是重置現實" went to 1 not 2 ; click "真假流動、語言不可靠與認識論危機" went to 1 not 3 ; click "賈寶玉、通靈寶玉與主體的非固定性" went to 1 not 3
+ok jlpcs/article/view/84 first 35 pages 9 contents 0 moved 0 
 FAIL Silence/article/view/247 TimeoutError: Waiting failed: 30000ms exceeded
-ok afs/article/view/366 first 43 pages 25 contents 38 moved 1 
-ok Resonance/article/view/256 first 1 pages 6 contents 5 moved 0 
-ok tts/article/view/118 first 48 pages 9 contents 0 moved 0 
-ok grhas/article/view/203 first 21 pages 3 contents 0 moved 0 
-ok pemr/article/view/214 first 1 pages 3 contents 0 moved 0 
+ok Resonance/article/view/257 first 7 pages 10 contents 8 moved 0 
 ok jlpcs/article/view/57 first 224 pages 17 contents 0 moved 0 
-ok tts/article/view/134 first 85 pages 8 contents 0 moved 0 
-ok tts/article/view/153 first 96 pages 5 contents 0 moved 0 
+ok grhas/article/view/29 first 18 pages 18 contents 0 moved 0 
 ok jlpcs/article/view/133 first 44 pages 10 contents 0 moved 0 
-FAIL jlpcs/article/view/51 TimeoutError: Waiting failed: 30000ms exceeded
+ok healthnexus/article/view/148 first 31 pages 7 contents 0 moved 0 
+FAIL grhas/article/view/203 TimeoutError: Waiting failed: 30000ms exceeded
 ok grhas/article/view/15 first 75 pages 4 contents 0 moved 0 
-ok healthnexus/article/view/141 first 8 pages 6 contents 0 moved 0 
-ok afs/article/view/215 first 7 pages 4 contents 0 moved 0 
-ok Resonance/article/view/116 first 51 pages 3 contents 0 moved 0 
-BAD Resonance/article/view/200 first -5 pages 17 contents 0 moved 0 thumb 1=1 ; thumb 2=2 ; thumb 3=3 ; thumb 4=4 ; thumb 5=5
-FAIL pemr/article/view/85 TimeoutError: Waiting failed: 30000ms exceeded
-ok jlpcs/article/view/47 first 85 pages 38 contents 0 moved 0 
-ok rggd/article/view/126 first 4 pages 3 contents 0 moved 0 
+ok grhas/article/view/345 first 1 pages 4 contents 0 moved 0 
+ok pemr/article/view/101 first 142 pages 7 contents 0 moved 0 
 ok tts/article/view/145 first 93 pages 3 contents 0 moved 0 
-ok hndh/article/view/362 first 61 pages 11 contents 0 moved 0 
+ok Resonance/article/view/116 first 51 pages 3 contents 0 moved 0 
+ok jlpcs/article/view/81 first 27 pages 8 contents 0 moved 0 
+FAIL grhas/article/view/204 TimeoutError: Waiting failed: 30000ms exceeded
 ok Resonance/article/view/107 first 31 pages 7 contents 0 moved 0 
-ok grhas/article/view/23 first 36 pages 17 contents 0 moved 0 
-ok Silence/article/view/247 first 54 pages 8 contents 18 moved 0 
-FAIL rggd/article/view/127 TimeoutError: Waiting failed: 30000ms exceeded
-ok jlpcs/article/view/51 first 123 pages 15 contents 0 moved 0 
-ok rggd/article/view/127 first 1 pages 3 contents 0 moved 0 
-ok pemr/article/view/85 first 56 pages 16 contents 0 moved 0 
+ok grhas/article/view/203 first 21 pages 3 contents 0 moved 0 
+ok grhas/article/view/204 first 24 pages 3 contents 0 moved 0 
+BAD Silence/article/view/247 first 54 pages 8 contents 18 moved 0 click "``fuck'' used as a noun" went to 2 not 3

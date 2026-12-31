@@ -1,0 +1,23 @@
+BAD cropt/article/view/363 first 27 pages 11 contents 26 moved 0 click "Division of Labour and the Separation of Town and Country" went to 2 not 3 ; click "Traditional Dual Structures and Their Limits" went to 3 not 4
+ok grhas/article/view/46 first 1 pages 9 contents 12 moved 0 
+ok afs/article/view/366 first 43 pages 25 contents 38 moved 1 
+FAIL Resonance/article/view/321 TimeoutError: Waiting failed: 30000ms exceeded
+ok afs/article/view/324 first 19 pages 24 contents 19 moved 2 
+ok pemr/article/view/214 first 1 pages 3 contents 0 moved 0 
+ok Resonance/article/view/354 first 22 pages 9 contents 0 moved 0 
+ok tts/article/view/142 first 106 pages 6 contents 0 moved 0 
+FAIL jlpcs/article/view/51 TimeoutError: Waiting failed: 30000ms exceeded
+ok jlpcs/article/view/195 first 72 pages 10 contents 0 moved 0 
+ok jesa/article/view/77 first 1 pages 7 contents 0 moved 0 
+ok healthnexus/article/view/141 first 8 pages 6 contents 0 moved 0 
+ok grhas/article/view/26 first 114 pages 11 contents 0 moved 0 
+ok Resonance/article/view/200 first 1 pages 17 contents 0 moved 0 
+FAIL tts/article/view/153 TimeoutError: Waiting failed: 30000ms exceeded
+ok hndh/article/view/362 first 61 pages 11 contents 0 moved 0 
+ok grhas/article/view/115 first 38 pages 3 contents 0 moved 0 
+ok tts/article/view/182 first 126 pages 10 contents 0 moved 0 
+ok jlpcs/article/view/51 first 123 pages 15 contents 0 moved 0 
+FAIL jlpcs/article/view/47 TimeoutError: Waiting failed: 30000ms exceeded
+ok Resonance/article/view/321 first 11 pages 11 contents 28 moved 0 
+ok tts/article/view/153 first 96 pages 5 contents 0 moved 0 
+ok jlpcs/article/view/47 first 85 pages 38 contents 0 moved 0 

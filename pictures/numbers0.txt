@@ -1,8 +1,23 @@
-BAD afs/article/view/364 first 1 pages 18 contents 42 moved 1 click "Introduction" went to 2 not 1 ; click "Construct and unit of analysis" went to 11 not 10 ; click "Proposition 5: Task-relevant practice as a safeguard" went to 13 not 12 ; click "Preserve independent practice" went to 15 not 14 ; click "Prepare for more capable and agentic systems" went to 16 not 15
-ok Silence/article/view/244 first 62 pages 7 contents 16 moved 0 
 ok csgs/article/view/274 first 25 pages 12 contents 19 moved 0 
-ok Resonance/article/view/254 first 24 pages 11 contents 34 moved 0 
-ok Resonance/article/view/333 first 1 pages 10 contents 46 moved 0 
+ok healthnexus/article/view/348 first 51 pages 8 contents 12 moved 0 
+ok cropt/article/view/317 first 1 pages 9 contents 23 moved 0 
 ok afs/article/view/207 first 35 pages 10 contents 14 moved 0 
+ok Silence/article/view/314 first 78 pages 12 contents 30 moved 5 
 FAIL jesa/article/view/351 TimeoutError: Waiting failed: 30000ms exceeded
 ok jlpcs/article/view/53 first 180 pages 19 contents 0 moved 0 
+ok grhas/article/view/186 first 1 pages 17 contents 0 moved 0 
+ok afs/article/view/208 first 19 pages 7 contents 0 moved 0 
+ok pemr/article/view/108 first 149 pages 18 contents 0 moved 0 
+ok grhas/article/view/70 first 113 pages 16 contents 0 moved 0 
+FAIL tts/article/view/124 TimeoutError: Waiting failed: 30000ms exceeded
+ok grhas/article/view/168 first 22 pages 9 contents 0 moved 0 
+ok grhas/article/view/16 first 71 pages 4 contents 0 moved 0 
+ok jlpcs/article/view/196 first 82 pages 14 contents 0 moved 0 
+ok grhas/article/view/213 first 27 pages 2 contents 0 moved 0 
+ok tts/article/view/122 first 5 pages 6 contents 0 moved 0 
+FAIL tts/article/view/120 TimeoutError: Waiting failed: 30000ms exceeded
+ok grhas/article/view/28 first 103 pages 11 contents 0 moved 0 
+ok tts/article/view/124 first 17 pages 2 contents 0 moved 0 
+ok tts/article/view/120 first 1 pages 4 contents 0 moved 0 
+ok jesa/article/view/351 first 1 pages 11 contents 30 moved 0 
+ok Resonance/article/view/111 first 38 pages 8 contents 0 moved 0 

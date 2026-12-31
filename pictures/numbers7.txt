@@ -1,0 +1,21 @@
+BAD Resonance/article/view/322 first 35 pages 5 contents 6 moved 0 click "两个艺术现场——机构项目系统和艺术家个人系统" went to 1 not 2 ; click "能力迁移：钢琴训练究竟训练了什么" went to 2 not 3
+ok healthnexus/article/view/155 first 1 pages 7 contents 14 moved 0 
+BAD cropt/article/view/335 first 17 pages 10 contents 23 moved 0 click "The conflict between life-time and capital-time" went to 2 not 3 ; click "The Factory System: How Accumulation Becomes Bodily Depletio" went to 2 not 3 ; click "From individual accident to structural risk" went to 2 not 3
+ok healthnexus/article/view/267 first 9 pages 15 contents 19 moved 0 
+SKIP healthnexus/article/view/143 undefined healthnexus
+ok pemr/article/view/100 first 117 pages 25 contents 0 moved 0 
+FAIL Silence/article/view/279 TimeoutError: Waiting failed: 30000ms exceeded
+ok grhas/article/view/302 first 1 pages 2 contents 0 moved 0 
+ok pemr/article/view/63 first 21 pages 11 contents 0 moved 0 
+ok Resonance/article/view/128 first 72 pages 7 contents 0 moved 0 
+ok jesa/article/view/78 first 19 pages 23 contents 0 moved 0 
+ok healthnexus/article/view/169 first 38 pages 7 contents 0 moved 0 
+FAIL jesa/article/view/33 TimeoutError: Waiting failed: 30000ms exceeded
+ok Resonance/article/view/310 first 17 pages 7 contents 0 moved 0 
+ok grhas/article/view/65 first 103 pages 10 contents 0 moved 0 
+ok jlpcs/article/view/31 first 31 pages 30 contents 0 moved 0 
+ok Resonance/article/view/106 first 24 pages 7 contents 0 moved 0 
+ok jlpcs/article/view/38 first 61 pages 24 contents 0 moved 0 
+ok Silence/article/view/279 first 69 pages 3 contents 4 moved 0 
+ok jesa/article/view/33 first 8 pages 11 contents 0 moved 0 
+ok grhas/article/view/44 first 23 pages 18 contents 0 moved 0 
