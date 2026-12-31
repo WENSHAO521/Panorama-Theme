@@ -395,7 +395,7 @@ html body .psg-menu{right:8px}html body .psg-menu .psg-only-wide{display:none}
       function jumpTo(dest){var L=A.pdfLinkService;return (L.goToDestination||L.navigateTo).call(L,dest);}/* older readers have the second name */
       /* A heading at the foot of its page brings mostly the next page into view. Until the reader scrolls on, the bar names the page of the heading. */
       var held=0,heldAt=0;at=function(){return held||A.page;};
-      function jumpToStop(s,dest){held=0;Promise.resolve(jumpTo(dest)).then(function(){setTimeout(function(){if(s.page&&A.page===s.page+1){held=s.page;heldAt=box.scrollTop;place();}},60);});}
+      function jumpToStop(s,dest){held=0;Promise.resolve(jumpTo(dest)).then(function(){setTimeout(function(){if(s.page&&A.page===s.page+1){held=s.page;heldAt=box.scrollTop;}place();},60);});}
 
       /* contents: the section being read is marked */
       var stops=[],here={page:1,top:null};
