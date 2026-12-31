@@ -445,6 +445,9 @@ class PanoramaPlugin extends ThemePlugin
                 $data['authors'] = implode(', ', $names);
             }
             $publication = $templateMgr->getTemplateVars('galleyPublication');
+            if ($pages = trim((string) $publication?->getData('pages'))) {
+                $data['pages'] = $pages;
+            }
             $article = $templateMgr->getTemplateVars('article') ?? $templateMgr->getTemplateVars('submission');
             if ($publication && $article) {
                 $path = [$article->getBestId()];

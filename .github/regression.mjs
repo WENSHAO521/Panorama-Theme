@@ -94,5 +94,22 @@ for (const [href,known,expected] of [
     vm.runInNewContext(viewerLines,{known,title:{href:'https://journal.example/afs/article/view/17'},location:new URL(href),URL,isIssue:false,fetch(url){requested=url;return Promise.resolve({ok:false});}});
     assert.equal(requested,expected);
 }
+// The reader shows the page numbers printed on the article, and finds a page by them.
+const numbers = snippet(viewer,'    var names=null,','    var prev=tool(');
+for (const [pages,all,own,shown,typed] of [
+    ['27-37',11,null,['27','34','37'],[['34',8],['8',8],['40',0]]],
+    ['27\u201337',11,null,['27','34','37'],[['27',1]]],
+    ['27-37',11,Array.from({length:11},(x,i)=>String(i+3)),['3','10','13'],[['10',8],['13',11]]],
+    ['41-64',9,null,['1','8','9'],[['8',8],['41',0]]],
+    ['1-11',11,Array.from({length:11},(x,i)=>String(i+1)),['1','8','11'],[['8',8]]],
+    ['\u2160-\u2162',3,['i','ii','iii'],['i','iii','iii'],[['II',2],['3',3]]],
+    ['',5,null,['1','5','5'],[['x',0],['0',0]]],
+]) {
+    const state = {known:{pages},isIssue:false,app:{pagesCount:all},all,own};
+    vm.runInNewContext(numbers+'\nnumbered(all,own);',state);
+    const last = n => vm.runInContext('nameOf('+Math.min(n,all)+')',state);
+    assert.deepEqual([last(1),last(8),last(all)],shown,'page numbers of '+pages);
+    for (const [text,page] of typed) assert.equal(vm.runInContext('pageOf('+JSON.stringify(text)+')',state),page,pages+' go to '+text);
+}
 assert.equal(fixtures.length,24);
 console.log('JS regressions passed in all 24 journals and version-specific viewer paths.');
