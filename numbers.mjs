@@ -1,7 +1,7 @@
 // The new reader on every real PDF: do contents, thumbnails, bar and search show the printed page numbers, and lead to the right page
 import puppeteer from 'puppeteer-core';import fs from 'fs';
 const R=JSON.parse(fs.readFileSync('designs/readers.json','utf8')),X=JSON.parse(fs.readFileSync('designs/expect.json','utf8')),S='https://journals.panorama-sg.com',PART=+process.argv[2]||0,N=6,log=[];fs.mkdirSync('pictures',{recursive:true});
-const A=Object.keys(X).sort((a,b)=>!!X[b].toc-!!X[a].toc).filter(a=>X[a].toc||/200$|122$|126$|88$/.test(a)).filter((x,i)=>i%N===PART),wait=t=>new Promise(r=>setTimeout(r,t));
+const LEFT=JSON.parse(fs.readFileSync('designs/left.json','utf8'));const A=Object.keys(X).filter(a=>LEFT.includes(a)).sort((a,b)=>!!X[b].toc-!!X[a].toc).filter(a=>X[a].toc||/200$|122$|126$|88$/.test(a)).filter((x,i)=>i%N===PART),wait=t=>new Promise(r=>setTimeout(r,t));
 const launch=()=>puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],protocolTimeout:40000});
 const one=async(b,a)=>{const key=a.split('/')[0].toLowerCase(),x=X[a],p=await b.newPage(),errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
  try{const h=await(await fetch(S+'/'+a)).text(),m=n=>(h.match(new RegExp('name="'+n+'" content="([^"]*)"'))||[])[1],u=(h.match(new RegExp('href="('+S+'/'+a+'/\\d+)"','i'))||[])[1],f=m('citation_firstpage'),l=m('citation_lastpage');if(!u||!R[key]){log.push('SKIP '+a+' '+u+' '+key);return}
@@ -20,4 +20,4 @@ const one=async(b,a)=>{const key=a.split('/')[0].toLowerCase(),x=X[a],p=await b.
  if(['cropt/article/view/363','cropt/article/view/335','Silence/article/view/314'].includes(a)){await p.evaluate(ph=>{const A=document.querySelector('iframe').contentWindow.PDFViewerApplication;A.page=Math.min(8,A.pagesCount);if(ph)[...document.querySelectorAll('.psg-tab')][0].click()},phone);await wait(1500);await p.screenshot({path:'pictures/numbers-'+a.replace(/\W+/g,'-')+'.jpg',type:'jpeg',quality:80});
   if(!phone){await p.evaluate(()=>[...document.querySelectorAll('.psg-tab')][1].click());await wait(1500);await p.screenshot({path:'pictures/thumbs-'+a.replace(/\W+/g,'-')+'.jpg',type:'jpeg',quality:70});await p.evaluate(()=>[...document.querySelectorAll('.psg-tab')][2].click());await p.type('.psg-find input','governance');await wait(2500);await p.screenshot({path:'pictures/search-'+a.replace(/\W+/g,'-')+'.jpg',type:'jpeg',quality:70})}}
  }catch(e){log.push('FAIL '+a+' '+String(e).slice(0,200));const k='again '+a;if(!X[k]){X[k]=1;A.push(a)}}await p.close().catch(()=>{});fs.writeFileSync('pictures/numbers'+PART+'.txt',log.join('\n')+'\n')};
-await Promise.all([0,1].map(async()=>{const b=await launch();while(A.length)await one(b,A.shift());await b.close()}));
+await Promise.all([0].map(async()=>{const b=await launch();while(A.length)await one(b,A.shift());await b.close()}));
