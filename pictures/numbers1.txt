@@ -5,5 +5,5 @@ ok jscc/article/view/287 first 1 pages 9 contents 22 moved 0
 ok Resonance/article/view/322 first 35 pages 5 contents 6 moved 0 
 ok Resonance/article/view/360 first 31 pages 13 contents 25 moved 0 
 ok afs/article/view/79 first 1 pages 2 contents 5 moved 0 
-ok healthnexus/article/view/267 first 9 pages 15 contents 19 moved 0 
 ok Resonance/article/view/200 first 1 pages 17 contents 0 moved 0 
+ok healthnexus/article/view/267 first 9 pages 15 contents 19 moved 0 
