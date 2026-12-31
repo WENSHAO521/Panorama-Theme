@@ -1,0 +1,33 @@
+BAD Silence/article/view/251 first 48 pages 6 contents 20 moved 0 click "Introduction: Do Questions Truly Arise from Thought?" went to 2 not 1 ; click "Methodological Controllability and the Conservatism of Peer " went to 4 not 3 ; click "The Paradox of Metacritique and Domesticated Resistance" went to 6 not 5
+ok Resonance/article/view/321 first 11 pages 11 contents 28 moved 0 
+ok afs/article/view/93 first 13 pages 4 contents 5 moved 0 
+BAD tts/article/view/298 first 1 pages 5 contents 7 moved 0 click "《紅樓夢》的「幻」敘事：不是否定現實，而是重置現實" went to 3 not 2
+ok cropt/article/view/363 first 27 pages 11 contents 26 moved 0 
+FAIL jscc/article/view/291 TimeoutError: Waiting failed: 30000ms exceeded
+BAD afs/article/view/86 first 6 pages 7 contents 31 moved 0 click "Regional Variations" went to 4 not 3
+ok grhas/article/view/346 first 5 pages 4 contents 0 moved 0 
+ok jlpcs/article/view/84 first 35 pages 9 contents 0 moved 0 
+ok tts/article/view/142 first 106 pages 6 contents 0 moved 0 
+ok pemr/article/view/83 first 72 pages 18 contents 0 moved 0 
+ok grhas/article/view/29 first 18 pages 18 contents 0 moved 0 
+ok Resonance/article/view/354 first 22 pages 9 contents 0 moved 0 
+FAIL afs/article/view/324 TimeoutError: Waiting failed: 30000ms exceeded
+ok jlpcs/article/view/195 first 72 pages 10 contents 0 moved 0 
+ok grhas/article/view/204 first 24 pages 3 contents 0 moved 0 
+ok grhas/article/view/24 first 1 pages 17 contents 0 moved 0 
+ok jesa/article/view/77 first 1 pages 7 contents 0 moved 0 
+ok grhas/article/view/73 first 1 pages 19 contents 0 moved 0 
+FAIL healthnexus/article/view/148 TimeoutError: Waiting failed: 30000ms exceeded
+ok grhas/article/view/345 first 1 pages 4 contents 0 moved 0 
+ok pemr/article/view/101 first 142 pages 7 contents 0 moved 0 
+ok grhas/article/view/26 first 114 pages 11 contents 0 moved 0 
+ok Resonance/article/view/88 first 1 pages 6 contents 0 moved 0 
+ok jlpcs/article/view/81 first 27 pages 8 contents 0 moved 0 
+ok tts/article/view/182 first 126 pages 10 contents 0 moved 0 
+FAIL grhas/article/view/139 TimeoutError: Waiting failed: 30000ms exceeded
+ok grhas/article/view/115 first 38 pages 3 contents 0 moved 0 
+BAD afs/article/view/324 first 19 pages 24 contents 19 moved 2 click "Introduction" went to 2 not 1 ; click "Distinguishing Current Generative AI from Future AGI" went to 3 not 2 ; click "Corporate Social Responsibility in the AGI Era" went to 9 not 8 ; click "An Integrated Framework for Enterprise Institutional Prepare" went to 12 not 11 ; click "Data Availability Statement" went to 21 not 20
+ok jscc/article/view/291 first 22 pages 10 contents 22 moved 0 
+ok healthnexus/article/view/148 first 31 pages 7 contents 0 moved 0 
+ok grhas/article/view/139 first 9 pages 5 contents 0 moved 0 
+ok Resonance/article/view/102 first 13 pages 11 contents 0 moved 0 

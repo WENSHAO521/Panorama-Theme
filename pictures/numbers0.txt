@@ -1,0 +1,8 @@
+BAD afs/article/view/364 first 1 pages 18 contents 42 moved 1 click "Introduction" went to 2 not 1 ; click "Construct and unit of analysis" went to 11 not 10 ; click "Proposition 5: Task-relevant practice as a safeguard" went to 13 not 12 ; click "Preserve independent practice" went to 15 not 14 ; click "Prepare for more capable and agentic systems" went to 16 not 15
+ok Silence/article/view/244 first 62 pages 7 contents 16 moved 0 
+ok csgs/article/view/274 first 25 pages 12 contents 19 moved 0 
+ok Resonance/article/view/254 first 24 pages 11 contents 34 moved 0 
+ok Resonance/article/view/333 first 1 pages 10 contents 46 moved 0 
+ok afs/article/view/207 first 35 pages 10 contents 14 moved 0 
+FAIL jesa/article/view/351 TimeoutError: Waiting failed: 30000ms exceeded
+ok jlpcs/article/view/53 first 180 pages 19 contents 0 moved 0 

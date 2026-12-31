@@ -1,0 +1,33 @@
+BAD afs/article/view/242 first 26 pages 9 contents 21 moved 0 click "Theoretical and Methodological Framework" went to 3 not 2 ; click "Pathways and Diagnostic Dimensions" went to 5 not 4 ; click "UK Principle-Based Approach, Discretion and Contestability" went to 7 not 6
+ok Silence/article/view/279 first 69 pages 3 contents 4 moved 0 
+ok jscc/article/view/287 first 1 pages 9 contents 22 moved 0 
+ok Resonance/article/view/322 first 35 pages 5 contents 6 moved 0 
+ok afs/article/view/79 first 1 pages 2 contents 5 moved 0 
+ok Resonance/article/view/360 first 31 pages 13 contents 25 moved 0 
+FAIL csgs/article/view/259 TimeoutError: Waiting failed: 30000ms exceeded
+ok healthnexus/article/view/267 first 9 pages 15 contents 19 moved 0 
+SKIP healthnexus/article/view/143 undefined healthnexus
+ok jlpcs/article/view/52 first 138 pages 42 contents 0 moved 0 
+ok pemr/article/view/357 first 1 pages 18 contents 0 moved 0 
+ok tts/article/view/121 first 19 pages 29 contents 0 moved 0 
+ok grhas/article/view/302 first 1 pages 2 contents 0 moved 0 
+ok grhas/article/view/119 first 1 pages 8 contents 0 moved 0 
+ok grhas/article/view/66 first 86 pages 17 contents 0 moved 0 
+FAIL jlpcs/article/view/137 TimeoutError: Waiting failed: 30000ms exceeded
+ok grhas/article/view/262 first 29 pages 7 contents 0 moved 0 
+ok jesa/article/view/78 first 19 pages 23 contents 0 moved 0 
+ok jlpcs/article/view/30 first 1 pages 30 contents 0 moved 0 
+ok tts/article/view/146 first 112 pages 5 contents 0 moved 0 
+FAIL pemr/article/view/63 TimeoutError: Waiting failed: 30000ms exceeded
+ok grhas/article/view/44 first 23 pages 18 contents 0 moved 0 
+ok grhas/article/view/173 first 37 pages 6 contents 0 moved 0 
+ok grhas/article/view/65 first 103 pages 10 contents 0 moved 0 
+ok jlpcs/article/view/58 first 241 pages 20 contents 0 moved 0 
+ok afs/article/view/162 first 1 pages 6 contents 0 moved 0 
+ok grhas/article/view/202 first 18 pages 3 contents 0 moved 0 
+FAIL Resonance/article/view/171 TimeoutError: Waiting failed: 30000ms exceeded
+ok jlpcs/article/view/137 first 65 pages 7 contents 0 moved 0 
+ok csgs/article/view/259 first 1 pages 16 contents 17 moved 1 
+ok pemr/article/view/63 first 21 pages 11 contents 0 moved 0 
+ok Resonance/article/view/171 first 79 pages 20 contents 0 moved 0 
+ok Resonance/article/view/106 first 24 pages 7 contents 0 moved 0 
