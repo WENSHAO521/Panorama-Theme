@@ -1,8 +1,8 @@
 ok Silence/article/view/244 first 62 pages 7 contents 16 moved 0 
-BAD jesa/article/view/351 first 1 pages 11 contents 30 moved 0 typed 4,4,5 ; nonsense 4,5
-BAD afs/article/view/364 first 1 pages 18 contents 42 moved 1 typed 4,4,13 ; nonsense 4,13
-BAD csgs/article/view/274 first 25 pages 12 contents 19 moved 0 typed 28,4,30 ; nonsense 4,30
-BAD Resonance/article/view/254 first 24 pages 11 contents 34 moved 0 typed 27,4,28 ; nonsense 4,28
+ok jesa/article/view/351 first 1 pages 11 contents 30 moved 0 
+ok csgs/article/view/274 first 25 pages 12 contents 19 moved 0 
+ok afs/article/view/364 first 1 pages 18 contents 42 moved 1 
+ok Resonance/article/view/254 first 24 pages 11 contents 34 moved 0 
 ok Resonance/article/view/333 first 1 pages 10 contents 46 moved 0 
 ok afs/article/view/207 first 35 pages 10 contents 14 moved 0 
 ok healthnexus/article/view/154 first 40 pages 11 contents 15 moved 0 

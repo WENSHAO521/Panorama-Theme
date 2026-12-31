@@ -1,8 +1,8 @@
 ok cropt/article/view/319 first 10 pages 7 contents 16 moved 0 
-BAD Silence/article/view/247 first 54 pages 8 contents 18 moved 0 typed 57,4,56 ; nonsense 4,56
+ok Silence/article/view/247 first 54 pages 8 contents 18 moved 0 
 ok grhas/article/view/46 first 1 pages 9 contents 12 moved 0 
+ok Silence/article/view/232 first 13 pages 27 contents 51 moved 0 
 ok jscc/article/view/290 first 10 pages 12 contents 18 moved 0 
-BAD Silence/article/view/232 first 13 pages 27 contents 51 moved 0 typed 16,4,25 ; nonsense 4,25
+ok afs/article/view/366 first 43 pages 25 contents 38 moved 1 
 ok Resonance/article/view/257 first 7 pages 10 contents 8 moved 0 
 ok Resonance/article/view/256 first 1 pages 6 contents 5 moved 0 
-ok afs/article/view/366 first 43 pages 25 contents 38 moved 1 
