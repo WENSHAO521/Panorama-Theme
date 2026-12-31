@@ -1,0 +1,29 @@
+rggd/article/view/127 pages 3 no contents
+cropt/article/view/335 pages 10 entries 23 not-found 0 WRONG 0 labels 17..26
+rggd/article/view/172 pages 11 no contents
+afs/article/view/366 pages 25 entries 38 not-found 0 WRONG 1 labels 43..67
+afs/article/view/207 pages 10 entries 14 not-found 0 WRONG 0 labels 35..44
+afs/article/view/198 pages 8 no contents
+afs/article/view/79 pages 2 entries 5 not-found 0 WRONG 0
+afs/article/view/86 pages 7 entries 31 not-found 0 WRONG 0 labels 6..12
+pemr/article/view/76 pages 24 no contents
+jlpcs/article/view/58 pages 20 no contents
+Silence/article/view/226 pages 2 entries 4 not-found 0 WRONG 0
+pemr/article/view/101 pages 7 no contents
+jlpcs/article/view/31 pages 30 no contents
+grhas/article/view/252 pages 7 entries 18 not-found 0 WRONG 0
+Resonance/article/view/257 pages 10 entries 8 not-found 8 WRONG 0 labels 7..16
+jlpcs/article/view/47 pages 38 no contents
+grhas/article/view/213 pages 2 no contents
+healthnexus/article/view/154 pages 11 entries 15 not-found 0 WRONG 0 labels 40..50
+healthnexus/article/view/267 pages 15 entries 19 not-found 0 WRONG 0 labels 9..23
+grhas/article/view/173 pages 6 no contents
+Resonance/article/view/88 pages 6 no contents
+Resonance/article/view/89 pages 6 no contents
+grhas/article/view/147 pages 8 no contents
+tts/article/view/145 pages 3 no contents
+tts/article/view/182 pages 10 no contents
+healthnexus/article/view/135 pages 7 no contents
+grhas/article/view/65 pages 10 no contents
+grhas/article/view/28 pages 11 no contents
+grhas/article/view/20 pages 7 no contents
