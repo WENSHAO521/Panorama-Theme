@@ -1,9 +1,10 @@
 ok Resonance/article/view/321 first 11 pages 11 contents 28 moved 0 
-ok jscc/article/view/291 first 22 pages 10 contents 22 moved 0 
+BAD jscc/article/view/291 first 22 pages 10 contents 22 moved 0 typed 25,4,26 ; nonsense 4,26
 ok Silence/article/view/251 first 48 pages 6 contents 20 moved 0 
 ok cropt/article/view/363 first 27 pages 11 contents 26 moved 0 
-ok afs/article/view/93 first 13 pages 4 contents 5 moved 0 
-BAD tts/article/view/298 first 1 pages 5 contents 7 moved 0 click "引言" went to 1 not 2 ; click "道家「幻」與佛教「空」的概念區辨" went to 1 not 2 ; click "《紅樓夢》的「幻」敘事：不是否定現實，而是重置現實" went to 1 not 2 ; click "真假流動、語言不可靠與認識論危機" went to 1 not 3 ; click "賈寶玉、通靈寶玉與主體的非固定性" went to 1 not 3
+BAD afs/article/view/93 first 13 pages 4 contents 5 moved 0 typed 16,4,14 ; nonsense 4,14
+DEBUG [[0,1,"2",1490,6828,842],[1,1,"2",1522,6828,842],[2,1,"2",2408,6828,842],[3,1,"3",3591,6828,842],[4,1,"3",3272,6828,842],[5,1,"4",4566,6828,842],[6,1,"4",4695,6828,842]]
+BAD tts/article/view/298 first 1 pages 5 contents 7 moved 0 after scrolling 1,3 ; typed 4,4,3 ; nonsense 4,3
 ok afs/article/view/86 first 6 pages 7 contents 31 moved 0 
-ok afs/article/view/324 first 19 pages 24 contents 19 moved 2 
+BAD afs/article/view/324 first 19 pages 24 contents 19 moved 2 typed 22,4,32 ; nonsense 4,32
 ok Resonance/article/view/88 first 1 pages 6 contents 0 moved 0 
