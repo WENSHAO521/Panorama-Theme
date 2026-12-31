@@ -1,23 +1,9 @@
-BAD afs/article/view/93 first 13 pages 4 contents 5 moved 0 click "Analogy Between AI ``Hallucination'' and Lacanian Hallucinat" went to 1 not 2
-ok cropt/article/view/319 first 10 pages 7 contents 16 moved 0 
-ok jscc/article/view/290 first 10 pages 12 contents 18 moved 0 
-ok afs/article/view/86 first 6 pages 7 contents 31 moved 0 
-ok Resonance/article/view/256 first 1 pages 6 contents 5 moved 0 
-ok tts/article/view/118 first 48 pages 9 contents 0 moved 0 
-FAIL jscc/article/view/291 TimeoutError: Waiting failed: 30000ms exceeded
-ok grhas/article/view/346 first 5 pages 4 contents 0 moved 0 
-ok grhas/article/view/24 first 1 pages 17 contents 0 moved 0 
-ok pemr/article/view/85 first 56 pages 16 contents 0 moved 0 
-ok tts/article/view/134 first 85 pages 8 contents 0 moved 0 
-ok afs/article/view/215 first 7 pages 4 contents 0 moved 0 
-FAIL pemr/article/view/83 TimeoutError: Waiting failed: 30000ms exceeded
-ok grhas/article/view/139 first 9 pages 5 contents 0 moved 0 
-ok Resonance/article/view/88 first 1 pages 6 contents 0 moved 0 
-ok rggd/article/view/127 first 1 pages 3 contents 0 moved 0 
-ok rggd/article/view/126 first 4 pages 3 contents 0 moved 0 
-FAIL grhas/article/view/73 TimeoutError: Waiting failed: 30000ms exceeded
-ok grhas/article/view/23 first 36 pages 17 contents 0 moved 0 
-ok pemr/article/view/83 first 72 pages 18 contents 0 moved 0 
+ok Resonance/article/view/321 first 11 pages 11 contents 28 moved 0 
 ok jscc/article/view/291 first 22 pages 10 contents 22 moved 0 
-ok grhas/article/view/73 first 1 pages 19 contents 0 moved 0 
-ok Resonance/article/view/102 first 13 pages 11 contents 0 moved 0 
+ok Silence/article/view/251 first 48 pages 6 contents 20 moved 0 
+ok cropt/article/view/363 first 27 pages 11 contents 26 moved 0 
+ok afs/article/view/93 first 13 pages 4 contents 5 moved 0 
+BAD tts/article/view/298 first 1 pages 5 contents 7 moved 0 click "引言" went to 1 not 2 ; click "道家「幻」與佛教「空」的概念區辨" went to 1 not 2 ; click "《紅樓夢》的「幻」敘事：不是否定現實，而是重置現實" went to 1 not 2 ; click "真假流動、語言不可靠與認識論危機" went to 1 not 3 ; click "賈寶玉、通靈寶玉與主體的非固定性" went to 1 not 3
+ok afs/article/view/86 first 6 pages 7 contents 31 moved 0 
+ok afs/article/view/324 first 19 pages 24 contents 19 moved 2 
+ok Resonance/article/view/88 first 1 pages 6 contents 0 moved 0 

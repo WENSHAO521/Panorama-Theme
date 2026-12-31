@@ -1,25 +1,9 @@
-BAD jscc/article/view/287 first 1 pages 9 contents 22 moved 0 click "Research Design" went to 3 not 4 ; click "Sampling Strategy" went to 3 not 4
-ok csgs/article/view/258 first 17 pages 8 contents 23 moved 1 
-ok jlpcs/article/view/329 first 1 pages 8 contents 15 moved 0 
-FAIL csgs/article/view/259 TimeoutError: Waiting failed: 30000ms exceeded
-BAD afs/article/view/96 first 17 pages 9 contents 77 moved 0 click "Divergent Standards of Originality" went to 3 not 4 ; click "Blurring of the Idea–Expression Dichotomy" went to 3 not 4 ; click "Non-Protection Theory" went to 3 not 4 ; click "Ownership Models" went to 5 not 6 ; click "User Ownership Model" went to 5 not 6
-ok grhas/article/view/188 first 43 pages 6 contents 0 moved 0 
-FAIL afs/article/view/79 TimeoutError: Waiting failed: 30000ms exceeded
-ok tts/article/view/123 first 11 pages 6 contents 0 moved 0 
-ok pemr/article/view/357 first 1 pages 18 contents 0 moved 0 
-FAIL jlpcs/article/view/52 TimeoutError: Waiting failed: 30000ms exceeded
-ok pemr/article/view/94 first 90 pages 9 contents 0 moved 0 
-ok pemr/article/view/266 first 4 pages 8 contents 0 moved 0 
-ok tts/article/view/146 first 112 pages 5 contents 0 moved 0 
-ok rggd/article/view/172 first 26 pages 11 contents 0 moved 0 
-FAIL grhas/article/view/66 TimeoutError: Waiting failed: 30000ms exceeded
-ok grhas/article/view/173 first 37 pages 6 contents 0 moved 0 
-ok grhas/article/view/202 first 18 pages 3 contents 0 moved 0 
-ok grhas/article/view/20 first 53 pages 7 contents 0 moved 0 
-FAIL Resonance/article/view/171 TimeoutError: Waiting failed: 30000ms exceeded
+ok Silence/article/view/279 first 69 pages 3 contents 4 moved 0 
 ok csgs/article/view/259 first 1 pages 16 contents 17 moved 1 
+ok afs/article/view/242 first 26 pages 9 contents 21 moved 0 
+ok jscc/article/view/287 first 1 pages 9 contents 22 moved 0 
+ok Resonance/article/view/322 first 35 pages 5 contents 6 moved 0 
 ok afs/article/view/79 first 1 pages 2 contents 5 moved 0 
-ok jlpcs/article/view/52 first 138 pages 42 contents 0 moved 0 
-ok Resonance/article/view/171 first 79 pages 20 contents 0 moved 0 
-ok grhas/article/view/66 first 86 pages 17 contents 0 moved 0 
-ok grhas/article/view/32 first 1 pages 22 contents 0 moved 0 
+ok Resonance/article/view/360 first 31 pages 13 contents 25 moved 0 
+ok healthnexus/article/view/267 first 9 pages 15 contents 19 moved 0 
+ok Resonance/article/view/200 first 1 pages 17 contents 0 moved 0 

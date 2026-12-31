@@ -1,22 +1,9 @@
-BAD Silence/article/view/299 first 72 pages 6 contents 7 moved 1 click "From Intellectual Formation to Managed Optimization: The Reo" went to 1 not 2 ; click "Conclusion: Recovering the Plural University Beyond the Eval" went to 4 not 5
-ok afs/article/view/242 first 26 pages 9 contents 21 moved 0 
-ok Resonance/article/view/360 first 31 pages 13 contents 25 moved 0 
-ok grhas/article/view/252 first 1 pages 7 contents 18 moved 0 
-ok jlpcs/article/view/137 first 65 pages 7 contents 0 moved 0 
-FAIL afs/article/view/80 TimeoutError: Waiting failed: 30000ms exceeded
-ok jlpcs/article/view/59 first 261 pages 21 contents 0 moved 0 
-ok grhas/article/view/119 first 1 pages 8 contents 0 moved 0 
-ok tts/article/view/121 first 19 pages 29 contents 0 moved 0 
-FAIL hndh/article/view/358 TimeoutError: Waiting failed: 30000ms exceeded
-ok grhas/article/view/48 first 65 pages 21 contents 0 moved 0 
-ok grhas/article/view/262 first 29 pages 7 contents 0 moved 0 
-ok healthnexus/article/view/150 first 22 pages 9 contents 0 moved 0 
-ok jlpcs/article/view/58 first 241 pages 20 contents 0 moved 0 
-FAIL rggd/article/view/164 TimeoutError: Waiting failed: 30000ms exceeded
-ok jlpcs/article/view/30 first 1 pages 30 contents 0 moved 0 
-ok tts/article/view/191 first 152 pages 8 contents 0 moved 0 
-ok afs/article/view/162 first 1 pages 6 contents 0 moved 0 
+ok csgs/article/view/258 first 17 pages 8 contents 23 moved 1 
 ok afs/article/view/80 first 3 pages 3 contents 18 moved 0 
-ok hndh/article/view/358 first 1 pages 13 contents 0 moved 0 
-ok rggd/article/view/164 first 10 pages 16 contents 0 moved 0 
-ok grhas/article/view/147 first 14 pages 8 contents 0 moved 0 
+ok healthnexus/article/view/155 first 1 pages 7 contents 14 moved 0 
+ok Silence/article/view/299 first 72 pages 6 contents 7 moved 1 
+ok jlpcs/article/view/329 first 1 pages 8 contents 15 moved 0 
+ok cropt/article/view/335 first 17 pages 10 contents 23 moved 0 
+ok grhas/article/view/252 first 1 pages 7 contents 18 moved 0 
+ok tts/article/view/122 first 5 pages 6 contents 0 moved 0 
+ok afs/article/view/96 first 17 pages 9 contents 77 moved 0 
