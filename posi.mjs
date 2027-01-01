@@ -1,0 +1,9 @@
+// What POSI publishes now for the journals, and how the journals' home pages show it
+import fs from 'fs';import puppeteer from 'puppeteer-core';fs.mkdirSync('pictures',{recursive:true});
+if(+process.argv[2]===0){const J=JSON.parse(fs.readFileSync('designs/posi-codes.json','utf8')),o={};
+ await Promise.all(J.map(async c=>{try{const r=await fetch('https://data.posi.panorama-sg.com/site/v1/journal/'+c+'.json');o[c]=r.ok?await r.json():r.status}catch(e){o[c]=String(e)}}));fs.writeFileSync('pictures/posi-journals.json',JSON.stringify(o));}
+else{const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],protocolTimeout:40000}),log=[];
+ for(const [n,u] of [['home-afs','https://journals.panorama-sg.com/afs'],['home-grhas','https://journals.panorama-sg.com/grhas'],['home-silence','https://journals.panorama-sg.com/Silence'],['home-cropt','https://journals.panorama-sg.com/cropt'],['posi-afs','https://posi.panorama-sg.com/journal/afs/'],['posi-benchmark','https://posi.panorama-sg.com/benchmark/']]){const p=await b.newPage();try{await p.setViewport({width:1440,height:1000});await p.goto(u,{waitUntil:'load',timeout:30000});await new Promise(r=>setTimeout(r,3500));
+  const t=await p.evaluate(()=>[...document.querySelectorAll('.afs-metrics,[data-posi-source],[class*=metric]')].map(e=>e.className+' | '+e.innerText.replace(/\s+/g,' ').slice(0,200)).slice(0,8));log.push(n+' '+JSON.stringify(t));
+  await p.evaluate(()=>{const e=document.querySelector('[data-posi-source],.afs-metrics,[class*=metric]');if(e&&!/posi\.pan/.test(location.host))e.scrollIntoView({block:'center'})});await new Promise(r=>setTimeout(r,800));await p.screenshot({path:'pictures/'+n+'.jpg',type:'jpeg',quality:70,fullPage:n.startsWith('posi')})}catch(e){log.push(n+' '+e)}await p.close()}
+ await b.close();fs.writeFileSync('pictures/posi-log.txt',log.join('\n'))}
