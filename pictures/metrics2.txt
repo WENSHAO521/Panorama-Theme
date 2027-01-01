@@ -7,7 +7,7 @@ ggsr 390 swapped 11 {"n":0,"notes":0,"h":743,"out":0,"wide":0,"hit":0}
 hndh 1440 swapped 11 {"items":["h-index 0","Total Citations 0"],"notes":[],"h":93,"out":0,"wide":0,"hit":0,"help":2,"y":828,"x":0,"w":1440}
 hndh 1024 swapped 11 {"n":2,"notes":0,"h":93,"out":0,"wide":0,"hit":0}
 hndh 390 swapped 11 {"n":2,"notes":0,"h":175,"out":0,"wide":0,"hit":0}
-jlpcs 1440 swapped 11 {"items":["PCS (2026) 0.29","PNCI (2026) 0.23","h-index 3","Total Citations 20"],"notes":["PCS and PNCI are based on 17 articles from 2022–2025. Data: 28 September 2026."],"h":405,"out":0,"wide":0,"hit":0,"help":4,"y":493,"x":0,"w":1440}
+jlpcs 1440 swapped 11 {"items":["PCS (2026) 0.29","PNCI (2026) 0.23","h-index 3","Total Citations 20"],"notes":["PCS and PNCI are based on 17 articles from 2022⁠–⁠2025. Data: 28 September 2026."],"h":405,"out":0,"wide":0,"hit":0,"help":4,"y":493,"x":0,"w":1440}
 jlpcs 1024 swapped 11 {"n":4,"notes":1,"h":627,"out":0,"wide":0,"hit":0}
 jlpcs 390 swapped 11 {"n":4,"notes":1,"h":1102,"out":0,"wide":0,"hit":0}
 pfr 1440 swapped 11 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
