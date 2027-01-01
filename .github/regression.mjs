@@ -111,5 +111,16 @@ for (const [pages,all,own,shown,typed] of [
     assert.deepEqual([last(1),last(8),last(all)],shown,'page numbers of '+pages);
     for (const [text,page] of typed) assert.equal(vm.runInContext('pageOf('+JSON.stringify(text)+')',state),page,pages+' go to '+text);
 }
+// The home page leaves out a two-year figure that counts no articles, and keeps a real zero.
+for (const fixture of fixtures) {
+    const state = {};
+    vm.runInNewContext(snippet(assemble(fixture),'  function citedness(metrics) {','  function plain()'),state);
+    const of = metrics => vm.runInContext('citedness('+JSON.stringify(metrics)+')',state);
+    const statsDate = '2026-12-28T10:36:31.903Z';
+    assert.equal(of({twoYrCitedness:0,statsDate,yearly:[[2025,5,3],[2026,9,30]]}),null,fixture+' nothing to count');
+    assert.equal(of({twoYrCitedness:0,statsDate,yearly:[[2020,0,1],[2024,3,0],[2025,5,3]]}),0,fixture+' real zero');
+    assert.equal(of({twoYrCitedness:0.4,statsDate,yearly:[[2025,5,3]]}),0.4,fixture+' value');
+    assert.equal(of({twoYrCitedness:null,statsDate,yearly:[]}),null,fixture+' no value');
+}
 assert.equal(fixtures.length,24);
 console.log('JS regressions passed in all 24 journals and version-specific viewer paths.');
