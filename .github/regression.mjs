@@ -122,5 +122,7 @@ for (const fixture of fixtures) {
     assert.equal(of({twoYrCitedness:0.4,statsDate,yearly:[[2025,5,3]]}),0.4,fixture+' value');
     assert.equal(of({twoYrCitedness:null,statsDate,yearly:[]}),null,fixture+' no value');
 }
+// The year in the footer follows the calendar.
+for (const fixture of fixtures) assert.doesNotMatch(assemble(fixture),/(?:\u00a9|&copy;) *20\d\d/,fixture+': fixed copyright year');
 assert.equal(fixtures.length,24);
 console.log('JS regressions passed in all 24 journals and version-specific viewer paths.');
