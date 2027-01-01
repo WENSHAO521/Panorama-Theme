@@ -166,8 +166,6 @@
   var STATS = 'https://raw.githubusercontent.com/WENSHAO521/Panorama-Open-Scholarly-Index/master/src/lib/citation-stats.json';
   function numeric(value) { return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)) ? Number(value) : null; }
   // Shown the way international journals do it: the figure, its name and its year; figures without a value are left out.
-  function day(value) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(value || ''); return m ? Number(m[3]) + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m[2] - 1] + ' ' + m[1] : ''; }
-  function dated(data, key) { return Object.assign({}, data.p[key], { pcsDate: data.pcs && data.pcs.date || '' }); }
   function statement(list, id) { return (Array.isArray(list) ? list : []).find(function (item) { return item && item.id === id; }) || null; }
   function given(value) { return value !== null && value !== undefined; }
   // OpenAlex states 0 while a journal has no articles from the two years it counts, which is no result.
@@ -176,10 +174,10 @@
     if (metrics.twoYrCitedness !== 0 || !year || !yearly.length) return metrics.twoYrCitedness;
     return yearly.some(function (row) { return row[1] > 0 && (row[0] === year - 2 || row[0] === year - 3); }) ? 0 : null;
   }
-  function plain() { document.querySelectorAll('.psg-pnci,.psg-metrics-note,.psg-metrics-help').forEach(function (old) { old.remove(); }); }
+  function plain() { document.querySelectorAll('.psg-pnci,.psg-metrics-help').forEach(function (old) { old.remove(); }); }
   function make(tag, name, text) { var node = document.createElement(tag); if (name) node.className = name; if (text) node.textContent = text; return node; }
   function explain(node, metrics) {
-    node.querySelectorAll('.psg-pnci,.psg-metrics-note,.psg-metrics-help').forEach(function (old) { old.remove(); });
+    node.querySelectorAll('.psg-pnci,.psg-metrics-help').forEach(function (old) { old.remove(); });
     var items = node.querySelectorAll('.afs-metric,.jc-posi-stat'), names = '.afs-metric-label,.jc-posi-stat-label', year = metrics.metricYear;
     if (items.length !== 4) return;
     var pnci = items[1].cloneNode(true);
@@ -205,11 +203,6 @@
     });
     var grid = items[0].parentNode, tip = node.querySelector('.afs-metrics-tooltip'), box = tip;
     if (grid.hasAttribute('aria-label')) grid.setAttribute('aria-label', 'Citation metrics by POSI');
-    if (year && metrics.items && (given(metrics.pcs) || given(metrics.pnci))) {
-      var both = given(metrics.pcs) && given(metrics.pnci);
-      var note = make('p', 'psg-metrics-note', (both ? 'PCS and PNCI are' : given(metrics.pcs) ? 'PCS is' : 'PNCI is') + ' based on ' + metrics.items + (metrics.items === 1 ? ' article' : ' articles') + ' from ' + (year - 4) + '\u2060–\u2060' + (year - 1) + '.' + (metrics.dataDate ? ' Data: ' + day(metrics.dataDate) + '.' : ''));
-      (tip ? grid : node).appendChild(note);
-    }
     if (!tip) {
       box = make('details', 'psg-metrics-help');
       box.appendChild(make('summary', '', 'About these metrics'));
@@ -229,10 +222,10 @@
     if (!key) return Promise.resolve(null);
     return json(DATA + 'j/' + shard(key) + '.json').then(function (data) {
       if (!data || !data.p || !data.a) return null;
-      if (data.p[key]) return dated(data, key);
+      if (data.p[key]) return data.p[key];
       var target = data.a[key];
       if (!target) return null;
-      return json(DATA + 'j/' + shard(target) + '.json').then(function (home) { return home && home.p && home.p[target] ? dated(home, target) : null; });
+      return json(DATA + 'j/' + shard(target) + '.json').then(function (home) { return home && home.p && home.p[target] || null; });
     });
   }
   function publish(state) {
@@ -275,8 +268,6 @@
         var pcsStated = statement(recordData.metrics, 'pcs'), pnciStated = statement(recordData.metrics, 'pnci');
         metrics.pnci = numeric(pnciStated && pnciStated.value);
         metrics.metricYear = numeric(pcsStated && pcsStated.metric_year);
-        metrics.items = numeric(pcsStated && pcsStated.items);
-        metrics.dataDate = pcsStated && pcsStated.data_date || '';
         metrics.pcsWindow = indicator && indicator.pcs_window_start_year && indicator.pcs_window_end_year ? indicator.pcs_window_start_year + '-' + indicator.pcs_window_end_year : '';
       }
       if (current) {
@@ -284,8 +275,6 @@
         metrics.pcs = numeric(current.ev && current.ev.pcs);
         metrics.pnci = numeric(current.ev && current.ev.pnci);
         metrics.metricYear = numeric(current.ev && current.ev.y);
-        metrics.items = numeric(current.ev && current.ev.n);
-        metrics.dataDate = current.pcsDate || current.ev && current.ev.snap || '';
         metrics.hIndex = numeric(current.h);
         metrics.totalCitations = numeric(current.c);
         metrics.publications = numeric(current.w);
@@ -1201,7 +1190,7 @@ $(document).ready(function () {
                                 <li><a href="${site.indexing||'#'}">Archiving &amp; Preservation</a></li>
                             </ul></div>
                     </div>
-                    <div class="jc-sd-ft-bottom"><span>© 2026 Panorama Scholarly Group, Berlin, Germany.</span>
+                    <div class="jc-sd-ft-bottom"><span>© ${new Date().getFullYear()} Panorama Scholarly Group, Berlin, Germany.</span>
                         <span class="jc-sd-ft-issn">ISSN: Pending</span>
                         <span>Open Access via <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
                     </div>
@@ -5935,10 +5924,8 @@ body.jc-cprt-site,body.pkp_page_index,body{background:#fff!important;font-family
 .psg-metric-year{font-weight:400!important;white-space:nowrap!important}
 .psg-metrics-line{display:block!important}
 .psg-metrics-line+.psg-metrics-line{margin-top:8px!important}
-.psg-metrics-note{box-sizing:border-box!important;grid-column:1/-1!important;width:auto!important;margin:0!important;padding:0!important;font:400 14px/1.5 var(--psg-text,inherit)!important;letter-spacing:0!important;text-transform:none!important;text-align:left!important;color:#4a525a!important}
 #afs-unified-root .afs-metric.psg-no-metric{display:none!important}
 .pn-metrics .jc-posi-stat.psg-no-metric{display:none!important}.pn-metrics #jc-hm-val.jc-posi-grid{grid-template-rows:none!important;grid-auto-rows:auto!important}
-.pn-metrics .psg-metrics-note{display:block!important;margin:24px 0 0!important;color:var(--pn-soft)!important}
 .pn-metrics .psg-metrics-help{display:block!important;margin:14px 0 0!important;font:400 14px/1.5 var(--psg-text,inherit)!important;letter-spacing:0!important;text-transform:none!important;color:var(--pn-soft)!important}
 .pn-metrics .psg-metrics-help summary{display:list-item!important;width:max-content!important;max-width:100%!important;min-height:24px!important;font-weight:600!important;color:var(--pn-deep)!important;cursor:pointer!important}
 .pn-metrics .psg-metrics-help summary:focus-visible{outline:3px solid var(--psg-accent)!important;outline-offset:3px!important}
