@@ -1,18 +1,18 @@
-cprt 1440 swapped 11 {"items":["2-Yr CitednessN/A","PCSN/A","h-indexN/A","Total CitationsN/A"],"notes":[],"h":0,"out":0,"wide":0,"y":0,"x":0,"w":0}
-cprt 1024 swapped 11 {"n":4,"notes":0,"h":0,"out":0,"wide":0}
-cprt 390 swapped 11 {"n":4,"notes":0,"h":0,"out":0,"wide":0}
-fsss 1440 swapped 11 {"items":["2-Yr CitednessN/APending","PCSN/APending","h-indexN/APending","Total CitationsN/APending"],"notes":[],"h":0,"out":0,"wide":0,"y":0,"x":0,"w":0}
-fsss 1024 swapped 11 {"n":4,"notes":0,"h":0,"out":0,"wide":0}
-fsss 390 swapped 11 {"n":4,"notes":0,"h":0,"out":0,"wide":0}
-hncbt 1440 swapped 11 {"items":["2-Yr CitednessN/APending","PCSN/APending","h-indexN/APending","Total CitationsN/APending"],"notes":[],"h":0,"out":0,"wide":0,"y":0,"x":0,"w":0}
-hncbt 1024 swapped 11 {"n":4,"notes":0,"h":0,"out":0,"wide":0}
-hncbt 390 swapped 11 {"n":4,"notes":0,"h":0,"out":0,"wide":0}
-jesa 1440 swapped 11 {"items":["2-Yr Citedness 0.00","PCS 0.00","PNCI 0.00","h-index 1","Total Citations 2"],"notes":["PCS and PNCI for 2026: 4 articles published in 2022–2025 (small sample), citation data as of 28 September 2026. In PNCI, 1.00 is the average for articles of the same field, year and type. The other figures come from OpenAlex."],"h":124,"out":0,"wide":0,"y":743,"x":0,"w":1440}
-jesa 1024 swapped 11 {"n":5,"notes":1,"h":188,"out":0,"wide":0}
-jesa 390 swapped 11 {"n":5,"notes":1,"h":462,"out":0,"wide":0}
-pemr 1440 swapped 11 {"items":["2-Yr Citedness 0.00","PCS 0.10","PNCI 0.08","h-index 1","Total Citations 3"],"notes":["PCS and PNCI for 2026: 10 articles published in 2022–2025 (small sample), citation data as of 28 September 2026. In PNCI, 1.00 is the average for articles of the same field, year and type. The other figures come from OpenAlex."],"h":402,"out":0,"wide":0,"y":493,"x":0,"w":1440}
-pemr 1024 swapped 11 {"n":5,"notes":1,"h":649,"out":0,"wide":0}
-pemr 390 swapped 11 {"n":5,"notes":1,"h":1220,"out":0,"wide":0}
-ses 1440 swapped 11 {"items":["2-Yr CitednessN/APending","PCSN/APending","h-indexN/APending","Total CitationsN/APending"],"notes":[],"h":0,"out":0,"wide":0,"y":0,"x":0,"w":0}
-ses 1024 swapped 11 {"n":4,"notes":0,"h":0,"out":0,"wide":0}
-ses 390 swapped 11 {"n":4,"notes":0,"h":0,"out":0,"wide":0}
+cprt 1440 swapped 11 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
+cprt 1024 swapped 11 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+cprt 390 swapped 11 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+fsss 1440 swapped 11 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
+fsss 1024 swapped 11 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+fsss 390 swapped 11 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+hncbt 1440 swapped 11 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
+hncbt 1024 swapped 11 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+hncbt 390 swapped 11 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+jesa 1440 swapped 11 {"items":["PCS (2026) 0.00","PNCI (2026) 0.00","h-index 1","Total Citations 2"],"notes":["PCS and PNCI are based on 4 articles from 2022–2025. Data: 28 September 2026."],"h":138,"out":0,"wide":0,"hit":0,"help":4,"y":743,"x":0,"w":1440}
+jesa 1024 swapped 11 {"n":4,"notes":1,"h":138,"out":0,"wide":0,"hit":0}
+jesa 390 swapped 11 {"n":4,"notes":1,"h":306,"out":0,"wide":0,"hit":0}
+pemr 1440 swapped 11 {"items":["PCS (2026) 0.10","PNCI (2026) 0.08","h-index 1","Total Citations 3"],"notes":["PCS and PNCI are based on 10 articles from 2022–2025. Data: 28 September 2026."],"h":405,"out":0,"wide":0,"hit":0,"help":4,"y":493,"x":0,"w":1440}
+pemr 1024 swapped 11 {"n":4,"notes":1,"h":627,"out":0,"wide":0,"hit":0}
+pemr 390 swapped 11 {"n":4,"notes":1,"h":1073,"out":0,"wide":0,"hit":0}
+ses 1440 swapped 11 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
+ses 1024 swapped 11 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+ses 390 swapped 11 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
