@@ -18,7 +18,7 @@ jobs:
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    strategy: {fail-fast: false, matrix: {what: [metrics], part: [0,1,2,3]}}
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {include: [{what: livemetrics, part: 0}, {what: livemetrics, part: 1}, {what: livemetrics, part: 2}, {what: livemetrics, part: 3}, {what: livenumbers, part: 0}, {what: livenumbers, part: 1}, {what: livenumbers, part: 2}, {what: livenumbers, part: 3}, {what: livenumbers, part: 4}, {what: livenumbers, part: 5}]}}
     steps:
       - uses: actions/checkout@v5
       - run: sudo apt-get install -y -qq fonts-noto-cjk > /dev/null; rm -rf pictures && npm install --no-save --no-audit --no-fund puppeteer-core@24 pdfjs-dist@4 && node ${{ matrix.what }}.mjs ${{ matrix.part }}
