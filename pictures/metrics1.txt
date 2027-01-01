@@ -1,18 +1,18 @@
-cprt 1440 swapped 10 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
-cprt 1024 swapped 10 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
-cprt 390 swapped 10 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
-fsss 1440 swapped 10 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
-fsss 1024 swapped 10 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
-fsss 390 swapped 10 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
-hncbt 1440 swapped 10 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
-hncbt 1024 swapped 10 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
-hncbt 390 swapped 10 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
-jesa 1440 swapped 10 {"items":["PCS (2026) 0.00","PNCI (2026) 0.00","h-index 1","Total Citations 2"],"notes":["PCS and PNCI are based on 4 articles from 2022⁠–⁠2025. Data: 28 September 2026."],"h":138,"out":0,"wide":0,"hit":0,"help":4,"y":743,"x":0,"w":1440}
-jesa 1024 swapped 10 {"n":4,"notes":1,"h":138,"out":0,"wide":0,"hit":0}
-jesa 390 swapped 10 {"n":4,"notes":1,"h":306,"out":0,"wide":0,"hit":0}
-pemr 1440 swapped 10 {"items":["PCS (2026) 0.10","PNCI (2026) 0.08","h-index 1","Total Citations 3"],"notes":["PCS and PNCI are based on 10 articles from 2022⁠–⁠2025. Data: 28 September 2026."],"h":405,"out":0,"wide":0,"hit":0,"help":4,"y":493,"x":0,"w":1440}
-pemr 1024 swapped 10 {"n":4,"notes":1,"h":627,"out":0,"wide":0,"hit":0}
-pemr 390 swapped 10 {"n":4,"notes":1,"h":1073,"out":0,"wide":0,"hit":0}
-ses 1440 swapped 10 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
-ses 1024 swapped 10 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
-ses 390 swapped 10 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+cprt 1440 swapped 111 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany.","y":0,"x":0,"w":0}
+cprt 1024 swapped 111 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+cprt 390 swapped 111 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+fsss 1440 swapped 111 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany.","y":0,"x":0,"w":0}
+fsss 1024 swapped 111 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+fsss 390 swapped 111 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+hncbt 1440 swapped 111 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany.","y":0,"x":0,"w":0}
+hncbt 1024 swapped 111 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+hncbt 390 swapped 111 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+jesa 1440 swapped 111 {"items":["PCS (2026) 0.00","PNCI (2026) 0.00","h-index 1","Total Citations 2"],"notes":[],"h":105,"out":0,"wide":0,"hit":0,"help":4,"foot":"© 2027 Panorama Scholarly Group Limited.","y":743,"x":0,"w":1440}
+jesa 1024 swapped 111 {"n":4,"notes":0,"h":105,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+jesa 390 swapped 111 {"n":4,"notes":0,"h":260,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+pemr 1440 swapped 111 {"items":["PCS (2026) 0.10","PNCI (2026) 0.08","h-index 1","Total Citations 3"],"notes":[],"h":402,"out":0,"wide":0,"hit":0,"help":4,"foot":"© 2027 Panorama Scholarly Group Limited.","y":493,"x":0,"w":1440}
+pemr 1024 swapped 111 {"n":4,"notes":0,"h":582,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+pemr 390 swapped 111 {"n":4,"notes":0,"h":1007,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+ses 1440 swapped 111 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany.","y":0,"x":0,"w":0}
+ses 1024 swapped 111 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+ses 390 swapped 111 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}

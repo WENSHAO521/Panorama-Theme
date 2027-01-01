@@ -1,18 +1,18 @@
-csgs 1440 swapped 10 {"items":["h-index 1","Total Citations 1"],"notes":[],"h":88,"out":0,"wide":0,"hit":0,"help":2,"y":957.625,"x":0,"w":1440}
-csgs 1024 swapped 10 {"n":2,"notes":0,"h":88,"out":0,"wide":0,"hit":0}
-csgs 390 swapped 10 {"n":2,"notes":0,"h":170,"out":0,"wide":0,"hit":0}
-grhas 1440 swapped 10 {"items":["PCS (2026) 0.41","PNCI (2026) 0.20","h-index 4","Total Citations 54"],"notes":["PCS and PNCI are based on 37 articles from 2022⁠–⁠2025. Data: 28 September 2026."],"h":378,"out":0,"wide":0,"hit":0,"help":4,"y":2592.25,"x":1000,"w":400}
-grhas 1024 swapped 10 {"n":4,"notes":1,"h":399,"out":0,"wide":0,"hit":0}
-grhas 390 swapped 10 {"n":4,"notes":1,"h":366,"out":0,"wide":0,"hit":0}
-irels 1440 swapped 10 {"items":[],"notes":[],"h":402,"out":0,"wide":0,"hit":0,"help":0,"y":493,"x":0,"w":1440}
-irels 1024 swapped 10 {"n":0,"notes":0,"h":374,"out":0,"wide":0,"hit":0}
-irels 390 swapped 10 {"n":0,"notes":0,"h":886,"out":0,"wide":0,"hit":0}
-jpoii 1440 swapped 10 {"items":[],"notes":[],"h":402,"out":0,"wide":0,"hit":0,"help":0,"y":493,"x":0,"w":1440}
-jpoii 1024 swapped 10 {"n":0,"notes":0,"h":365,"out":0,"wide":0,"hit":0}
-jpoii 390 swapped 10 {"n":0,"notes":0,"h":715,"out":0,"wide":0,"hit":0}
-resonance 1440 swapped 10 {"items":["PCS (2026) 0.00","PNCI (2026) 0.00","h-index 1","Total Citations 1"],"notes":["PCS and PNCI are based on 11 articles from 2022⁠–⁠2025. Data: 28 September 2026."],"h":378,"out":0,"wide":0,"hit":0,"help":4,"y":2758.9375,"x":1000,"w":400}
-resonance 1024 swapped 10 {"n":4,"notes":1,"h":399,"out":0,"wide":0,"hit":0}
-resonance 390 swapped 10 {"n":4,"notes":1,"h":366,"out":0,"wide":0,"hit":0}
-tts 1440 swapped 10 {"items":["PCS (2026) 0.00","PNCI (2026) 0.00","h-index 0","Total Citations 0"],"notes":["PCS and PNCI are based on 13 articles from 2022⁠–⁠2025. Data: 28 September 2026."],"h":378,"out":0,"wide":0,"hit":0,"help":4,"y":2686.515625,"x":1000,"w":400}
-tts 1024 swapped 10 {"n":4,"notes":1,"h":399,"out":0,"wide":0,"hit":0}
-tts 390 swapped 10 {"n":4,"notes":1,"h":366,"out":0,"wide":0,"hit":0}
+csgs 1440 swapped 111 {"items":["h-index 1","Total Citations 1"],"notes":[],"h":88,"out":0,"wide":0,"hit":0,"help":2,"foot":"© 2027 Panorama Scholarly Group Limited.","y":957.625,"x":0,"w":1440}
+csgs 1024 swapped 111 {"n":2,"notes":0,"h":88,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+csgs 390 swapped 111 {"n":2,"notes":0,"h":170,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+grhas 1440 swapped 11 {"items":["PCS (2026) 0.41","PNCI (2026) 0.20","h-index 4","Total Citations 54"],"notes":[],"h":312,"out":0,"wide":0,"hit":0,"help":4,"foot":"© 2027 Panorama Scholarly Group Limited.","y":2592.25,"x":1000,"w":400}
+grhas 1024 swapped 11 {"n":4,"notes":0,"h":312,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+grhas 390 swapped 11 {"n":4,"notes":0,"h":300,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+irels 1440 swapped 111 {"items":[],"notes":[],"h":402,"out":0,"wide":0,"hit":0,"help":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany.","y":493,"x":0,"w":1440}
+irels 1024 swapped 111 {"n":0,"notes":0,"h":374,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+irels 390 swapped 111 {"n":0,"notes":0,"h":886,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+jpoii 1440 swapped 111 {"items":[],"notes":[],"h":402,"out":0,"wide":0,"hit":0,"help":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany.","y":493,"x":0,"w":1440}
+jpoii 1024 swapped 111 {"n":0,"notes":0,"h":365,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+jpoii 390 swapped 111 {"n":0,"notes":0,"h":715,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+resonance 1440 swapped 11 {"items":["PCS (2026) 0.00","PNCI (2026) 0.00","h-index 1","Total Citations 1"],"notes":[],"h":312,"out":0,"wide":0,"hit":0,"help":4,"foot":"© 2027 Panorama Scholarly Group Limited.","y":2758.9375,"x":1000,"w":400}
+resonance 1024 swapped 11 {"n":4,"notes":0,"h":312,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+resonance 390 swapped 11 {"n":4,"notes":0,"h":300,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+tts 1440 swapped 11 {"items":["PCS (2026) 0.00","PNCI (2026) 0.00","h-index 0","Total Citations 0"],"notes":[],"h":312,"out":0,"wide":0,"hit":0,"help":4,"foot":"© 2027 Panorama Scholarly Group Limited.","y":2686.515625,"x":1000,"w":400}
+tts 1024 swapped 11 {"n":4,"notes":0,"h":312,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+tts 390 swapped 11 {"n":4,"notes":0,"h":300,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}

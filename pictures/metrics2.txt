@@ -1,18 +1,18 @@
-cropt 1440 swapped 10 {"items":["h-index 0","Total Citations 0"],"notes":[],"h":402,"out":0,"wide":0,"hit":0,"help":2,"y":493,"x":0,"w":1440}
-cropt 1024 swapped 10 {"n":2,"notes":0,"h":582,"out":0,"wide":0,"hit":0}
-cropt 390 swapped 10 {"n":2,"notes":0,"h":981,"out":0,"wide":0,"hit":0}
-ggsr 1440 swapped 10 {"items":[],"notes":[],"h":402,"out":0,"wide":0,"hit":0,"help":0,"y":493,"x":0,"w":1440}
-ggsr 1024 swapped 10 {"n":0,"notes":0,"h":365,"out":0,"wide":0,"hit":0}
-ggsr 390 swapped 10 {"n":0,"notes":0,"h":743,"out":0,"wide":0,"hit":0}
-hndh 1440 swapped 10 {"items":["h-index 0","Total Citations 0"],"notes":[],"h":93,"out":0,"wide":0,"hit":0,"help":2,"y":828,"x":0,"w":1440}
-hndh 1024 swapped 10 {"n":2,"notes":0,"h":93,"out":0,"wide":0,"hit":0}
-hndh 390 swapped 10 {"n":2,"notes":0,"h":175,"out":0,"wide":0,"hit":0}
-jlpcs 1440 swapped 10 {"items":["PCS (2026) 0.29","PNCI (2026) 0.23","h-index 3","Total Citations 20"],"notes":["PCS and PNCI are based on 17 articles from 2022⁠–⁠2025. Data: 28 September 2026."],"h":405,"out":0,"wide":0,"hit":0,"help":4,"y":493,"x":0,"w":1440}
-jlpcs 1024 swapped 10 {"n":4,"notes":1,"h":627,"out":0,"wide":0,"hit":0}
-jlpcs 390 swapped 10 {"n":4,"notes":1,"h":1102,"out":0,"wide":0,"hit":0}
-pfr 1440 swapped 10 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
-pfr 1024 swapped 10 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
-pfr 390 swapped 10 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
-silence 1440 swapped 10 {"items":["h-index 1","Total Citations 3"],"notes":[],"h":222,"out":0,"wide":0,"hit":0,"help":2,"y":2906.140625,"x":1000,"w":400}
-silence 1024 swapped 10 {"n":2,"notes":0,"h":222,"out":0,"wide":0,"hit":0}
-silence 390 swapped 10 {"n":2,"notes":0,"h":210,"out":0,"wide":0,"hit":0}
+cropt 1440 swapped 111 {"items":["h-index 0","Total Citations 0"],"notes":[],"h":402,"out":0,"wide":0,"hit":0,"help":2,"foot":"© 2027 Panorama Scholarly Group Limited.","y":493,"x":0,"w":1440}
+cropt 1024 swapped 111 {"n":2,"notes":0,"h":582,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+cropt 390 swapped 111 {"n":2,"notes":0,"h":981,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+ggsr 1440 swapped 111 {"items":[],"notes":[],"h":402,"out":0,"wide":0,"hit":0,"help":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany.","y":493,"x":0,"w":1440}
+ggsr 1024 swapped 111 {"n":0,"notes":0,"h":365,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+ggsr 390 swapped 111 {"n":0,"notes":0,"h":743,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+hndh 1440 swapped 111 {"items":["h-index 0","Total Citations 0"],"notes":[],"h":93,"out":0,"wide":0,"hit":0,"help":2,"foot":"© 2027 Panorama Scholarly Group Limited.","y":828,"x":0,"w":1440}
+hndh 1024 swapped 111 {"n":2,"notes":0,"h":93,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+hndh 390 swapped 111 {"n":2,"notes":0,"h":175,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+jlpcs 1440 swapped 111 {"items":["PCS (2026) 0.29","PNCI (2026) 0.23","h-index 3","Total Citations 20"],"notes":[],"h":402,"out":0,"wide":0,"hit":0,"help":4,"foot":"© 2027 Panorama Scholarly Group Limited.","y":493,"x":0,"w":1440}
+jlpcs 1024 swapped 111 {"n":4,"notes":0,"h":582,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+jlpcs 390 swapped 111 {"n":4,"notes":0,"h":1036,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+pfr 1440 swapped 111 {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany.","y":0,"x":0,"w":0}
+pfr 1024 swapped 111 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+pfr 390 swapped 111 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group, Berlin, Germany."}
+silence 1440 swapped 11 {"items":["h-index 1","Total Citations 3"],"notes":[],"h":222,"out":0,"wide":0,"hit":0,"help":2,"foot":"© 2027 Panorama Scholarly Group Limited.","y":2906.140625,"x":1000,"w":400}
+silence 1024 swapped 11 {"n":2,"notes":0,"h":222,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
+silence 390 swapped 11 {"n":2,"notes":0,"h":210,"out":0,"wide":0,"hit":0,"foot":"© 2027 Panorama Scholarly Group Limited."}
