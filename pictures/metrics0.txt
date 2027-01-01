@@ -1,0 +1,18 @@
+afs 1440 swapped 11 {"items":["2-Yr Citedness 0.00","PCS 2.00","PNCI 0.71","h-index 3","Total Citations 33"],"notes":["PCS and PNCI for 2026: 5 articles published in 2022–2025 (small sample), citation data as of 28 September 2026. In PNCI, 1.00 is the average for articles of the same field, year and type. The other figures come from OpenAlex."],"h":124,"out":0,"wide":0,"y":743,"x":0,"w":1440}
+afs 1024 swapped 11 {"n":5,"notes":1,"h":188,"out":0,"wide":0}
+afs 390 swapped 11 {"n":5,"notes":1,"h":462,"out":0,"wide":0}
+cssr 1440 swapped 11 {"items":["2-Yr CitednessN/APending","PCSN/APending","h-indexN/APending","Total CitationsN/APending"],"notes":[],"h":402,"out":0,"wide":0,"y":493,"x":0,"w":1440}
+cssr 1024 swapped 11 {"n":4,"notes":0,"h":365,"out":0,"wide":0}
+cssr 390 swapped 11 {"n":4,"notes":0,"h":715,"out":0,"wide":0}
+healthnexus 1440 swapped 11 {"items":["2-Yr Citedness 0.00","PCS 0.40","PNCI 0.22","h-index 1","Total Citations 3"],"notes":["PCS and PNCI for 2026: 5 articles published in 2022–2025 (small sample), citation data as of 28 September 2026. In PNCI, 1.00 is the average for articles of the same field, year and type. The other figures come from OpenAlex."],"h":112,"out":0,"wide":0,"y":828,"x":0,"w":1440}
+healthnexus 1024 swapped 11 {"n":5,"notes":1,"h":176,"out":0,"wide":0}
+healthnexus 390 swapped 11 {"n":5,"notes":1,"h":450,"out":0,"wide":0}
+jdes 1440 swapped 11 {"items":["2-Yr CitednessN/A","PCSN/A","h-indexN/A","Total CitationsN/A"],"notes":[],"h":0,"out":0,"wide":0,"y":0,"x":0,"w":0}
+jdes 1024 swapped 11 {"n":4,"notes":0,"h":0,"out":0,"wide":0}
+jdes 390 swapped 11 {"n":4,"notes":0,"h":0,"out":0,"wide":0}
+jscc 1440 swapped 11 {"items":["2-Yr Citedness 0.00","PCS N/A","h-index 1","Total Citations 4"],"notes":["PCS for 2026 counts articles published in 2022–2025. This journal has none from those years yet. The other figures come from OpenAlex."],"h":429,"out":0,"wide":0,"y":493,"x":0,"w":1440}
+jscc 1024 swapped 11 {"n":4,"notes":1,"h":627,"out":0,"wide":0}
+jscc 390 swapped 11 {"n":4,"notes":1,"h":1093,"out":0,"wide":0}
+rggd 1440 swapped 11 {"items":["2-Yr Citedness 0.00","PCS 0.00","PNCI 0.00","h-index 0","Total Citations 0"],"notes":["PCS and PNCI for 2026: 3 articles published in 2022–2025 (small sample), citation data as of 28 September 2026. In PNCI, 1.00 is the average for articles of the same field, year and type. The other figures come from OpenAlex."],"h":107,"out":0,"wide":0,"y":989.625,"x":0,"w":1440}
+rggd 1024 swapped 11 {"n":5,"notes":1,"h":171,"out":0,"wide":0}
+rggd 390 swapped 11 {"n":5,"notes":1,"h":445,"out":0,"wide":0}
