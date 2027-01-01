@@ -15,4 +15,4 @@ pfr 1024 swapped 11 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
 pfr 390 swapped 11 {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
 silence 1440 swapped 11 {"items":["h-index 1","Total Citations 3"],"notes":[],"h":222,"out":0,"wide":0,"hit":0,"help":2,"y":2906.140625,"x":1000,"w":400}
 silence 1024 swapped 11 {"n":2,"notes":0,"h":222,"out":0,"wide":0,"hit":0}
-silence 390 swapped 11 {"n":2,"notes":0,"h":300,"out":0,"wide":0,"hit":0}
+silence 390 swapped 11 {"n":2,"notes":0,"h":210,"out":0,"wide":0,"hit":0}
