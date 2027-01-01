@@ -1,0 +1,18 @@
+cprt 1440 script OLD {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
+cprt 1024 script OLD {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+cprt 390 script OLD {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+fsss 1440 script OLD {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
+fsss 1024 script OLD {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+fsss 390 script OLD {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+hncbt 1440 script OLD {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
+hncbt 1024 script OLD {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+hncbt 390 script OLD {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+jesa 1440 script OLD {"items":["2-Yr Citedness 0.00","PCS 0.00","h-index 1","Total Citations 2"],"notes":[],"h":105,"out":0,"wide":0,"hit":0,"help":0,"y":743,"x":0,"w":1440}
+jesa 1024 script OLD {"n":4,"notes":0,"h":105,"out":0,"wide":0,"hit":0}
+jesa 390 script OLD {"n":4,"notes":0,"h":260,"out":0,"wide":0,"hit":0}
+pemr 1440 script OLD {"items":["2-Yr Citedness 0.00","PCS 0.10","h-index 1","Total Citations 3"],"notes":[],"h":402,"out":0,"wide":0,"hit":0,"help":0,"y":493,"x":0,"w":1440}
+pemr 1024 script OLD {"n":4,"notes":0,"h":582,"out":0,"wide":0,"hit":0}
+pemr 390 script OLD {"n":4,"notes":0,"h":1007,"out":0,"wide":0,"hit":0}
+ses 1440 script OLD {"items":[],"notes":[],"h":0,"out":0,"wide":0,"hit":0,"help":0,"y":0,"x":0,"w":0}
+ses 1024 script OLD {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
+ses 390 script OLD {"n":0,"notes":0,"h":0,"out":0,"wide":0,"hit":0}
