@@ -1,0 +1,5 @@
+// What a plain visit to a few page addresses gets
+import puppeteer from 'puppeteer-core';import fs from 'fs';fs.mkdirSync('pictures',{recursive:true});const out=[];
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+for(const u of ['afs','afs/about','afs/about/submissions','afs/article/view/328','Silence','grhas/about','afs/issue/archive']){const p=await b.newPage();try{const r=await p.goto('https://journals.panorama-sg.com/'+u,{waitUntil:'domcontentloaded',timeout:20000});await new Promise(r=>setTimeout(r,2500));out.push(u+' '+r.status()+' mitigated='+r.headers()['cf-mitigated']+' title='+await p.title()+' links='+await p.evaluate(()=>document.links.length+' '+[...document.links].filter(a=>/apc|charge|fee/i.test(a.href+a.textContent)).map(a=>a.href).join(' ')+' | '+document.body.innerText.slice(0,160).replace(/\s+/g,' ')))}catch(e){out.push(u+' '+e)}await p.close()}
+fs.writeFileSync('pictures/look.txt',out.join('\n')+'\n');await b.close();
