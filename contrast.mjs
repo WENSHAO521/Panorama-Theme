@@ -1,0 +1,21 @@
+// Text that is hard to read on the site's own information pages, and the markup of every table heading there
+import puppeteer from 'puppeteer-core';import fs from 'fs';
+fs.mkdirSync('pictures',{recursive:true});const S='https://journals.panorama-sg.com/',PART=+process.argv[2]||0,N=6,log=[],wait=t=>new Promise(r=>setTimeout(r,t));
+const JS=[...new Set(JSON.parse(fs.readFileSync('designs/articles.json','utf8')).map(a=>a.split('/')[0]))].filter((x,i)=>i%N===PART);
+const X=fs.existsSync('designs/tables.json')?JSON.parse(fs.readFileSync('designs/tables.json','utf8')):null,files={};let sw=0;
+const file=u=>files[u]||=fetch(u).then(r=>r.text()).then(t=>{for(const [o,n] of X.swap)if(t.includes(o)){sw++;t=t.replace(o,()=>n)}return t}).catch(()=>{delete files[u];return null});
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],protocolTimeout:30000});let shots=0;
+const scan=()=>{const P=s=>{const m=(s||'').match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]},L=c=>{const f=c.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
+ const bg=e=>{for(;e;e=e.parentElement){const s=getComputedStyle(e);if(s.backgroundImage!=='none')return null;const c=P(s.backgroundColor);if(c.length<4||c[3]>.95)return c}return[255,255,255]};
+ const out=[];for(const e of document.querySelectorAll('.psg-text *, .psg-prose *')){if(!e.offsetWidth||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const g=bg(e);if(!g)continue;const s=getComputedStyle(e),a=L(P(s.color)),z=L(g),r=(Math.max(a,z)+.05)/(Math.min(a,z)+.05);if(r<4.5)out.push(r.toFixed(1)+' '+e.tagName+(e.closest('th')?' in TH':'')+' "'+e.textContent.trim().slice(0,30)+'" '+s.color+' on '+g.join(','))}
+ const t=[...document.querySelectorAll('.psg-text table')].map(t=>{const h=t.querySelector('th'),r=t.querySelector('thead,tr');return'<'+(t.getAttribute('class')||'')+'|'+(t.getAttribute('style')||'')+'> row['+(r?r.tagName+' '+(r.className||'')+' '+(r.getAttribute('style')||'')+' / '+(r.querySelector('tr')?.getAttribute('style')||''):'')+'] th['+(h?(h.className||'')+' '+(h.getAttribute('style')||'')+' bg '+getComputedStyle(h).backgroundColor+' '+getComputedStyle(h).color:'')+']'});
+ return{out,t,n:document.querySelectorAll('.psg-text').length}};
+for(const j of JS){const todo=[S+j+'/about',S+j+'/about/submissions'],seen=new Set(todo);
+ while(todo.length&&seen.size<60){const u=todo.shift(),p=await b.newPage();try{if(X){await p.setRequestInterception(true);p.on('request',async q=>{try{if(/\/panorama\/[0-9a-f]+\.(css|js)/.test(q.url())){const t=await file(q.url());if(t!=null)return await q.respond({status:200,contentType:/\.css/.test(q.url())?'text/css; charset=utf-8':'text/javascript; charset=utf-8',headers:{'access-control-allow-origin':'*'},body:t})}await q.continue()}catch(e){}})}
+  await p.setViewport({width:1280,height:900});await p.goto(u,{waitUntil:'domcontentloaded',timeout:30000});await wait(900);
+  for(const h of await p.evaluate(()=>[...document.querySelectorAll('a[href]')].map(a=>a.href.split(/[#?]/)[0].replace(/\/$/,'')))){const m=h.toLowerCase();if(!m.startsWith((S+j+'/').toLowerCase())||/\/(article|issue|login|user|search|announcement|submission|submissions\/|management|gateway|index|\$\$\$|authordashboard|dashboard|workflow|admin|oai|catalog|citationstylelanguage)\b/.test(m.slice((S+j).length)))if(!/about\/submissions$/.test(m))continue;if(![...seen].some(x=>x.toLowerCase()===m)){seen.add(h);todo.push(h)}}
+  const o=await p.evaluate(scan);if(o.out.length||o.t.length)log.push((o.out.length?'LOW ':'ok ')+u.replace(S,'')+' | '+o.out.slice(0,6).join(' ; ')+(o.out.length>6?' +'+(o.out.length-6):'')+' | '+[...new Set(o.t)].slice(0,4).join(' ## ').slice(0,700));
+  if(o.out.some(x=>/TH/.test(x))&&shots<2||X&&o.t.length&&/row\[THEAD|bg rgb\((?!0, 0, 0, 0)/.test(o.t.join())&&shots<2){shots++;const h=await p.$('.psg-text table');await h.evaluate(e=>e.scrollIntoView({block:'center'}));await wait(300);await p.screenshot({path:'pictures/table-'+(X?'new-':'')+j+'-'+shots+'.jpg',type:'jpeg',quality:75})}
+ }catch(e){log.push('FAIL '+u+' '+String(e).slice(0,100))}await p.close().catch(()=>{})}
+ log.push('pages '+j+' '+seen.size);fs.writeFileSync('pictures/contrast'+PART+'.txt','swapped '+sw+'\n'+log.join('\n')+'\n')}
+await b.close();

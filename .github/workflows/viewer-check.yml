@@ -18,7 +18,7 @@ jobs:
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    strategy: {fail-fast: false, matrix: {what: [authors], part: [0,1,2,3,4,5]}}
+    strategy: {fail-fast: false, matrix: {what: [authors, contrast], part: [0,1,2,3,4,5]}}
     steps:
       - uses: actions/checkout@v5
       - run: sudo apt-get install -y -qq fonts-noto-cjk > /dev/null; rm -rf pictures && npm install --no-save --no-audit --no-fund puppeteer-core@24 pdfjs-dist@4 && node ${{ matrix.what }}.mjs ${{ matrix.part }}
