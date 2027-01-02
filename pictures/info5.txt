@@ -1,0 +1,20 @@
+swapped 14
+ok Resonance/dialogues-interviews 1 | 
+ok Resonance/the-score-page 1 | 
+ok csgs/article-types 1 | 
+LOW afs/plagiarism-policy 1 | 4.2 A "Download AI Usage Disclosure F" rgb(40, 127, 163) on 241,247,250 ; 4.2 A "afs@panorama-sg.com" rgb(40, 127, 163) on 241,247,250
+ok ggsr/data-integrity 1 | 
+ok ggsr/ai-policy 1 | 
+ok ggsr/preprints 1 | 
+ok grhas/retraction-policy 1 | 
+ok hndh/publisher 1 | 
+LOW irels/education-policy-leadership-governance 1 | 4.2 H2 "Scope of the Section" rgb(79, 127, 122) on 245,248,247
+ok jlpcs/apa-7-reference-style 1 | 
+LOW jesa/author-guidelines 1 | 4.4 A "Publication Policies" rgb(8, 126, 139) on 241,247,249
+ok jlpcs/double-blind-review-policy 1 | 
+ok jlpcs/research-integrity 1 | 
+ok jscc/review-process 1 | 
+ok pemr/manuscript-template 1 | 
+ok pfr/publication-information 1 | 
+ok ses/conflict-of-interest-policy 1 | 
+ok tts/reviewer-guidelines 1 | 

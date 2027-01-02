@@ -1,0 +1,19 @@
+swapped 13
+ok Silence/peer-review-process 1 | 
+ok Resonance/peer-review-process 1 | 
+ok csgs/retraction-policy 1 | 
+ok cprt/author-guidelines 1 | 
+ok ggsr/authorship 1 | 
+ok ggsr/editorial-policies 1 | 
+ok ggsr/research-integrity 1 | 
+ok hncbt/apcs 1 | 
+LOW irels/open-access-policy 1 | 4.2 A "Creative Commons Attribution 4" rgb(79, 127, 122) on 245,248,247
+LOW irels/author-guidelines 1 | 4.2 P "USD 300" rgb(79, 127, 122) on 245,248,247 ; 4.2 A "https://journals.panorama-sg.c" rgb(79, 127, 122) on 245,248,247
+ok jlpcs/article-types 1 | 
+LOW jesa/from-the-editors 1 | 4.4 A "Peer Review Process" rgb(8, 126, 139) on 241,247,249
+ok jlpcs/journal-information 1 | 
+ok jpoii/apcs 1 | 
+ok pemr/citation-style 1 | 
+ok pemr/research-areas 1 | 
+ok ses/review-criteria 1 | 
+ok rggd/peer-review-process 1 | 

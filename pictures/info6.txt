@@ -1,0 +1,19 @@
+swapped 11
+LOW Resonance/editorial-board 1 | 2.8 SPAN "▸" rgb(181, 148, 97) on 255,255,255 ; 2.8 SPAN "▸" rgb(181, 148, 97) on 255,255,255 ; 2.8 SPAN "▸" rgb(181, 148, 97) on 255,255,255 ; 2.8 SPAN "▸" rgb(181, 148, 97) on 255,255,255 ; 2.8 SPAN "▸" rgb(181, 148, 97) on 255,255,255 ; 2.8 SPAN "▸" rgb(181, 148, 97) on 255,255,255 ; 2.8 SPAN "▸" rgb(181, 148, 97) on 255,255,255 ; 2.8 SPAN "▸" rgb(181, 148, 97) on 255,255,255 ; 2.8 SPAN "▸" rgb(181, 148, 97) on 255,255,255 ; 2.8 SPAN "▸" rgb(181, 148, 97) on 255,255,255 ; 2.8 SPAN "▸" rgb(181, 148, 97) on 255,255,255 ; 2.8 SPAN "▸" rgb(181, 148, 97) on 255,255,255
+ok Resonance/timeless-resonance-east-west-music-review 1 | 
+ok csgs/author-guidelines 1 | 
+LOW afs/publication-information 1 | 4.3 A "3053-4011" rgb(40, 127, 163) on 247,250,252 ; 4.3 A "Panorama Scholarly Group" rgb(40, 127, 163) on 247,250,252 ; 4.3 A "https://journals.panorama-sg.c" rgb(40, 127, 163) on 247,250,252 ; 4.2 A "Hong Kong Companies Registry’s" rgb(40, 127, 163) on 241,247,250
+ok ggsr/apcs 1 | 
+ok ggsr/digital-preservation 1 | 
+ok ggsr/publication-ethics 1 | 
+ok grhas/review-process 1 | 
+LOW irels/Impressum 1 | 4.2 P "IRELS Editorial Office" rgb(79, 127, 122) on 245,248,247 ; 4.2 A "irels@panorama-sg.com" rgb(79, 127, 122) on 245,248,247
+LOW irels/foundations-of-education 1 | 4.2 H2 "Scope of the Section" rgb(79, 127, 122) on 245,248,247
+ok jlpcs/apc-waiver-policy 1 | 
+LOW jesa/copyright-licensing 1 | 4.4 A "Open Access Policy" rgb(8, 126, 139) on 241,247,249 ; 4.4 A "Submission Guidelines" rgb(8, 126, 139) on 241,247,249 ; 4.4 A "Publication Policies" rgb(8, 126, 139) on 241,247,249
+ok jlpcs/review-timeline 1 | 
+ok jlpcs/editorial-decision-process 1 | 
+ok pemr/article-processing-charge 1 | 
+ok pemr/open-access-statement 1 | 
+ok ses/corrections-and-retractions 1 | 
+ok pfr/review-process 1 | 

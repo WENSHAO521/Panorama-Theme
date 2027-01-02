@@ -1,0 +1,19 @@
+swapped 13
+ok Resonance/performance-notes 1 | 
+ok Silence/publication-information 1 | 
+ok csgs/review-process 1 | 
+ok cprt/complaints-appeals 1 | 
+ok ggsr/expressions-of-concern 1 | 
+ok ggsr/authorship-credit 1 | 
+ok ggsr/retractions 1 | 
+ok hncbt/journal-information 1 | 
+LOW irels/authorship-contribution-policy 1 | 4.2 P "Authorship and Editorial Enqui" rgb(79, 127, 122) on 245,248,247 ; 4.2 A "irels@panorama-sg.com" rgb(79, 127, 122) on 245,248,247
+LOW irels/plagiarism-policy 1 | 4.2 P "20% Maximum" rgb(79, 127, 122) on 245,248,247 ; 4.2 P "Editorial Contact" rgb(79, 127, 122) on 245,248,247 ; 4.2 A "irels@panorama-sg.com" rgb(79, 127, 122) on 245,248,247
+LOW jesa/open-access-policy 1 | 4.4 A "issue archives" rgb(8, 126, 139) on 241,247,249
+ok jlpcs/authorship-contributorship 1 | 
+ok jlpcs/manuscript-template 1 | 
+ok jpoii/article-types 1 | 
+ok pemr/conflict-of-interest 1 | 
+ok pemr/retraction-and-correction-policy 1 | 
+ok rggd/publication-information 1 | 
+ok ses/reviewer-guidelines 1 | 

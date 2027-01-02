@@ -1,0 +1,20 @@
+swapped 15
+ok Resonance/ai-use-policy 1 | 
+ok Resonance/review-criteria 1 | 
+ok cprt/publication-information 1 | 
+LOW afs/author-ethics-guidelines 1 | 4.2 A "Submission Template" rgb(40, 127, 163) on 241,247,250 ; 4.2 A "Download AI Usage Disclosure F" rgb(40, 127, 163) on 241,247,250 ; 4.2 A "afs@panorama-sg.com" rgb(40, 127, 163) on 241,247,250
+ok fsss/authorship-and-contributorship 1 | 
+ok ggsr/competing-interests 1 | 
+ok ggsr/manuscript-preparation 1 | 
+ok grhas/apc-policy-schedule 1 | 
+ok hndh/author-guidelines 1 | 
+LOW irels/data-availability-reproducibility-policy 1 | 4.2 P "Research Data and Editorial En" rgb(79, 127, 122) on 245,248,247 ; 4.2 A "irels@panorama-sg.com" rgb(79, 127, 122) on 245,248,247
+LOW irels/stem-health-professional-education 1 | 4.2 H2 "Scope of the Section" rgb(79, 127, 122) on 245,248,247
+ok jlpcs/copyright-licensing 1 | 
+ok jesa/publication-information 1 | 
+ok jlpcs/plagiarism-similarity-check 1 | 
+ok jscc/article-types 1 | 
+ok pemr/editorial-decision-criteria 1 | 
+ok pfr/apc-waiver-policy 1 | 
+ok ses/archiving-and-preservation 1 | 
+ok tts/doi-policy 1 | 

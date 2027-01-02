@@ -1,0 +1,19 @@
+swapped 12
+ok Silence/author-guidelines 1 | 
+ok Resonance/open-access-policy 1 | 
+ok cprt/article-types 1 | 
+ok ggsr/author-guidelines 1 | 
+ok csgs/publication-information 1 | 
+ok ggsr/editor-reviewer-coi 1 | 
+ok ggsr/research-data 1 | 
+LOW irels/article-processing-charges-apcs 1 | 4.2 P "USD 300" rgb(79, 127, 122) on 245,248,247 ; 4.2 A "irels@panorama-sg.com" rgb(79, 127, 122) on 245,248,247
+ok grhas/waiver-policy 1 | 
+LOW irels/learning-sciences-educational-psychology 1 | 4.2 H2 "Scope of the Section" rgb(79, 127, 122) on 245,248,247
+ok jlpcs/article-processing-charges-apc 1 | 
+ok jesa/faqs 1 | 
+ok jlpcs/instructions-for-authors 1 | 
+ok jlpcs/special-issue-review-policy 1 | 
+ok pemr/author-guidelines 1 | 
+ok pemr/plagiarism-policy 1 | 
+ok ses/publication-ethics 1 | 
+ok rggd/evaluation-criteria 1 | 

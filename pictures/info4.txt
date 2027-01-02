@@ -1,0 +1,20 @@
+swapped 15
+ok Resonance/corrections-and-retractions 1 | 
+ok Resonance/style-guide 1 | 
+LOW afs/ethics-malpractice 1 | 4.2 A "Committee on Publication Ethic" rgb(40, 127, 163) on 241,247,250
+ok csgs/apc-waiver-policy 1 | 
+ok ggsr/corrections 1 | 
+ok fsss/waiver-and-discount-policy 1 | 
+ok ggsr/plagiarism 1 | 
+ok hndh/publication-frequency 1 | 
+ok grhas/publication-information 1 | 
+LOW jesa/article-processing-charges-apcs 1 | 4.4 A "Peer Review Process" rgb(8, 126, 139) on 241,247,249
+LOW irels/editorial-policies 1 | 4.2 H2 "Editorial Independence" rgb(79, 127, 122) on 245,248,247
+ok jlpcs/ai-use-policy 1 | 
+ok jlpcs/doi-metadata 1 | 
+ok jlpcs/repository-policy 1 | 
+ok jscc/publication-information 1 | 
+ok pemr/language-and-editing-requirements 1 | 
+ok pfr/peer-review-process 1 | 
+ok tts/publication-information 1 | 
+ok ses/complaints-and-appeals 1 | 

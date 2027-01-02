@@ -1,0 +1,21 @@
+swapped 14
+sample a rgb(255, 255, 255) | b rgb(34, 34, 34) | c rgb(255, 255, 255) | d rgb(255, 255, 255) | e rgb(34, 34, 34) | f rgb(34, 34, 34)
+ok Resonance/research-articles 1 | 
+ok HealthNexus/review-process 1 | 
+LOW afs/apc-waiver-policy 1 | 4.2 A "open-access" rgb(40, 127, 163) on 241,247,250
+ok cprt/peer-review-process 1 | 
+ok fsss/article-types 1 | 
+ok ggsr/collections 1 | 
+ok ggsr/journal-information 1 | 
+ok ggsr/waivers-discounts 1 | 
+ok hncbt/reporting-guidelines 1 | 
+LOW irels/curriculum-teaching-pedagogical-design 1 | 4.2 H2 "Scope of the Section" rgb(79, 127, 122) on 245,248,247
+LOW irels/retraction-correction-policy 1 | 4.2 P "Post-Publication Ethics and Ed" rgb(79, 127, 122) on 245,248,247 ; 4.2 A "irels@panorama-sg.com" rgb(79, 127, 122) on 245,248,247
+LOW jesa/privacy-policy 1 | 2.8 SPAN "01." rgb(230, 126, 34) on 255,255,255 ; 2.8 SPAN "02." rgb(230, 126, 34) on 255,255,255 ; 2.8 SPAN "03." rgb(230, 126, 34) on 255,255,255 ; 2.8 SPAN "04." rgb(230, 126, 34) on 255,255,255 ; 2.8 SPAN "05." rgb(230, 126, 34) on 255,255,255 ; 2.8 SPAN "06." rgb(230, 126, 34) on 255,255,255 ; 2.8 SPAN "07." rgb(230, 126, 34) on 255,255,255 ; 2.8 SPAN "08." rgb(230, 126, 34) on 255,255,255
+ok jlpcs/conflict-of-interest 1 | 
+ok jlpcs/peer-review-process 1 | 
+ok jscc/apc-waiver-policy 1 | 
+ok pemr/data-availability-policy 1 | 
+ok pemr/reviewer-guidelines 1 | 
+ok ses/apc-waiver-policy 1 | 
+ok tts/confidentiality-ethics 1 | 

@@ -1,0 +1,20 @@
+swapped 16
+ok Resonance/archiving-preservation 1 | 
+ok Resonance/sound-archives-fieldwork-and-memory 1 | 
+ok cprt/review-process 1 | 
+LOW afs/copyright-licensing 1 | 4.2 A "Creative Commons Attribution 4" rgb(40, 127, 163) on 241,247,250
+ok ggsr/complaints-appeals 1 | 
+ok fsss/citation-and-reference-style 1 | 
+ok ggsr/open-access 1 | 
+ok grhas/author-guidelines 1 | 
+ok hndh/citation-and-reference-style 1 | 
+LOW irels/digital-education-educational-technology 1 | 4.2 H2 "Scope of the Section" rgb(79, 127, 122) on 245,248,247
+ok jdes/publisher-information 1 | 
+ok jesa/publication-policies 1 | 
+ok jlpcs/corrections-retractions-expressions-of-concern 1 | 
+ok jlpcs/publication-ethics 1 | 
+ok jscc/peer-review-process 1 | 
+ok pemr/formatting-requirements 1 | 
+ok pfr/article-types 1 | 
+ok ses/article-types 1 | 
+ok tts/peer-review-policy 1 | 

@@ -1,0 +1,19 @@
+swapped 11
+ok Resonance/how-to-review 1 | 
+ok Resonance/voices-now-contemporary-soundscapes 1 | 
+LOW afs/reviewer-guidelines 1 | 4.2 A "Peer Review Process" rgb(40, 127, 163) on 241,247,250 ; 4.3 A "afs@panorama-sg.com" rgb(40, 127, 163) on 247,250,252
+ok csgs/peer-review-process 1 | 
+ok ggsr/article-types 1 | 
+ok ggsr/duplicate-publication 1 | 
+ok ggsr/publication-process 1 | 
+ok grhas/reviewer-guidelines 1 | 
+LOW irels/aims-scope 1 | 4.2 H2 "Scope Areas" rgb(79, 127, 122) on 245,248,247
+LOW irels/journal-history 1 | 4.2 H2 "Founding Vision" rgb(79, 127, 122) on 245,248,247
+ok jesa/editorial-board 1 | 
+ok jlpcs/archiving-digital-preservation 1 | 
+ok jlpcs/human-subjects-informed-consent 1 | 
+ok jlpcs/reviewer-guidelines 1 | 
+ok pemr/article-types 1 | 
+ok pemr/peer-review-process 1 | 
+ok rggd/apc-policy 1 | 
+ok ses/peer-review-process 1 | 

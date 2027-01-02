@@ -1,0 +1,19 @@
+swapped 13
+ok Resonance/publication-information 1 | 
+LOW afs/aims-scope 1 | 4.3 A "Submission Guidelines" rgb(40, 127, 163) on 247,250,252 ; 4.3 A "Peer Review Process" rgb(40, 127, 163) on 247,250,252 ; 4.3 A "APC & Waiver Policy" rgb(40, 127, 163) on 247,250,252
+ok fsss/article-processing-charge 1 | 
+ok cprt/corrections-policy 1 | 
+ok ggsr/citation-ethics 1 | 
+ok ggsr/funding 1 | 
+ok ggsr/special-issue-policy 1 | 
+ok hncbt/ownership-management 1 | 
+LOW irels/conflicts-of-interest 1 | 4.2 H3 "Interests Requiring Considerat" rgb(79, 127, 122) on 245,248,247 ; 4.2 P "IRELS Editorial Office" rgb(79, 127, 122) on 245,248,247 ; 4.2 A "irels@panorama-sg.com" rgb(79, 127, 122) on 245,248,247
+LOW irels/publication-ethics-malpractice-statement 1 | 4.2 P "Publication Ethics and Editori" rgb(79, 127, 122) on 245,248,247 ; 4.2 A "irels@panorama-sg.com" rgb(79, 127, 122) on 245,248,247
+ok jlpcs/complaints-appeals 1 | 
+ok jesa/peer-review-process 1 | 
+ok jlpcs/open-access-policy 1 | 
+ok jpoii/journal-information 1 | 
+ok pemr/review-timeline 1 | 
+ok pemr/copyright-and-licensing 1 | 
+ok tts/article-processing-charge-apc 1 | 
+ok ses/ai-and-research-integrity-policy 1 | 

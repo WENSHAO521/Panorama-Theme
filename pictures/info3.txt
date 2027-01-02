@@ -1,0 +1,20 @@
+swapped 15
+ok Resonance/article-processing-charges-apc 1 | 
+ok Resonance/special-issues-content-review 1 | 
+LOW cropt/publication-information 1 | 4.3 SPAN in TH "期刊名称" rgb(109, 116, 128) on 247,245,241 ; 4.3 SPAN in TH "期刊缩写" rgb(109, 116, 128) on 247,245,241 ; 4.3 SPAN in TH "电子国际标准连续出版物号" rgb(109, 116, 128) on 247,245,241 ; 4.3 SPAN in TH "所属出版品牌" rgb(109, 116, 128) on 247,245,241 ; 4.3 SPAN in TH "出版集团" rgb(109, 116, 128) on 247,245,241 ; 4.3 SPAN in TH "法律出版主体" rgb(109, 116, 128) on 247,245,241 ; 4.3 SPAN in TH "出版商商业登记号码" rgb(109, 116, 128) on 247,245,241 ; 4.3 SPAN in TH "注册司法管辖区" rgb(109, 116, 128) on 247,245,241 ; 4.3 SPAN in TH "出版主体成立日期" rgb(109, 116, 128) on 247,245,241 ; 4.3 SPAN in TH "出版商通讯地址" rgb(109, 116, 128) on 247,245,241 ; 4.3 SPAN in TH "出版地" rgb(109, 116, 128) on 247,245,241 ; 4.3 SPAN in TH "编辑部" rgb(109, 116, 128) on 247,245,241
+LOW afs/editorial-board 1 | 3.7 SPAN "Assistant Editor" rgb(255, 255, 255) on 67,141,172
+ok ggsr/copyright-licensing 1 | 
+ok fsss/reporting-guidelines 1 | 
+ok ggsr/peer-review 1 | 
+ok grhas/publication-ethics 1 | 
+ok hndh/manuscript-template 1 | 
+LOW irels/editorial-board 1 | 3.0 SPAN "Youth Editorial Board Member" rgb(255, 255, 255) on 23,162,184
+ok jesa/aims-scope 1 | 
+ok jesa/publication-timeline 1 | 
+ok jlpcs/data-availability-reproducibility 1 | 
+ok jlpcs/publication-process 1 | 
+ok pemr/journal-information 1 | 
+ok jscc/plagiarism-policy 1 | 
+ok ses/author-guidelines 1 | 
+LOW pfr/author-guidelines 1 | 4.5 CAPTION "Recommended manuscript lengths" rgb(119, 119, 119) on 255,255,255
+ok tts/peer-review-process 1 | 
