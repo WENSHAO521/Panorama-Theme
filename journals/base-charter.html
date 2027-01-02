@@ -2959,13 +2959,17 @@ body{border-top:6px solid var(--psg-brand)!important}
   function lighten(scope){
     function rgb(v){return !v?[]:/^rgb/.test(v)?v.match(/[\d.]+/g).map(Number):[0,0,0,.5];}
     function light(c){var l=c.slice(0,3).map(function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*l[0]+.7152*l[1]+.0722*l[2];}
-    [].forEach.call(scope.querySelectorAll('*'),function(e){
-      if(![].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim();}))return;
+    function unreadable(e){
       for(var b=e,ground=[];b&&b!==scope&&(ground.length<3||ground[3]===0);b=b.parentElement)ground=rgb(getComputedStyle(b).backgroundColor);
-      if(ground.length<3||ground[3]<1)return; /* nothing there, or something shows through it */
-      var g=light(ground),ink=rgb(getComputedStyle(e).color);
-      if(g<.18&&(Math.max(light(ink),g)+.05)/(Math.min(light(ink),g)+.05)<4.5)e.style.setProperty('color','#fff','important');
-    });
+      if(ground.length<3||ground[3]<1)return false; /* nothing there, or something shows through it */
+      var g=light(ground),ink=light(rgb(getComputedStyle(e).color));
+      return g<.18&&(Math.max(ink,g)+.05)/(Math.min(ink,g)+.05)<4.5;
+    }
+    var texts=[].filter.call(scope.querySelectorAll('*'),function(e){return[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim();});})
+      .map(function(e){return{e:e,ink:getComputedStyle(e).color,white:unreadable(e)};});
+    texts.forEach(function(t){if(t.white)t.e.style.setProperty('color','#fff','important');});
+    /* what stands on a light ground inside a dark box keeps the colour it had */
+    texts.forEach(function(t){if(!t.white&&getComputedStyle(t.e).color!==t.ink)t.e.style.setProperty('color',t.ink,'important');});
   }
 
   /* Inline styles in the editor content decide widths, sizes and alignment page
