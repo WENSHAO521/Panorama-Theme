@@ -2540,8 +2540,10 @@ body.psg-article-on :is(#jc-series-main,#jc-page-shell){display:none!important}
 .psg-article .psg-places{margin-top:8px!important}
 .psg-article .psg-places p{font:400 16px/1.65 var(--psg-text)!important;color:var(--psg-on)!important}
 .psg-article .psg-places sup{margin:0 5px 0 0!important}
-.psg-article .psg-places a{font:inherit!important;color:inherit!important;text-decoration:none!important;overflow-wrap:anywhere!important}
-.psg-article .psg-places a:hover{text-decoration:underline!important;text-underline-offset:4px!important}
+.psg-article .psg-contact{display:inline-block!important;margin:0 0 0 7px!important;line-height:1!important;vertical-align:-.1em!important}
+.psg-article .psg-contact svg{display:block!important;width:18px!important;height:18px!important}
+@media screen{.psg-article .psg-in-print{display:none!important}}
+@media print{.psg-article .psg-contact{display:none!important}}
 .psg-article .psg-issue-head .psg-facts{margin-top:26px!important;gap:14px 44px!important}
 .psg-article .psg-issue-head .psg-issue-links{margin-top:30px!important}
 .psg-article .psg-author-open{display:inline!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;text-align:left!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:5px!important;cursor:pointer!important}
@@ -2953,6 +2955,23 @@ body{border-top:6px solid var(--psg-brand)!important}
   }
   function twoColumns(main,side){var w=el('div','psg-columns');main.parentNode.insertBefore(w,main);w.appendChild(main);w.appendChild(side);return w;}
 
+  /* The editor may put text on a dark ground (a table heading, a contact box). Where the theme's own dark text lands there, it turns white. */
+  function lighten(scope){
+    function rgb(v){return !v?[]:/^rgb/.test(v)?v.match(/[\d.]+/g).map(Number):[0,0,0,.5];}
+    function light(c){var l=c.slice(0,3).map(function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*l[0]+.7152*l[1]+.0722*l[2];}
+    function unreadable(e){
+      for(var b=e,ground=[];b&&b!==scope&&(ground.length<3||ground[3]===0);b=b.parentElement)ground=rgb(getComputedStyle(b).backgroundColor);
+      if(ground.length<3||ground[3]<1)return false; /* nothing there, or something shows through it */
+      var g=light(ground),ink=light(rgb(getComputedStyle(e).color));
+      return g<.18&&(Math.max(ink,g)+.05)/(Math.min(ink,g)+.05)<4.5;
+    }
+    var texts=[].filter.call(scope.querySelectorAll('*'),function(e){return[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim();});})
+      .map(function(e){return{e:e,ink:getComputedStyle(e).color,white:unreadable(e)};});
+    texts.forEach(function(t){if(t.white)t.e.style.setProperty('color','#fff','important');});
+    /* what stands on a light ground inside a dark box keeps the colour it had */
+    texts.forEach(function(t){if(!t.white&&getComputedStyle(t.e).color!==t.ink)t.e.style.setProperty('color',t.ink,'important');});
+  }
+
   /* Inline styles in the editor content decide widths, sizes and alignment page
      by page; these are the ones that make pages disagree with each other. */
   function tidy(scope){
@@ -2965,6 +2984,7 @@ body{border-top:6px solid var(--psg-brand)!important}
       if(/^(P|LI|TD|TH|DIV|A|STRONG|SPAN|CAPTION)$/.test(e.tagName)&&parseFloat(s.fontSize)<14&&/px/.test(s.fontSize))s.setProperty('font-size','14px','important');
     });
     [].forEach.call(scope.querySelectorAll('table'),function(t){if(t.parentNode.classList.contains('psg-table'))return;var w=el('div','psg-table');t.parentNode.insertBefore(w,t);w.appendChild(t);});
+    lighten(scope);
   }
 
   function fixLinks(){[].forEach.call(document.querySelectorAll('a[href]'),function(a){
@@ -3266,28 +3286,25 @@ body{border-top:6px solid var(--psg-brand)!important}
     if(matchMedia('(max-width:760px)').matches)bioBox.showModal();else if(bioBox.showPopover)bioBox.showPopover();else bioBox.show();
     bioBox.scrollTop=0;x.focus({preventScroll:true});
   }
+  /* Only the names stand on the page. Affiliations, e-mail and the rest open with a name; print shows them under the names. */
   function people(list){
-    var all=[],box=el('div','psg-people'),line=el('p','psg-authors'),many=list.length>3;
+    var all=[],box=el('div','psg-people'),line=el('p','psg-authors');
     list.forEach(function(a){a.places.forEach(function(p){if(all.indexOf(p)<0)all.push(p);});});
     list.forEach(function(a,i){
-      var s=el('span','psg-author'),open=a.bio||a.works.length,t=el(open?'button':'span',open?'psg-author-open':'');t.textContent=a.name;s.appendChild(t);
+      var s=el('span','psg-author'),open=a.bio||a.works.length||a.places.length||a.orcid||a.main&&a.mail,t=el(open?'button':'span',open?'psg-author-open':'');t.textContent=a.name;s.appendChild(t);
       if(open){t.type='button';t.title='About '+a.name;t.setAttribute('aria-haspopup','dialog');t.setAttribute('aria-expanded','false');t.addEventListener('click',function(){bioOpen(a,t);});}
+      if(a.main&&list.length>1){var c=el('span','psg-contact','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6.5L21 7"/></svg>');c.setAttribute('role','img');c.setAttribute('aria-label','Corresponding author');c.title='Corresponding author';s.appendChild(c);}
       var marks=(all.length>1?a.places.map(function(p){return all.indexOf(p)+1;}):[]).concat(a.main&&list.length>1?['*']:[]);
-      if(marks.length)row(s,'sup','',marks.join(','));
+      if(marks.length)row(s,'sup','psg-in-print',marks.join(','));
       if(a.orcid){var o=link(a.orcid,'iD','psg-orcid');o.setAttribute('aria-label','ORCID record of '+a.name);o.target='_blank';o.rel='noopener';s.appendChild(o);}
       if(i<list.length-1)s.appendChild(document.createTextNode(','));
       line.appendChild(s);line.appendChild(document.createTextNode(' '));
     });
     box.appendChild(line);
-    var more=el('div','psg-places'),ror={};list.forEach(function(a){for(var k in a.ror)ror[k]=a.ror[k];});
-    all.forEach(function(p,i){var r=el('p');if(all.length>1)row(r,'sup','',String(i+1));if(ror[p]){var l=link(ror[p],p);l.target='_blank';l.rel='noopener';r.appendChild(l);}else r.appendChild(document.createTextNode(p));more.appendChild(r);});
-    list.filter(function(a){return a.main;}).forEach(function(a){var m=mailLink(document,a);if(!m&&list.length<2)return;var r=el('p');if(list.length>1)row(r,'sup','','*');r.appendChild(document.createTextNode((list.length>1?'Corresponding author: '+a.name:'Contact')+(m?(list.length>1?', ':': '):'')));if(m)r.appendChild(m);more.appendChild(r);});
-    if(!more.children.length)return box;
-    if(many){
-      var b=el('button','psg-more-text');b.type='button';b.setAttribute('aria-expanded','false');b.textContent='Show affiliations';more.hidden=true;more.id='psg-places';b.setAttribute('aria-controls','psg-places');
-      b.addEventListener('click',function(){more.hidden=!more.hidden;b.setAttribute('aria-expanded',String(!more.hidden));b.textContent=more.hidden?'Show affiliations':'Hide affiliations';});box.appendChild(b);
-    }
-    box.appendChild(more);return box;
+    var more=el('div','psg-places psg-in-print');
+    all.forEach(function(p,i){var r=el('p');if(all.length>1)row(r,'sup','',String(i+1));r.appendChild(document.createTextNode(p));more.appendChild(r);});
+    list.filter(function(a){return a.main;}).forEach(function(a){var m=mailLink(document,a);if(!m&&list.length<2)return;var r=el('p');if(list.length>1)row(r,'sup','','*');r.appendChild(document.createTextNode((list.length>1?'Corresponding author: '+a.name:'Contact')+(m?(list.length>1?', ':': ')+m.textContent:'')));more.appendChild(r);});
+    if(more.children.length)box.appendChild(more);return box;
   }
   function related(doc,sel,skip){return [].map.call(doc.querySelectorAll(sel+' li'),function(li){
     var a=li.querySelector('a[href*="/article/view/"]'),i=li.querySelector('a[href*="/issue/view/"]');if(!a)return null;
