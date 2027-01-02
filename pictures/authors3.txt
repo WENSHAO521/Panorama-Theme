@@ -1,0 +1,32 @@
+swapped js 9 css 9
+ok cropt/article/view/317 200 authors 3 open 3 mails 1 icons 1 places 3 
+ok cropt/article/view/363 200 authors 2 open 2 mails 1 icons 1 places 2 
+ok rggd/article/view/164 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok jscc/article/view/290 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok jlpcs/article/view/329 200 authors 4 open 4 mails 1 icons 1 places 4 
+ok jlpcs/article/view/133 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok jlpcs/article/view/64 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok pemr/article/view/63 200 authors 2 open 2 mails 1 icons 1 places 2 
+ok pemr/article/view/108 200 authors 2 open 2 mails 1 icons 1 places 2 
+ok jlpcs/article/view/195 200 authors 4 open 4 mails 1 icons 1 places 4 
+ok pemr/article/view/94 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok pemr/article/view/85 200 authors 3 open 3 mails 1 icons 1 places 3 
+ok jlpcs/article/view/60 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok Resonance/article/view/360 200 authors 2 open 2 mails 1 icons 1 places 2 
+ok Resonance/article/view/333 200 authors 3 open 3 mails 1 icons 1 places 3 
+ok grhas/article/view/262 200 authors 2 open 2 mails 1 icons 1 places 2 
+FAIL Resonance/article/view/333 ProtocolError: Page.captureScreenshot timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if need
+ok tts/article/view/298 200 authors 3 open 3 mails 1 icons 1 places 3 
+ok healthnexus/article/view/308 200 authors 12 open 12 mails 1 icons 1 places 12 
+ok grhas/article/view/204 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok tts/article/view/174 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok healthnexus/article/view/141 200 authors 2 open 2 mails 1 icons 1 places 2 
+ok healthnexus/article/view/169 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok tts/article/view/146 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok tts/article/view/120 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok tts/article/view/157 200 authors 2 open 2 mails 1 icons 1 places 2 
+ok grhas/article/view/73 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok grhas/article/view/48 200 authors 4 open 4 mails 1 icons 1 places 4 
+ok grhas/article/view/27 200 authors 2 open 2 mails 1 icons 1 places 2 
+ok grhas/article/view/15 200 authors 1 open 1 mails 1 icons 0 places 1 
+ok Resonance/article/view/333 200 authors 3 open 3 mails 1 icons 1 places 3 
