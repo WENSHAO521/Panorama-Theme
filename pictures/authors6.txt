@@ -1,0 +1,6 @@
+swapped js 5 css 5
+ok csgs/article/view/259 200 authors 4 open 4 mails 1 icons 1 places 4 
+ok cropt/article/view/363 200 authors 2 open 2 mails 1 icons 1 places 2 
+ok Resonance/article/view/333 200 authors 3 open 3 mails 1 icons 1 places 3 
+ok healthnexus/article/view/348 200 authors 2 open 2 mails 1 icons 1 places 2 
+ok grhas/article/view/188 200 authors 2 open 2 mails 1 icons 1 places 2 
